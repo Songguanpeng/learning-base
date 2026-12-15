@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汉字学习工作台 ·  input一个字，全方面认识它</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="assets/hanzi-writer.min.js"></script>
+<script src="assets/dict.js"></script>
+<script src="assets/strokes.js"></script>
+<script src="assets/words.js"></script>
+<script src="assets/sentences.js"></script>
+<script src="assets/similar.js"></script>
+<script src="assets/idioms.js"></script>
+<script src="assets/oracle.js"></script>
+<script src="assets/english.js"></script>
+<script src="assets/radicals.js"></script>
+<script src="assets/polyphone.js"></script>
+<style>
+  :root{
+    --bg:#f5f3ee; --card:#ffffff; --ink:#2b2a27; --sub:#6b6862; --line:#e5e0d6;
+    --accent:#c0392b; --accent-soft:#fbece8; --gold:#b8860b; --gold-soft:#fbf4e0;
+    --blue:#2c6e8f; --blue-soft:#e8f2f7; --green:#3f7a52; --green-soft:#eaf4ed;
+    --shadow:0 2px 14px rgba(60,50,30,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:26px 20px 60px}
+  .wrap{max-width:1240px;margin:0 auto}
+
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header h1{font-size:25px;letter-spacing:1px;font-weight:700}
+  header .sub{color:var(--sub);font-size:13px}
+  .tip{color:var(--sub);font-size:12.5px;margin:8px 0 18px}
+
+  .searchbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:18px}
+  .searchbar input{flex:1;min-width:180px;font-size:20px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;outline:none;font-family:inherit}
+  .searchbar input:focus{border-color:var(--accent)}
+  .btn{border:none;border-radius:9px;padding:11px 18px;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#a93226}
+  .btn-ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#ece8df}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;align-items:center;color:var(--sub)}
+  .quick span{cursor:pointer;padding:3px 9px;border:1px solid var(--line);border-radius:20px;background:#fff}
+  .quick span:hover{border-color:var(--accent);color:var(--accent)}
+
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:16px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+  .card h2{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+  .card h2::before{content:"";width:4px;height:14px;background:var(--accent);border-radius:2px}
+
+  /* 左栏 */
+  .hero{text-align:center}
+  .hero .bigzi{font-size:120px;line-height:1.25;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:var(--ink)}
+  .hero .pinyin{font-size:22px;color:var(--accent);letter-spacing:2px;margin-bottom:6px}
+  .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .meta .chip{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12.5px;color:var(--sub)}
+  .meta .chip b{color:var(--ink);font-weight:600}
+
+  .strokebox{width:100%;height:270px;display:flex;justify-content:center;align-items:center;margin:6px 0 10px}
+  .stroke-ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .stroke-ctrl .btn{padding:8px 12px;font-size:12.5px}
+
+  /* 右栏 */
+  .right{display:flex;flex-direction:column;gap:16px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.two{grid-template-columns:1fr}}
+
+  .evolution{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}
+  .ev-item{flex:0 0 auto;text-align:center;min-width:92px}
+  .ev-img{width:88px;height:88px;border:1px solid var(--line);border-radius:9px;background:#fcfbf8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ev-img img{max-width:100%;max-height:100%;object-fit:contain}
+  .ev-label{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.35}
+  .ev-label b{display:block;color:var(--ink);font-size:12.5px}
+  .ev-type{font-size:10px;color:var(--gold)}
+
+  .string{min-height:52px;font-size:14.5px;color:var(--ink)}
+  .origin-row{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .origin-row:last-child{border-bottom:none}
+  .origin-row .src{display:inline-block;font-size:11.5px;color:var(--gold);background:var(--gold-soft);border-radius:5px;padding:1px 7px;margin-bottom:4px}
+  .origin-row .txt{font-size:14px}
+  .etym-tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 9px;margin-bottom:8px}
+  .etym-pict{background:var(--gold-soft);color:var(--gold)}
+  .etym-ideo{background:var(--blue-soft);color:var(--blue)}
+  .etym-phono{background:var(--green-soft);color:var(--green)}
+  .etym-other{background:var(--bg);color:var(--sub)}
+
+  .mnemonic{background:linear-gradient(180deg,#fffdf6,#fff);border-color:#ecdcae}
+  .mnemonic .body{font-size:15.5px;line-height:1.9;color:#4a3d1c}
+  .mnemonic .hint-note{font-size:12px;color:var(--sub);margin-top:10px}
+  .mnemonic textarea{width:100%;min-height:70px;margin-top:10px;padding:9px 11px;font-size:14px;border:1px solid var(--line);border-radius:8px;font-family:inherit;resize:vertical}
+  .mnemonic .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .saved{font-size:12px;color:var(--green);align-self:center}
+
+  .meaning-list{font-size:14.5px}
+  .meaning-list ol{margin-left:18px}
+  .meaning-list li{padding:1px 0}
+  .decomp{font-size:18px;color:var(--blue);letter-spacing:2px}
+  .words-grid{display:flex;gap:8px;flex-wrap:wrap}
+  .word-chip{background:var(--blue-soft);color:var(--blue);border-radius:8px;padding:6px 12px;font-size:15px;cursor:pointer;border:1px solid transparent}
+  .word-chip:hover{border-color:var(--blue)}
+  .sentence{font-size:15px;line-height:1.9;color:var(--ink);background:var(--gold-soft);border-radius:8px;padding:10px 12px;margin-top:10px}
+  .sentence .lbl{font-size:11.5px;color:var(--gold);display:block;margin-bottom:2px}
+  .sim-grid{display:flex;gap:10px;flex-wrap:wrap}
+  .sim-item{flex:0 0 auto;text-align:center;cursor:pointer;padding:6px;border:1px solid var(--line);border-radius:10px;background:#fcfbf8;min-width:86px}
+  .sim-item:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .sim-item .zi{font-size:34px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;line-height:1.3}
+  .sim-item .nm{font-size:11px;color:var(--sub)}
+  .sim-note{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.6}
+  .idiom-chip{background:var(--gold-soft);color:#7a5c0a;border:1px solid #ecdcae;border-radius:8px;padding:7px 13px;font-size:15px;cursor:pointer;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+  .idiom-chip:hover{background:#f7e9c4}
+  .idiom-detail{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .idiom-detail .w{font-size:19px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:#7a5c0a}
+  .idiom-detail .p{font-size:12px;color:var(--sub);margin-left:8px}
+  .idiom-detail .sec{margin-top:7px;font-size:14px;line-height:1.75}
+  .idiom-detail .sec b{color:var(--gold);font-size:12px;margin-right:5px}
+  .oracle-note{font-size:13px;color:#7a5c0a;background:var(--gold-soft);border-radius:8px;padding:9px 11px;margin-top:10px;line-height:1.7}
+  .oracle-note b{color:var(--gold)}
+  .en-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+  .en-item:last-child{border-bottom:none}
+  .en-word{font-size:16px;color:var(--green);cursor:pointer;font-weight:500}
+  .en-word:hover{text-decoration:underline}
+  .en-word::before{content:"🔊 ";font-size:13px}
+  .en-cn{font-size:14px;color:var(--sub)}
+  .en-cn::before{content:"→ ";color:var(--gold)}
+  .en-hint{font-size:11.5px;color:var(--sub);margin-top:6px}
+  .rad-badge{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:2px 10px;font-size:13px;margin-bottom:10px}
+  .ph-wrap{display:flex;flex-direction:column;gap:11px}
+  .ph-group{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fcfbf8}
+  .ph-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .ph-pinyin{font-size:17px;color:var(--green);font-weight:600;background:var(--green-soft);border-radius:7px;padding:2px 12px}
+  .ph-count{font-size:12px;color:var(--sub)}
+  .ph-speak{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+  .ph-speak:hover{border-color:var(--green);background:var(--green-soft)}
+  .ph-word{background:var(--green-soft);color:var(--green)}
+  .ph-word:hover{border-color:var(--green)}
+  .empty{color:var(--sub);font-size:13px}
+  .loading{color:var(--sub);font-size:13px;padding:6px 0}
+  a{color:var(--blue)}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>汉字学习工作台</h1>
+    <span class="sub">输入一个字，笔顺 · 写法 · 甲骨文 · 多音字 · 字形记忆 一屏看全</span>
+  </header>
+  <p class="tip">输入孩子不认识的字，回车即可。数据来自 hanzi-writer、字统网 zi.tools、Make Me a Hanzi 与《现代汉语常用词表》；口诀可自动生成，也可自己改并保存。</p>
+
+  <div class="searchbar">
+    <input id="ziInput" maxlength="2" placeholder="在这里输入一个汉字，如：日" autocomplete="off">
+    <button class="btn btn-primary" id="goBtn">查这个字</button>
+    <div class="quick">试试：
+      <span>日</span><span>月</span><span>山</span><span>水</span><span>人</span><span>木</span><span>火</span><span>目</span><span>明</span><span>休</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- 左栏 -->
+    <div class="left">
+      <div class="card hero">
+        <div class="pinyin" id="pinyin">—</div>
+        <div class="bigzi" id="bigzi">日</div>
+        <div class="meta">
+          <div class="chip">部首 <b id="radical">—</b></div>
+          <div class="chip">笔画 <b id="strokes">—</b></div>
+          <div class="chip">结构 <b id="structure">—</b></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>笔顺动画 · 跟着写</h2>
+        <div class="strokebox" id="strokeTarget"></div>
+        <div class="stroke-ctrl">
+          <button class="btn btn-primary" id="playBtn">▶ 播放笔顺</button>
+          <button class="btn btn-ghost" id="slowBtn">🐢 慢速播放</button>
+          <button class="btn btn-ghost" id="quizBtn">✍️ 我来写（描红）</button>
+          <button class="btn btn-ghost" id="resetBtn">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏 -->
+    <div class="right">
+      <div class="card">
+        <h2>字形演变 · 从甲骨文到楷书</h2>
+        <div class="evolution" id="evolution"><div class="loading">加载中…</div></div>
+        <div class="oracle-note" id="oracleNote"><b>甲骨文怎么记：</b>加载中…</div>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h2>字源解说</h2>
+          <div id="etymology" class="string"><div class="loading">加载中…</div></div>
+        </div>
+        <div class="card">
+          <h2>字义</h2>
+          <div id="meaning" class="meaning-list"><div class="loading">加载中…</div></div>
+        </div>
+      </div>
+
+      <div class="card mnemonic">
+        <h2>字形记忆口诀</h2>
+        <div class="body" id="mnemonic">输入汉字后自动生成。</div>
+        <div class="hint-note">口诀由字源类型（象形／指事／会意／形声）+ 字形拆解自动生成。可以在下面改成自己孩子好记的说法，会自动保存在这台电脑上。</div>
+        <textarea id="mnemonicEdit" placeholder="把口诀改成你家孩子更容易记住的说法…"></textarea>
+        <div class="row">
+          <button class="btn btn-primary" id="saveMnemonic">保存我的口诀</button>
+          <button class="btn btn-ghost" id="copyPrompt">复制提示词·找WorkBuddy生成更生动的口诀</button>
+          <span class="saved" id="savedTip"></span>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h2>组词 · 点一下可查这个词</h2>
+          <div class="words-grid" id="words"><div class="loading">加载中…</div></div>
+          <div class="hint-note" style="font-size:12px;color:var(--sub);margin-top:10px">词语按使用频率排列，都是常用词。</div>
+        </div>
+        <div class="card">
+          <h2>造句 · 例句</h2>
+          <div id="sentences"><div class="loading">加载中…</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>多音字 · 不同读音和组词</h2>
+        <div id="polyphone"><div class="loading">加载中…</div></div>
+      </div>
+
+      <div class="card">
+        <h2>形近字 · 5个容易混的字</h2>
+        <div class="sim-grid" id="similar"><div class="loading">加载中…</div></div>
+        <div class="sim-note">这些字和它长得像。点一下可以查那个字，对比笔顺和字形，帮助区分。</div>
+      </div>
+
+      <div class="card">
+        <h2>成语 · 含这个字的3个成语</h2>
+        <div class="words-grid" id="idioms"><div class="loading">加载中…</div></div>
+        <div id="idiomDetail"></div>
+        <div class="sim-note">点成语看意思和出处；有典故的会把故事讲出来。</div>
+      </div>
+
+      <div class="card">
+        <h2>英语 · 点一下会读</h2>
+        <div id="english"><div class="loading">加载中…</div></div>
+        <div class="en-hint">点英文单词就能听到发音；后面是对应的中文意思。</div>
+      </div>
+
+      <div class="card">
+        <h2>同偏旁的字</h2>
+        <div id="radicals"><div class="loading">加载中…</div></div>
+        <div class="sim-note">这些字和它共用偏旁部首。点一下可以查那个字。</div>
+      </div>
+
+      <div class="card" style="background:#fcfbf8">
+        <h2>字形拆解</h2>
+        <div class="decomp" id="decomp">—</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>数据说明：笔顺与描红来自 hanzi-writer（Make Me a Hanzi 数据）；字形演变、字源、说文解字来自字统网 zi.tools；拼音字义来自 Make Me a Hanzi；多音字与组词来自《现代汉语常用词表》。个别生僻字可能无字形演变图。</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let writer = null, currentChar = '日';
+const charDict = {};
+Object.keys(window.CHAR_DICT || {}).forEach(c=>{
+  const x = window.CHAR_DICT[c];
+  charDict[c] = {pinyin:x.p||[], definition:x.d||'', decomposition:x.s||'', radical:x.r||'', etymology:x.e||{}};
+});
+const strokesData = window.STROKES || {};
+const wordsData = window.WORDS || {};
+const sentencesData = window.SENTENCES || {};
+const similarData = window.SIMILAR || {};
+const idiomsData = window.IDIOMS || {};
+const oracleData = window.ORACLE || {};
+const englishData = window.ENGLISH || {};
+const radicalsData = window.RADICALS || {};
+const polyphoneData = window.POLYPHONE || {};
+const CHAR_DATA = c => `assets/strokes/${encodeURIComponent(c)}.json`;
+const REMOTE_CHAR_DATA = c => `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(c)}.json`;
+
+function fetchWithTimeout(url, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(()=>ctl.abort(), ms);
+  return fetch(url,{signal:ctl.signal}).finally(()=>clearTimeout(t));
+}
+
+const ETYM_LABEL = {pictographic:'象形字', ideographic:'指事字', ideographic_compound:'会意字', 'phono-semantic':'形声字', simplified:'简化字'};
+const ETYM_CLASS = {pictographic:'etym-pict', ideographic:'etym-ideo', ideographic_compound:'etym-ideo', 'phono-semantic':'etym-phono', simplified:'etym-other'};
+const EVOLUTION_ORDER = [
+  ['jiaguwen','甲骨文'], ['jinwen','金文'], ['shiguwen','石鼓文'],
+  ['chujian','楚简'], ['qinjian','秦简'], ['chuanchao','传抄古文'],
+  ['kangxi','楷书·康熙'], ['standard','现代楷书']
+];
+
+function structureOf(decomposition){
+  if(!decomposition) return '—';
+  if(decomposition.indexOf('⿰')>=0 || decomposition.indexOf('⿱')>=0 || decomposition.indexOf('⿴')>=0 || decomposition.indexOf('⿲')>=0 || decomposition.indexOf('⿳')>=0 || decomposition.indexOf('⿵')>=0 || decomposition.indexOf('⿶')>=0 || decomposition.indexOf('⿷')>=0 || decomposition.indexOf('⿸')>=0 || decomposition.indexOf('⿹')>=0 || decomposition.indexOf('⿺')>=0 || decomposition.indexOf('⿻')>=0) return '合体字';
+  return '独体字';
+}
+
+function cleanHint(h){ return (h||'').replace(/[\u00a0\s]+/g,' ').replace(/^The\s*/i,'').trim(); }
+
+function buildMnemonic(ch, d, ziData){
+  const et = d.etymology || {};
+  let type = et.type || '';
+  const dec = d.decomposition || '';
+  const def = cleanHint((d.definition||'').split(';')[0]);
+
+  // 取字统网《字源》的中文说法（更权威），没有则用字典自带说明
+  let ziyuanText = '';
+  try{
+    const origin = ziData && ziData.yi && ziData.yi.kv && ziData.yi.kv.origin;
+    if(origin && origin.length){
+      const zy = origin.find(o=>o[0]==='《字源》');
+      if(zy && zy[2]) ziyuanText = zy[2].replace(/\t/g,'，');
+      const shuowen = origin.find(o=>o[0]==='《说文》');
+      if(shuowen && shuowen[2] && /会意|形声|象形|指事/.test(shuowen[2])){
+        if(/会意/.test(shuowen[2])) type='ideographic_compound';
+        else if(/形声/.test(shuowen[2])) type='phono-semantic';
+      }
+    }
+  }catch(e){}
+
+  const label = ETYM_LABEL[type] || '汉字';
+  const parts = dec.replace(/[⿰⿱⿴⿲⿳⿵⿶⿷⿸⿹⿺⿻]/g,' ').trim().split(/\s+/).filter(Boolean);
+  let text = '';
+  if(type==='pictographic'){
+    const oracleHint = (oracleData[ch]||{}).h || '';
+    text = `「${ch}」是${label}。${oracleHint||ziyuanText||'古人照着它的样子画出来'}。再看看上面的甲骨文，是不是很像？记住这个样子，就记住了这个字。`;
+  }else if(type==='ideographic'||type==='ideographic_compound'){
+    const who = parts.length>=2 ? `「${parts[0]}」和「${parts[1]}」` : '几个部件';
+    text = `「${ch}」是${label}。${who}合在一起：${ziyuanText||'把几个部件的意思合起来'}。记住口诀：合起来想画面，就是「${def||ch}」。`;
+  }else if(type==='phono-semantic'){
+    const a = parts[0]||'形旁', b = parts[1]||'声旁';
+    text = `「${ch}」是${label}。「${a}」管意思，「${b}」管读音。记住口诀：${a}表意、${b}表音，合起来读「${ch}」，意思是「${def||'它'}」。`;
+  }else{
+    text = `「${ch}」${label}。${ziyuanText?ziyuanText+'。':''}意思是「${def||ch}」。对照上面的字形演变和笔顺动画，多写几遍就记住了。`;
+  }
+  return text;
+}
+
+function renderEvolution(ziData){
+  const box = $('evolution');
+  box.innerHTML = '';
+  let items = [];
+  try{
+    const tb = ziData.yi.tubrief || [];
+    EVOLUTION_ORDER.forEach(([key,label])=>{
+      const found = tb.find(x=>x[0]===key);
+      if(found && found[4]) items.push({label, b64:found[4], type:key});
+    });
+    // 若没有标准楷书图，补一个现代楷书字
+    if(!items.find(x=>x.type==='standard')) items.push({label:'现代楷书', text:currentChar});
+  }catch(e){}
+  if(!items.length){
+    box.innerHTML = '<div class="empty">这个字暂时没有古文字字形数据，可以对照笔顺动画来记忆。</div>';
+    return;
+  }
+  items.forEach(it=>{
+    const div = document.createElement('div'); div.className='ev-item';
+    div.innerHTML = `<div class="ev-img">${it.b64?`<img src="data:image/png;base64,${it.b64}" alt="${it.label}">`:`<span style="font-size:44px;font-family:KaiTi,serif">${it.text||''}</span>`}</div><div class="ev-label"><b>${it.label}</b></div>`;
+    box.appendChild(div);
+  });
+}
+
+function renderEtymology(ziData, d){
+  const box = $('etymology'); box.innerHTML='';
+  const et = d.etymology||{};
+  let type = et.type||'';
+  let ziyuan = '';
+  try{
+    const origins0 = ziData && ziData.yi && ziData.yi.kv && ziData.yi.kv.origin;
+    if(origins0){
+      const zy = origins0.find(o=>o[0]==='《字源》');
+      if(zy && zy[2]) ziyuan = zy[2];
+      if(ziyuan.indexOf('会意')>=0) type='ideographic_compound';
+      else if(ziyuan.indexOf('形声')>=0) type='phono-semantic';
+      else if(ziyuan.indexOf('象形')>=0) type='pictographic';
+      else if(ziyuan.indexOf('指事')>=0) type='ideographic';
+    }
+  }catch(e){}
+  const label = ETYM_LABEL[type]||'汉字';
+  const cls = ETYM_CLASS[type]||'etym-other';
+  let html = `<div><span class="etym-tag ${cls}">${label}</span></div>`;
+  try{
+    const origin = (ziData && ziData.yi && ziData.yi.kv && ziData.yi.kv.origin)||[];
+    if(origin.length){
+      origin.forEach(o=>{
+        const src = o[0] ? `<span class="src">${o[0]}</span><br>` : '';
+        if(o[2]) html += `<div class="origin-row">${src}<div class="txt">${o[2].replace(/\t/g,' · ')}</div></div>`;
+      });
+    }else{
+      html += `<div class="origin-row"><div class="txt">${et.hint||'暂无字源解说。'}</div></div>`;
+    }
+  }catch(e){ html += `<div class="origin-row"><div class="txt">${et.hint||'暂无字源解说。'}</div></div>`; }
+  box.innerHTML = html;
+}
+
+function renderMeaning(d){
+  const box = $('meaning');
+  const def = d.definition || '';
+  const items = def.split(';').map(s=>s.trim()).filter(Boolean);
+  box.innerHTML = items.length ? `<ol>${items.slice(0,8).map(x=>`<li>${x}</li>`).join('')}</ol>` : '<div class="empty">暂无字义数据。</div>';
+}
+
+function setupWriter(ch){
+  const target = $('strokeTarget');
+  target.innerHTML='';
+  writer = HanziWriter.create(target, ch, {
+    width:260, height:260, padding:12,
+    showOutline:true, showCharacter:true,
+    strokeColor:'#2b2a27', outlineColor:'#ded9cf', radicalColor:'#c0392b',
+    strokeAnimationSpeed:1, delayBetweenStrokes:280,
+    charDataLoader: async c => {
+      if(strokesData[c]) return strokesData[c];
+      try{
+        const r = await fetch(CHAR_DATA(c));
+        if(r.ok) return await r.json();
+      }catch(e){}
+      const r2 = await fetchWithTimeout(REMOTE_CHAR_DATA(c), 9000);
+      if(!r2.ok) throw new Error('stroke data unavailable');
+      return await r2.json();
+    }
+  });
+}
+
+function makeSentence(ch, word){
+  const tpl = [
+    `我会用「${word}」这个词说一句话：今天老师教我们「${word}」。`,
+    `「${word}」——我把它记在本子上，回家说给妈妈听。`,
+    `用「${word}」造句：我喜欢「${word}」。`,
+  ];
+  return tpl[ch.charCodeAt(0)%tpl.length];
+}
+
+function renderWords(ch, d){
+  const box = $('words'); box.innerHTML='';
+  let ws = (wordsData[ch]||[]).slice(0,6);
+  if(!ws.length && d){
+    const dm = (d.decomposition||'').replace(/[⿰⿱⿴⿲⿳⿵⿶⿷⿸⿹⿺⿻]/g,'').trim();
+    if(dm) ws=[ch+dm, dm+ch].filter(w=>w.length>=2).slice(0,3);
+  }
+  if(!ws.length){ box.innerHTML='<div class="empty">暂无常用组词。</div>'; }
+  else ws.forEach(w=>{
+    const s=document.createElement('span'); s.className='word-chip'; s.textContent=w;
+    s.title='点一下查这个字'; s.onclick=()=>{ $('ziInput').value=Array.from(w)[0]; doSearch(); };
+    box.appendChild(s);
+  });
+  // 造句
+  const sbox=$('sentences'); sbox.innerHTML='';
+  const custom = sentencesData[ch];
+  const firstWord = ws[0] || ch;
+  if(custom){
+    custom.split(/(?<=。)/).filter(Boolean).slice(0,2).forEach(sent=>{
+      sbox.innerHTML += `<div class="sentence"><span class="lbl">例句</span>${sent.trim()}</div>`;
+    });
+  }else{
+    sbox.innerHTML = `<div class="sentence"><span class="lbl">参考例句</span>${makeSentence(ch, firstWord)}</div>`;
+  }
+  sbox.innerHTML += `<div class="hint-note" style="font-size:12px;color:var(--sub);margin-top:8px">想让孩子自己练？点上面的词或复制提示词找 WorkBuddy 出更有趣的例句。</div>`;
+}
+
+function renderSimilar(ch){
+  const box=$('similar'); box.innerHTML='';
+  let sims=(similarData[ch]||[]).slice(0,5);
+  if(!sims.length) sims=[];
+  if(!sims.length){ box.innerHTML='<div class="empty">暂无形近字数据。</div>'; return; }
+  sims.forEach(sc=>{
+    const div=document.createElement('div'); div.className='sim-item';
+    div.innerHTML=`<div class="zi">${sc}</div><div class="nm">${sc}</div>`;
+    div.title=`查「${sc}」`; div.onclick=()=>{ $('ziInput').value=sc; doSearch(); };
+    box.appendChild(div);
+  });
+}
+
+function renderOracle(ch){
+  const box=$('oracleNote');
+  const o=oracleData[ch];
+  if(!o || !o.h){ box.innerHTML='<b>甲骨文怎么记：</b>这个字暂没有甲骨文解说，可以看上面的古文字字形自己想一想。'; return; }
+  box.innerHTML=`<b>甲骨文怎么记（${o.t||'古文字'}）：</b>${o.h}`;
+}
+
+function renderIdioms(ch){
+  const box=$('idioms'); box.innerHTML='';
+  $('idiomDetail').innerHTML='';
+  const list=(idiomsData[ch]||[]).slice(0,3);
+  if(!list.length){ box.innerHTML='<div class="empty">暂无含这个字的成语。</div>'; return; }
+  list.forEach((it,idx)=>{
+    const b=document.createElement('span'); b.className='idiom-chip'; b.textContent=it.w;
+    b.onclick=()=>showIdiom(it,idx);
+    box.appendChild(b);
+  });
+  showIdiom(list[0],0);
+}
+
+function showIdiom(it, idx){
+  document.querySelectorAll('.idiom-chip').forEach((el,i)=>{
+    el.style.outline = (i===idx?'2px solid var(--gold)':'none');
+  });
+  let html=`<div class="idiom-detail"><div><span class="w">${it.w}</span><span class="p">${it.p||''}</span></div>`;
+  html+=`<div class="sec"><b>意思</b>${it.e||'—'}</div>`;
+  if(it.d && it.d.length>10){
+    html+=`<div class="sec"><b>出处·故事</b>${it.d}</div>`;
+  }
+  if(it.x && it.x!=='无'){
+    html+=`<div class="sec"><b>例句</b>${it.x}</div>`;
+  }
+  html+='</div>';
+  $('idiomDetail').innerHTML=html;
+}
+
+function speakEN(text){
+  if(!('speechSynthesis' in window)){ alert('这个浏览器不支持朗读，请用 Edge 或 Chrome'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+function renderEnglish(ch){
+  const box=$('english'); box.innerHTML='';
+  const x=englishData[ch];
+  if(!x || !x.p || !x.p.length){ box.innerHTML='<div class="empty">暂无英文释义。</div>'; return; }
+  x.p.forEach((w,i)=>{
+    const cn=(x.g&&x.g[i])||'';
+    const div=document.createElement('div'); div.className='en-item';
+    div.innerHTML=`<span class="en-word" title="点我朗读">${w}</span><span class="en-cn">${cn}</span>`;
+    div.querySelector('.en-word').onclick=()=>speakEN(w);
+    box.appendChild(div);
+  });
+}
+
+function renderRadicals(ch){
+  const box=$('radicals'); box.innerHTML='';
+  const x=radicalsData[ch];
+  if(!x || !x.s || !x.s.length){ box.innerHTML='<div class="empty">暂无同偏旁字数据。</div>'; return; }
+  box.innerHTML=`<div class="rad-badge">偏旁：${x.r}</div>`;
+  const grid=document.createElement('div'); grid.className='sim-grid';
+  x.s.forEach(sc=>{
+    const div=document.createElement('div'); div.className='sim-item';
+    div.innerHTML=`<div class="zi">${sc}</div><div class="nm">${sc}</div>`;
+    div.onclick=()=>{ $('ziInput').value=sc; doSearch(); };
+    grid.appendChild(div);
+  });
+  box.appendChild(grid);
+}
+
+function speakCN(text){
+  if(!('speechSynthesis' in window)){ alert('这个浏览器不支持朗读，请用 Edge 或 Chrome'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+function renderPolyphone(ch){
+  const box = $('polyphone'); box.innerHTML='';
+  const groups = polyphoneData[ch];
+  const keys = groups ? Object.keys(groups).filter(k=>(groups[k]||[]).length) : [];
+  if(keys.length < 2){
+    box.innerHTML = '<div class="empty">这个字目前只查到一种常见读音，暂时不用特别区分。</div>';
+    return;
+  }
+  const wrap = document.createElement('div'); wrap.className='ph-wrap';
+  keys.forEach(p=>{
+    const words = groups[p].slice(0,8);
+    const g = document.createElement('div'); g.className='ph-group';
+    const head = document.createElement('div'); head.className='ph-head';
+    head.innerHTML = `<span class="ph-pinyin">${p}</span><span class="ph-count">${words.length}个词</span><button class="ph-speak" type="button" title="跟着读第一个词">🔊 听读音</button>`;
+    head.querySelector('.ph-speak').onclick = ()=>speakCN(words[0]);
+    g.appendChild(head);
+    const list = document.createElement('div'); list.className='ph-words';
+    words.forEach(w=>{
+      const s = document.createElement('span'); s.className='word-chip ph-word'; s.textContent=w;
+      s.title='点一下查第一个字'; s.onclick=()=>{ $('ziInput').value=Array.from(w)[0]; doSearch(); };
+      list.appendChild(s);
+    });
+    g.appendChild(list);
+    wrap.appendChild(g);
+  });
+  box.appendChild(wrap);
+  const note = document.createElement('div'); note.className='sim-note';
+  note.textContent='读音不同，意思往往也不同。点词语可以查第一个字；点「听读音」跟着读一遍。';
+  box.appendChild(note);
+}
+
+async function lookup(ch){
+  currentChar = ch;
+  $('bigzi').textContent = ch;
+  $('pinyin').textContent='—'; $('radical').textContent='—'; $('strokes').textContent='—'; $('structure').textContent='—';
+  $('decomp').textContent='—'; $('mnemonic').textContent='生成中…'; $('mnemonicEdit').value='';
+  $('savedTip').textContent='';
+  $('evolution').innerHTML='<div class="loading">加载中…</div>';
+  $('etymology').innerHTML='<div class="loading">加载中…</div>';
+  $('meaning').innerHTML='<div class="loading">加载中…</div>';
+  $('words').innerHTML='<div class="loading">加载中…</div>';
+  $('sentences').innerHTML='<div class="loading">加载中…</div>';
+  $('similar').innerHTML='<div class="loading">加载中…</div>';
+  $('idioms').innerHTML='<div class="loading">加载中…</div>';
+  $('idiomDetail').innerHTML='';
+  $('english').innerHTML='<div class="loading">加载中…</div>';
+  $('radicals').innerHTML='<div class="loading">加载中…</div>';
+  $('polyphone').innerHTML='<div class="loading">加载中…</div>';
+  renderOracle(ch);
+  setupWriter(ch);
+
+  let ziData = null, d = null;
+  // 字典（拼音、字义、字源类型）—— 本地数据，同步读取
+  d = charDict[ch] || null;
+  if(d){
+    $('pinyin').textContent = (d.pinyin||[]).join(' / ') || '—';
+    $('radical').textContent = d.radical || '—';
+    $('structure').textContent = structureOf(d.decomposition);
+    $('decomp').textContent = d.decomposition || '—';
+    renderMeaning(d);
+    renderEtymology(null, d);
+  }else{
+    $('pinyin').textContent='未收录'; $('meaning').innerHTML='<div class="empty">暂未收录该字字义。</div>';
+    $('etymology').innerHTML='<div class="empty">暂未收录该字字源。</div>';
+  }
+  renderWords(ch, d);
+  renderSimilar(ch);
+  renderIdioms(ch);
+  renderEnglish(ch);
+  renderRadicals(ch);
+  renderPolyphone(ch);
+
+  // 笔画数（本地内存优先）
+  if(strokesData[ch]) $('strokes').textContent = strokesData[ch].strokes ? strokesData[ch].strokes.length : '—';
+  else fetch(CHAR_DATA(ch)).then(r=>r.json()).then(j=>{
+    $('strokes').textContent = j.strokes ? j.strokes.length : '—';
+  }).catch(()=>{ $('strokes').textContent='—'; });
+
+  // 字统网：字形演变 + 字源原文（在线，超时降级）
+  try{
+    const res = await fetchWithTimeout(`https://zi.tools/api/zi/${encodeURIComponent(ch)}`, 9000);
+    if(res.ok){
+      ziData = await res.json();
+      renderEvolution(ziData);
+      renderEtymology(ziData, d || {etymology:{}});
+    }else $('evolution').innerHTML='<div class="empty">字形演变数据暂不可用。</div>';
+  }catch(e){
+    $('evolution').innerHTML='<div class="empty">字形演变需联网获取；当前网络不可用。</div>';
+  }
+
+  // 口诀
+  if(d){
+    const auto = buildMnemonic(ch, d, ziData);
+    $('mnemonic').textContent = auto;
+    const saved = localStorage.getItem('mnemonic_'+ch);
+    if(saved){ $('mnemonicEdit').value = saved; $('savedTip').textContent='已读取你保存的口诀'; }
+    else $('mnemonicEdit').placeholder = auto;
+  }else{
+    $('mnemonic').textContent = '这个字暂未收录到字典，建议对照笔顺动画和字形演变，让孩子自己说一遍怎么记。';
+  }
+}
+
+function doSearch(){
+  const raw = $('ziInput').value.trim();
+  const ch = Array.from(raw)[0];
+  if(!ch){ alert('请先输入一个汉字'); return; }
+  $('ziInput').value = ch;
+  lookup(ch);
+}
+
+$('goBtn').onclick = doSearch;
+$('ziInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+document.querySelectorAll('.quick span').forEach(s=> s.onclick = ()=>{ $('ziInput').value=s.textContent; doSearch(); });
+
+$('playBtn').onclick = ()=> writer && writer.animateCharacter();
+$('slowBtn').onclick = ()=>{
+  if(!writer) return;
+  writer.setStrokeAnimationSpeed(0.5); writer.animateCharacter();
+  setTimeout(()=>writer && writer.setStrokeAnimationSpeed(1), 6000);
+};
+$('quizBtn').onclick = ()=>{
+  if(!writer) return;
+  writer.quiz({showHint:true, onComplete:()=>alert('写对啦！👍')});
+};
+$('resetBtn').onclick = ()=> setupWriter(currentChar);
+
+$('saveMnemonic').onclick = ()=>{
+  const v = $('mnemonicEdit').value.trim();
+  if(!v){ alert('请先写点内容再保存'); return; }
+  localStorage.setItem('mnemonic_'+currentChar, v);
+  $('savedTip').textContent='已保存 ✓';
+  setTimeout(()=>$('savedTip').textContent='', 2500);
+};
+
+$('copyPrompt').onclick = ()=>{
+  const d = charDict && charDict[currentChar];
+  const prompt = `请帮我为小学生生成一个「${currentChar}」字的字形记忆口诀。要求：1) 结合它的甲骨文/古文字字形讲形象；2) 如果是象形/指事/会意/形声字，说清楚记忆逻辑；3) 编一句朗朗上口、孩子一听就记住的口诀；4) 控制在80字以内。字的资料：${d?JSON.stringify({拼音:d.pinyin,字源:d.etymology,拆解:d.decomposition,字义:d.definition}):'无'}。`;
+  navigator.clipboard.writeText(prompt).then(()=>{
+    $('savedTip').textContent='提示词已复制，粘贴给WorkBuddy即可';
+    setTimeout(()=>$('savedTip').textContent='', 4000);
+  }).catch(()=>{ prompt('复制下面文字发给WorkBuddy：', prompt); });
+};
+
+lookup('日');
+</script>
+</body>
+</html>

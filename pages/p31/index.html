@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>词汇对战 · Word Arena（自定义词表版）</title>
+<style>
+  :root{
+    --gold:#d8a94b; --gold-lt:#f3d98c; --gold-dk:#8a5a1e;
+    --wood:#4a2c14; --wood-lt:#7a4a22; --parch:#f4e3bd; --parch-dk:#e3c98c;
+    --red:#b5322c; --red-lt:#e05a4e; --blue:#2f6db5; --blue-lt:#5a9ada;
+    --ink:#3b2612;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:"Trebuchet MS","Microsoft YaHei",sans-serif;overflow:hidden;background:#1a1410}
+  body{display:flex;align-items:center;justify-content:center;user-select:none}
+  #stage{
+    position:relative;width:100%;max-width:1100px;height:100%;max-height:680px;
+    background:linear-gradient(#9fc4d6 0%,#bcd6df 30%,#7f9c5e 62%,#5c7a42 100%);
+    overflow:hidden;box-shadow:0 0 0 4px #2a1a0d,0 20px 60px #000;
+  }
+  /* ---- 远景城堡 ---- */
+  .sky{position:absolute;inset:0 0 38% 0;background:linear-gradient(#8fb8cf,#cfe0e4);}
+  .hills{position:absolute;left:0;right:0;top:22%;height:30%;
+    background:radial-gradient(ellipse at 20% 100%,#6d8f57 0 40%,transparent 41%),
+               radial-gradient(ellipse at 75% 100%,#7c9a5f 0 45%,transparent 46%);}
+  .castle{position:absolute;bottom:38%;width:150px;height:110px;background:#6e7566;opacity:.85;
+    clip-path:polygon(0 100%,0 30%,12% 30%,12% 18%,22% 18%,22% 30%,34% 30%,34% 22%,50% 22%,50% 8%,56% 0,62% 8%,62% 22%,70% 22%,70% 30%,84% 30%,84% 18%,94% 18%,94% 30%,100% 30%,100% 100%);}
+  .castle::after{content:"";position:absolute;left:46%;top:34%;width:12px;height:22px;background:#3a3d34;opacity:.7}
+  .castle.l{left:3%}.castle.r{right:3%;transform:scaleX(-1)}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:40%;
+    background:repeating-linear-gradient(90deg,#6d8b4c 0 40px,#658344 40px 80px);border-top:6px solid #4e6b34;}
+
+  /* ---- 顶部状态栏 ---- */
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .team{flex:1;display:flex;align-items:center;gap:8px}
+  .team.right{flex-direction:row-reverse}
+  .crest{width:46px;height:52px;flex:none;position:relative;filter:drop-shadow(0 3px 3px #0008)}
+  .crest svg{width:100%;height:100%}
+  .hpwrap{position:relative;flex:1;max-width:380px;height:24px;background:linear-gradient(#2b1a0c,#5a3418);border:3px solid var(--gold-dk);border-radius:14px;padding:2px;box-shadow:inset 0 2px 6px #000,0 0 0 2px #1a0f07}
+  .hpwrap.right{transform:scaleX(-1)}
+  .hp{height:100%;border-radius:9px;transition:width .5s ease;position:relative}
+  .hp.red{background:linear-gradient(#e8635a,#a5221d 60%,#7a1512);box-shadow:inset 0 2px 3px #fff6}
+  .hp.blue{background:linear-gradient(#77b3ef,#2f6db5 60%,#1d4c85);box-shadow:inset 0 2px 3px #fff6}
+  .hpnum{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-weight:bold;font-size:13px;text-shadow:0 1px 3px #000;z-index:2}
+  .hpwrap.right .hpnum{transform:translate(50%,-50%) scaleX(-1)}
+  .timer{flex:none;min-width:112px;text-align:center;font-size:26px;font-weight:bold;color:#3b2612;
+    background:linear-gradient(#f3d98c,#c99540);border:4px solid var(--gold-dk);border-radius:12px;padding:2px 12px;
+    box-shadow:inset 0 2px 4px #fff8,0 3px 0 #6b451a,0 6px 12px #0007;letter-spacing:2px}
+  .timer.warn{color:#a5221d;animation:pulse .6s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.06)}}
+  .btn-icon{position:absolute;top:52px;width:38px;height:38px;border-radius:50%;border:3px solid var(--gold-dk);
+    background:linear-gradient(#f3d98c,#b98435);box-shadow:0 3px 0 #6b451a,0 5px 10px #0007;color:#5a3418;font-size:18px;cursor:pointer;z-index:6;font-weight:bold}
+  .btn-icon.left{left:16px}.btn-icon.right{right:16px}
+  .btn-icon:active{transform:translateY(2px);box-shadow:0 1px 0 #6b451a}
+
+  /* ---- 队伍横幅 ---- */
+  .banner{position:absolute;top:96px;z-index:4;font-weight:bold;font-size:17px;letter-spacing:1px;color:#fff;
+    padding:5px 26px;text-transform:uppercase;box-shadow:0 4px 8px #0007;border:2px solid #ffffff44;border-radius:4px;text-shadow:0 2px 3px #000}
+  .banner.l{left:5%;background:linear-gradient(#c0392b,#7a1d17);transform:rotate(-3deg)}
+  .banner.r{right:5%;background:linear-gradient(#3a78c2,#1d4c85);transform:rotate(3deg)}
+
+  /* ---- 题目区 ---- */
+  .quiz{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:94%;max-width:900px;z-index:3}
+  .qhead{text-align:center;margin-bottom:8px}
+  .tag{display:inline-block;background:#3a2616;color:var(--gold-lt);border:2px solid var(--gold-dk);
+    border-radius:20px;padding:3px 16px;font-size:12px;letter-spacing:1px;box-shadow:0 2px 6px #0008}
+  .prompt{position:relative;margin:10px auto;width:96%;min-height:96px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(#f7ebcf,#e7d19c);border:5px solid var(--gold-dk);border-radius:18px;
+    box-shadow:inset 0 0 0 3px #fff6,inset 0 4px 18px #b9843555,0 8px 20px #0008;padding:14px 26px}
+  .prompt::before,.prompt::after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:var(--gold-dk);font-size:22px}
+  .prompt::before{left:12px}.prompt::after{right:12px}
+  .prompt .cn{font-size:34px;font-weight:bold;color:var(--ink);letter-spacing:2px;text-align:center}
+  .prompt .en{font-size:30px;font-weight:bold;color:var(--ink);font-style:italic;text-align:center}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px auto 0;width:96%}
+  .opt{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px;cursor:pointer;
+    background:linear-gradient(#f7ebcf,#e9d5a4);border:4px solid var(--gold-dk);border-radius:14px;
+    box-shadow:inset 0 0 0 2px #fff7,0 5px 0 #6b451a,0 8px 14px #0007;transition:transform .08s,box-shadow .08s}
+  .opt:hover{transform:translateY(-2px)}
+  .opt:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #fff7,0 2px 0 #6b451a}
+  .opt .key{width:34px;height:34px;flex:none;border-radius:50%;background:linear-gradient(#7a4a22,#4a2c14);color:var(--gold-lt);
+    display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px;border:2px solid var(--gold);box-shadow:inset 0 2px 3px #fff3}
+  .opt .txt{font-size:19px;color:var(--ink);font-weight:600;text-align:left}
+  .opt.correct{background:linear-gradient(#b6e08a,#6fa544);border-color:#3d6b1f;animation:pop .3s}
+  .opt.wrong{background:linear-gradient(#ea9a92,#c0392b);border-color:#7a1d17;animation:shake .35s}
+  .opt.dim{opacity:.45}
+  @keyframes pop{50%{transform:scale(1.04)}}
+  @keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+  .progress{position:absolute;right:16px;bottom:16px;z-index:5;background:#2b1a0cdd;border:2px solid var(--gold-dk);border-radius:10px;
+    color:var(--gold-lt);padding:6px 14px;font-size:13px;box-shadow:0 3px 8px #0008}
+  .progress b{color:#fff;font-size:17px}
+
+  /* ---- 暂停遮罩 ---- */
+  .overlay{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#0a0604aa;backdrop-filter:blur(3px)}
+  .overlay.on{display:flex}
+  .panel{position:relative;width:min(560px,90%);background:linear-gradient(#f7ebcf,#e7d19c);border:10px solid var(--wood-lt);
+    border-radius:22px;padding:34px 30px 26px;text-align:center;box-shadow:0 0 0 4px var(--gold-dk),0 20px 60px #000}
+  .panel::before,.panel::after{content:"";position:absolute;width:26px;height:26px;border:4px solid var(--gold);
+    border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#a8761f);top:10px;box-shadow:0 2px 4px #0007}
+  .panel::before{left:10px}.panel::after{right:10px}
+  .panel h2{margin:0 0 4px;font-size:44px;letter-spacing:4px;color:var(--ink);font-family:Georgia,serif;text-transform:uppercase}
+  .panel .sub{color:#7a4a22;font-size:13px;letter-spacing:2px;margin-bottom:18px}
+  .rule{height:3px;width:60%;margin:0 auto 20px;background:linear-gradient(90deg,transparent,var(--gold-dk),transparent)}
+  .panel p{color:#5a3418;font-size:15px;line-height:1.7}
+
+  /* ---- 按钮 ---- */
+  .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;cursor:pointer;font-weight:bold;color:#fff;
+    border-radius:12px;padding:11px 22px;font-size:15px;letter-spacing:1px;margin:5px;
+    border:3px solid var(--gold-dk);box-shadow:0 4px 0 #6b451a,0 6px 12px #0007;text-shadow:0 1px 2px #0006;transition:transform .08s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6b451a}
+  .btn.main{background:linear-gradient(#e8a93c,#c4761b);color:#3b2612;text-shadow:none;font-size:19px;padding:13px 40px}
+  .btn.gray{background:linear-gradient(#6b6b6b,#3d3d3d)}
+  .btn.red{background:linear-gradient(#d25048,#8e201b)}
+  .btn.sm{padding:7px 14px;font-size:13px}
+
+  /* ---- 词表编辑器 ---- */
+  .editor{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;background:#1c130b}
+  .editor.on{display:flex}
+  .ed-head{display:flex;align-items:center;gap:12px;padding:14px 20px;background:linear-gradient(#4a2c14,#2b1a0c);border-bottom:3px solid var(--gold-dk)}
+  .ed-head h1{margin:0;color:var(--gold-lt);font-size:20px;flex:1;letter-spacing:1px}
+  .ed-head .hint{color:#c9b48a;font-size:12px}
+  .ed-tools{padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;background:#2b1a0c;border-bottom:2px solid #6b451a}
+  .ed-body{flex:1;overflow:auto;padding:14px 20px}
+  table{width:100%;border-collapse:collapse;color:#f0dfba}
+  th,td{padding:7px 8px;text-align:left;border-bottom:1px solid #6b451a;font-size:14px}
+  th{position:sticky;top:0;background:#3a2616;color:var(--gold-lt);z-index:1;font-size:12px;letter-spacing:1px}
+  td input,td select{width:100%;background:#241709;border:1px solid #6b451a;color:#f0dfba;padding:6px 8px;border-radius:6px;font-size:14px;font-family:inherit}
+  td input:focus,td select:focus{outline:2px solid var(--gold)}
+  td.idx{color:#a8895a;width:38px}
+  td.act{width:52px;text-align:center}
+  .del{cursor:pointer;color:#e88;background:none;border:none;font-size:18px}
+  .del:hover{color:#f44}
+  .ed-foot{padding:12px 20px;background:#2b1a0c;border-top:3px solid var(--gold-dk);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ed-foot .count{color:#c9b48a;font-size:13px;flex:1}
+  .toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:50;background:#2b1a0cee;color:#fff;
+    padding:10px 22px;border-radius:24px;border:2px solid var(--gold);font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.on{opacity:1}
+
+  /* ---- 结算 ---- */
+  .score-big{font-size:60px;font-family:Georgia,serif;color:var(--gold-dk);font-weight:bold;margin:6px 0}
+  .stat-row{display:flex;justify-content:center;gap:26px;margin:14px 0;flex-wrap:wrap}
+  .stat{min-width:90px;background:#ffffff88;border:2px solid var(--gold-dk);border-radius:12px;padding:8px}
+  .stat b{display:block;font-size:26px;color:var(--red)}
+  .stat span{font-size:12px;color:#7a4a22}
+  .review{margin:10px 0;max-height:150px;overflow:auto;text-align:left;font-size:13px;color:#5a3418}
+  .review div{padding:3px 8px;border-bottom:1px dashed #c9a860}
+  @media(max-width:560px){
+    .prompt .cn{font-size:26px}.prompt .en{font-size:23px}
+    .opt .txt{font-size:16px}.panel h2{font-size:34px}
+    .banner{font-size:13px;top:92px}.crest{width:34px;height:40px}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="sky"></div><div class="hills"></div>
+  <div class="castle l"></div><div class="castle r"></div>
+  <div class="ground"></div>
+
+  <!-- 顶部血条 / 计时 -->
+  <div class="topbar">
+    <div class="team">
+      <div class="crest"><svg viewBox="0 0 40 46"><path d="M20 1 L38 7 V24 Q38 38 20 45 Q2 38 2 24 V7 Z" fill="#a5221d" stroke="#f3d98c" stroke-width="2.5"/><path d="M20 8 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 4 -7-4 1.5-7.5 -5.5-5 7.5-1z" fill="#f3d98c"/></svg></div>
+      <div class="hpwrap"><div class="hp red" id="hpRed" style="width:100%"></div><span class="hpnum" id="hpRedN">150</span></div>
+    </div>
+    <div class="timer" id="timer">02:00</div>
+    <div class="team right">
+      <div class="crest"><svg viewBox="0 0 40 46"><path d="M20 1 L38 7 V24 Q38 38 20 45 Q2 38 2 24 V7 Z" fill="#1d4c85" stroke="#f3d98c" stroke-width="2.5"/><path d="M20 8 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 4 -7-4 1.5-7.5 -5.5-5 7.5-1z" fill="#f3d98c"/></svg></div>
+      <div class="hpwrap right"><div class="hp blue" id="hpBlue" style="width:100%"></div><span class="hpnum" id="hpBlueN">150</span></div>
+    </div>
+  </div>
+  <button class="btn-icon left" id="pauseBtn" title="暂停">Ⅱ</button>
+  <button class="btn-icon right" id="editBtn" title="编辑词表">✎</button>
+  <div class="banner l">Red Team（你）</div>
+  <div class="banner r">Computer（电脑）</div>
+
+  <!-- 题目 -->
+  <div class="quiz" id="quiz">
+    <div class="qhead"><span class="tag" id="qtag">中译英 · 短语</span></div>
+    <div class="prompt"><div class="cn" id="qprompt">想出，提出</div></div>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="progress">正确 <b id="correctN">0</b> / 已答 <b id="answeredN">0</b></div>
+
+  <!-- 暂停面板 -->
+  <div class="overlay on" id="ovPause">
+    <div class="panel">
+      <h2>Paused</h2><div class="sub">BATTLE PAUSED</div><div class="rule"></div>
+      <p>游戏已暂停<br><span style="font-size:12px;color:#8a6a3a">空格键 / 点按继续</span></p>
+      <div style="margin-top:16px">
+        <button class="btn main" id="resumeBtn">▶ 继续</button>
+        <button class="btn gray sm" id="restartBtn">重新开始</button>
+        <button class="btn gray sm" id="homeBtn">编辑词表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 开始面板 -->
+  <div class="overlay" id="ovStart">
+    <div class="panel">
+      <h2 style="font-size:36px">词汇对战</h2><div class="sub">WORD ARENA · 自定义词表版</div><div class="rule"></div>
+      <p id="startInfo">当前词表：<b>0</b> 个单词<br>题型：中译英 / 英译中 / 拼写<br>快捷键 <b>Q W A S</b> 对应四个选项</p>
+      <div style="margin-top:16px">
+        <button class="btn main" id="startBtn">开始对战</button>
+        <button class="btn gray" id="startEditBtn">编辑词表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结算面板 -->
+  <div class="overlay" id="ovEnd">
+    <div class="panel">
+      <h2 id="endTitle" style="font-size:38px">胜利！</h2><div class="sub" id="endSub">BATTLE RESULT</div><div class="rule"></div>
+      <div class="score-big" id="endScore">0</div>
+      <div class="stat-row">
+        <div class="stat"><b id="stCorrect">0</b><span>答对</span></div>
+        <div class="stat"><b id="stWrong">0</b><span>答错</span></div>
+        <div class="stat"><b id="stRate">0%</b><span>正确率</span></div>
+      </div>
+      <div class="review" id="reviewBox"></div>
+      <div style="margin-top:10px">
+        <button class="btn main" id="againBtn">再来一局</button>
+        <button class="btn gray" id="endEditBtn">编辑词表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 词表编辑器 -->
+  <div class="editor" id="editor">
+    <div class="ed-head">
+      <h1>✎ 词表编辑器</h1>
+      <span class="hint">改完点“保存并测试”，立刻开一局</span>
+      <button class="btn gray sm" id="edClose">返回游戏</button>
+    </div>
+    <div class="ed-tools">
+      <button class="btn sm" id="edAdd">+ 添加单词</button>
+      <button class="btn gray sm" id="edReset">恢复默认词表</button>
+      <button class="btn gray sm" id="edPaste">批量粘贴导入</button>
+      <span style="color:#8a6a3a;font-size:12px;align-self:center">格式：每行“中文 英文”，如：想出，提出 come up with</span>
+    </div>
+    <div class="ed-body">
+      <table>
+        <thead><tr><th class="idx">#</th><th style="width:38%">中文提示</th><th style="width:38%">英文答案</th><th style="width:18%">分组</th><th class="act">删除</th></tr></thead>
+        <tbody id="edRows"></tbody>
+      </table>
+    </div>
+    <div class="ed-foot">
+      <span class="count" id="edCount">共 0 个单词</span>
+      <button class="btn main sm" id="edSave">保存并测试</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ============ 默认词表（截图里那组短语 + 常用词） ============ */
+const DEFAULT_WORDS = [
+  {cn:"想出，提出", en:"come up with", group:"短语"},
+  {cn:"与…一起来；随同", en:"come along with", group:"短语"},
+  {cn:"发生；出现", en:"come about", group:"短语"},
+  {cn:"提出（观点）", en:"put forward", group:"短语"},
+  {cn:"查阅；向上看", en:"look up", group:"短语"},
+  {cn:"照顾", en:"look after", group:"短语"},
+  {cn:"期待；盼望", en:"look forward to", group:"短语"},
+  {cn:"放弃", en:"give up", group:"短语"},
+  {cn:"分发；散发", en:"give out", group:"短语"},
+  {cn:"查明；弄清", en:"find out", group:"短语"},
+  {cn:"积极参加", en:"take an active part in", group:"短语"},
+  {cn:"对…感兴趣", en:"be interested in", group:"短语"},
+  {cn:"擅长", en:"be good at", group:"短语"},
+  {cn:"与…相处融洽", en:"get along well with", group:"短语"},
+  {cn:"借助；通过…方式", en:"by means of", group:"短语"},
+  {cn:"结果是；证明是", en:"turn out", group:"短语"},
+  {cn:"处理；应对", en:"deal with", group:"短语"},
+  {cn:"立德树人（教育）", en:"moral education", group:"短语"},
+  {cn:"忍不住做某事", en:"can't help doing", group:"短语"},
+  {cn:"习惯于", en:"be used to", group:"短语"}
+];
+
+const KEY="word_arena_custom_v1";
+let words = load();
+let state = null;
+let timerId=null, aiId=null, lock=false;
+
+function load(){try{const s=localStorage.getItem(KEY);if(s){const a=JSON.parse(s);if(Array.isArray(a)&&a.length)return a}}catch(e){}return DEFAULT_WORDS.map(o=>({...o}))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(words))}catch(e){}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function fmt(s){s=Math.max(0,s);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+/* ============ 出题 ============ */
+function makeQuestions(n){
+  const pool=shuffle(words.slice());
+  const qs=[];
+  for(let i=0;i<n && i<pool.length;i++){
+    const w=pool[i];
+    const roll=Math.random();
+    let type = roll<0.45?'cn2en' : roll<0.75?'en2cn':'spell';
+    if(!/^[a-zA-Z ]+$/.test(w.en)) type='cn2en';
+    const others=pool.filter(x=>x!==w && x.en.toLowerCase()!==w.en.toLowerCase());
+    let opts, ans, prompt, cls;
+    if(type==='en2cn'){
+      ans=w.cn; prompt=w.en; cls='英译中 · 选中文';
+      const dis=shuffle(others.map(x=>x.cn).filter(v=>v&&v!==ans)).slice(0,3);
+      opts=shuffle([ans,...dis]);
+    }else{
+      ans=w.en; prompt=w.cn; cls= type==='spell'?'拼写 · 选英文':'中译英 · 选英文';
+      const dis=shuffle(others.map(x=>x.en).filter(v=>v&&v!==ans)).slice(0,3);
+      opts=shuffle([ans,...dis]);
+    }
+    // 干扰项不足时用占位补齐
+    let k=1;
+    while(opts.length<4){opts.push('—— 选项'+(++k));}
+    qs.push({prompt,ans,opts,type,cls});
+  }
+  return qs;
+}
+
+/* ============ 对战流程 ============ */
+function startGame(){
+  clearInterval(timerId);clearInterval(aiId);
+  if(words.length<2){toast('至少需要 2 个单词');return}
+  const total=Math.min(words.length,12);
+  state={qs:makeQuestions(total),i:0,correct:0,answered:0,wrong:[],red:150,blue:150,time:120,over:false,typed:''};
+  lock=false;
+  updateHP();renderQ();
+  hide('ovStart');hide('ovEnd');hide('ovPause');
+  document.getElementById('timer').textContent=fmt(state.time);
+  timerId=setInterval(()=>{
+    if(state.over||document.getElementById('ovPause').classList.contains('on'))return;
+    state.time--;document.getElementById('timer').textContent=fmt(state.time);
+    document.getElementById('timer').classList.toggle('warn',state.time<=15);
+    if(state.time<=0)endGame();
+  },1000);
+  // 电脑答题：每隔几秒扣玩家血
+  aiId=setInterval(()=>{
+    if(state.over||lock||document.getElementById('ovPause').classList.contains('on'))return;
+    if(Math.random()<0.55){state.red=Math.max(0,state.red-4);updateHP();flashCrest('left');if(state.red<=0)endGame();}
+  },4200);
+}
+function updateHP(){
+  document.getElementById('hpRed').style.width=state.red/1.5+'%';
+  document.getElementById('hpBlue').style.width=state.blue/1.5+'%';
+  document.getElementById('hpRedN').textContent=state.red;
+  document.getElementById('hpBlueN').textContent=state.blue;
+}
+function flashCrest(side){const el=document.querySelector('.crest'+(side==='right'?'.right':''));el.style.transform='scale(1.25)';setTimeout(()=>el.style.transform='',220)}
+function renderQ(){
+  if(!state||state.i>=state.qs.length||state.over){endGame();return}
+  const q=state.qs[state.i];
+  document.getElementById('qtag').textContent=q.cls;
+  const p=document.getElementById('qprompt');
+  if(q.type==='en2cn'){p.className='en';p.textContent=q.prompt}else{p.className='cn';p.textContent=q.prompt}
+  const box=document.getElementById('opts');box.innerHTML='';
+  const keys=['Q','W','A','S'];
+  q.opts.forEach((o,i)=>{
+    const d=document.createElement('div');d.className='opt';
+    d.innerHTML='<span class="key">'+keys[i]+'</span><span class="txt"></span>';
+    d.querySelector('.txt').textContent=o;
+    d.onclick=()=>answer(i,d);
+    box.appendChild(d);
+  });
+  document.getElementById('correctN').textContent=state.correct;
+  document.getElementById('answeredN').textContent=state.answered;
+}
+function answer(i,node){
+  if(lock||!state||state.over)return;lock=true;
+  const q=state.qs[state.i];const ok=q.opts[i]===q.ans;
+  state.answered++;
+  document.querySelectorAll('.opt').forEach((el,idx)=>{
+    if(q.opts[idx]===q.ans)el.classList.add('correct');
+    else if(idx===i)el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  if(ok){state.correct++;state.blue=Math.max(0,state.blue-12);updateHP();flashCrest('right');}
+  else{state.red=Math.max(0,state.red-8);updateHP();state.wrong.push(q);flashCrest('left');}
+  document.getElementById('correctN').textContent=state.correct;
+  document.getElementById('answeredN').textContent=state.answered;
+  if(state.blue<=0||state.red<=0){setTimeout(endGame,650);return}
+  setTimeout(()=>{state.i++;lock=false;renderQ()},700);
+}
+function endGame(){
+  if(!state||state.over)return;state.over=true;
+  clearInterval(timerId);clearInterval(aiId);
+  const win=state.blue<=0 || (state.red>state.blue && state.correct>state.wrong.length);
+  document.getElementById('endTitle').textContent=win?'胜利！':'再来一次';
+  document.getElementById('endTitle').style.color=win?'#a5221d':'#2f6db5';
+  const rate=state.answered?Math.round(state.correct/state.answered*100):0;
+  document.getElementById('endScore').textContent=rate+'%';
+  document.getElementById('stCorrect').textContent=state.correct;
+  document.getElementById('stWrong').textContent=state.wrong.length;
+  document.getElementById('stRate').textContent=state.answered?state.i+'/'+state.qs.length:'-';
+  const rv=document.getElementById('reviewBox');
+  rv.innerHTML=state.wrong.length?('<b style="color:#7a1d17">本局错词：</b>'+state.wrong.map(q=>'<div>'+esc(q.prompt)+' → '+esc(q.ans)+'</div>').join('')):'<div style="color:#3d6b1f">全对，太棒了！🎉</div>';
+  show('ovEnd');
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+/* ============ 编辑器 ============ */
+function renderEditor(){
+  const tb=document.getElementById('edRows');tb.innerHTML='';
+  words.forEach((w,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td class="idx">'+(i+1)+'</td>'+
+      '<td><input data-i="'+i+'" data-k="cn" value="'+esc(w.cn)+'"></td>'+
+      '<td><input data-i="'+i+'" data-k="en" value="'+esc(w.en)+'"></td>'+
+      '<td><input data-i="'+i+'" data-k="group" value="'+esc(w.group||'')+'"></td>'+
+      '<td class="act"><button class="del" data-i="'+i+'">✕</button></td>';
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('input').forEach(inp=>inp.oninput=e=>{
+    const w=words[+e.target.dataset.i];w[e.target.dataset.k]=e.target.value;
+  });
+  tb.querySelectorAll('.del').forEach(b=>b.onclick=e=>{
+    words.splice(+e.target.dataset.i,1);renderEditor();
+  });
+  document.getElementById('edCount').textContent='共 '+words.length+' 个单词';
+}
+function openEditor(){renderEditor();show('editor');hide('ovStart');hide('ovEnd');hide('ovPause')}
+function closeEditor(){hide('editor');if(!state||state.over)show('ovStart');else show('ovPause')}
+function show(id){document.getElementById(id).classList.add('on')}
+function hide(id){document.getElementById(id).classList.remove('on')}
+
+/* ============ 事件绑定 ============ */
+document.getElementById('startBtn').onclick=startGame;
+document.getElementById('againBtn').onclick=startGame;
+document.getElementById('resumeBtn').onclick=()=>hide('ovPause');
+document.getElementById('pauseBtn').onclick=()=>{if(state&&!state.over)show('ovPause')};
+document.getElementById('restartBtn').onclick=startGame;
+document.getElementById('homeBtn').onclick=openEditor;
+document.getElementById('editBtn').onclick=openEditor;
+document.getElementById('startEditBtn').onclick=openEditor;
+document.getElementById('endEditBtn').onclick=openEditor;
+document.getElementById('edClose').onclick=closeEditor;
+document.getElementById('edAdd').onclick=()=>{words.push({cn:'新中文',en:'new word',group:'自定义'});renderEditor();document.getElementById('edRows').lastChild.querySelector('input').focus()};
+document.getElementById('edReset').onclick=()=>{if(confirm('恢复为默认词表？当前修改将丢失。')){words=DEFAULT_WORDS.map(o=>({...o}));renderEditor();toast('已恢复默认词表')}};
+document.getElementById('edPaste').onclick=()=>{
+  const txt=prompt('批量粘贴：每行“中文 英文”（可分两栏用 Tab 隔开）');
+  if(!txt||!txt.trim())return;
+  let n=0;
+  txt.split(/\n+/).forEach(line=>{
+    line=line.trim();if(!line)return;
+    const parts=line.split(/[\t]+|\s{2,}|\s(?=[A-Za-z])/);
+    if(parts.length>=2){
+      const en=parts.pop().trim();const cn=parts.join(' ').trim();
+      if(cn&&en){words.push({cn,en,group:'导入'});n++}
+    }
+  });
+  renderEditor();toast('导入 '+n+' 个单词');
+};
+document.getElementById('edSave').onclick=()=>{
+  words=words.filter(w=>w.cn.trim()&&w.en.trim());
+  save();toast('已保存 '+words.length+' 个单词，开始测试！');
+  document.getElementById('startInfo').innerHTML='当前词表：<b>'+words.length+'</b> 个单词<br>题型：中译英 / 英译中 / 拼写<br>快捷键 <b>Q W A S</b> 对应四个选项';
+  hide('editor');startGame();
+};
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('editor').classList.contains('on'))return;
+  if(e.code==='Space'){e.preventDefault();if(state&&!state.over)document.getElementById('ovPause').classList.toggle('on');return}
+  if(!state||state.over||lock||document.getElementById('ovPause').classList.contains('on'))return;
+  const map={KeyQ:0,KeyW:1,KeyA:2,KeyS:3};
+  if(e.code in map){const el=document.querySelectorAll('.opt')[map[e.code]];if(el)el.click()}
+});
+
+/* ============ 初始化 ============ */
+document.getElementById('startInfo').innerHTML='当前词表：<b>'+words.length+'</b> 个单词<br>题型：中译英 / 英译中 / 拼写<br>快捷键 <b>Q W A S</b> 对应四个选项';
+show('ovStart');
+</script>
+</body>
+</html>

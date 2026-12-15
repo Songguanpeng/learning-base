@@ -1,0 +1,55 @@
+/* =========================================================
+   教材单元 / 课文结构（依据课本目录与词语表核对）
+   单元顺序、课文编号、课文题目、语文园地归属，均按课本原文
+   ========================================================= */
+window.UNITS = [
+  {id:'u1',no:'第一单元',theme:'校园生活',color:'#3f9d7a',lessons:[
+    {no:'第1课',title:'大青树下的小学',group:'1'},
+    {no:'第2课',title:'花的学校',group:'2'},
+    {no:'第3课',title:'不懂就要问',group:null,lite:1},
+    {no:'语文园地一',title:'语文园地一',group:null}
+  ]},
+  {id:'u2',no:'第二单元',theme:'金色秋天',color:'#e07a3f',lessons:[
+    {no:'第4课',title:'古诗三首',group:null},
+    {no:'第5课',title:'铺满金色巴掌的水泥道',group:'5'},
+    {no:'第6课',title:'秋天的雨',group:'6'},
+    {no:'第7课',title:'听听，秋的声音',group:null,lite:1},
+    {no:'语文园地二',title:'语文园地二',group:null}
+  ]},
+  {id:'u3',no:'第三单元',theme:'童话世界',color:'#6c5ce7',lessons:[
+    {no:'第8课',title:'总也倒不了的老屋',group:'8'},
+    {no:'第9课',title:'犟龟',group:null,lite:1},
+    {no:'第10课',title:'小狗学叫',group:null,lite:1},
+    {no:'语文园地三',title:'语文园地三',group:'语文园地三'}
+  ]},
+  {id:'u4',no:'第四单元',theme:'奇幻童话',color:'#2f86c6',lessons:[
+    {no:'第11课',title:'宝葫芦的秘密（节选）',group:'11'},
+    {no:'第12课',title:'在牛肚子里旅行',group:'12'},
+    {no:'第13课',title:'一块奶酪',group:null,lite:1},
+    {no:'语文园地四',title:'语文园地四',group:'语文园地四'}
+  ]},
+  {id:'u5',no:'第五单元',theme:'留心观察',color:'#f5b301',lessons:[
+    {no:'第14课',title:'搭船的鸟',group:'14'},
+    {no:'第15课',title:'金色的草地',group:'15'}
+  ]},
+  {id:'u6',no:'第六单元',theme:'祖国山河',color:'#1f9e8f',lessons:[
+    {no:'第16课',title:'富饶的西沙群岛',group:'16'},
+    {no:'第17课',title:'海滨小城',group:'17'},
+    {no:'第18课',title:'美丽的小兴安岭',group:'18'},
+    {no:'第19课',title:'香港，璀璨的明珠',group:null,lite:1},
+    {no:'语文园地五',title:'语文园地五',group:null}
+  ]},
+  {id:'u7',no:'第七单元',theme:'大自然的秘密',color:'#e2534b',lessons:[
+    {no:'第20课',title:'古诗三首',group:null},
+    {no:'第21课',title:'大自然的声音',group:'21'},
+    {no:'第22课',title:'读不完的大书',group:'22'},
+    {no:'语文园地六',title:'语文园地六',group:'语文园地六'}
+  ]},
+  {id:'u8',no:'第八单元',theme:'美好品质',color:'#8a63d2',lessons:[
+    {no:'第23课',title:'司马光',group:null},
+    {no:'第24课',title:'一定要争气',group:'24'},
+    {no:'第25课',title:'手术台就是阵地',group:'25'},
+    {no:'第26课',title:'一个粗瓷大碗',group:null,lite:1},
+    {no:'语文园地七',title:'语文园地七',group:'语文园地七'}
+  ]}
+];

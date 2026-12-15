@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词塔攻坚 Word Siege · 八上 Unit 3 词汇对战</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cinzel:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* ============ 基础 ============ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Noto Sans SC',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  color:#e9eefc;
+  background:
+    radial-gradient(1200px 600px at 18% -10%, #1d2a55 0%, transparent 60%),
+    radial-gradient(900px 500px at 88% 8%, #33203f 0%, transparent 62%),
+    radial-gradient(1200px 800px at 50% 120%, #0d1b34 0%, transparent 70%),
+    #070b16;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.75) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 28% 62%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 46% 12%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 44%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 78% 22%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 91% 66%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 36% 84%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 70% 88%, rgba(255,255,255,.45) 50%, transparent 51%);
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.55}to{opacity:.95}}
+::selection{background:rgba(245,196,81,.35)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+[hidden]{display:none !important}
+
+/* ============ 框架 ============ */
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+header.top{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px clamp(14px,3vw,30px);
+  background:linear-gradient(180deg,rgba(7,11,22,.94),rgba(7,11,22,.62));
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{
+  width:34px;height:34px;flex:0 0 auto;border-radius:9px;
+  background:linear-gradient(150deg,#f7d276,#c8871f 55%,#8a4f10);
+  display:grid;place-items:center;font-size:17px;color:#2a1a02;
+  box-shadow:0 4px 14px rgba(200,135,31,.4), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.brand b{font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.14em;display:block;line-height:1.1}
+.brand small{font-size:11px;color:#8f9ec4;letter-spacing:.08em}
+.top-tools{display:flex;align-items:center;gap:8px}
+.tbtn{
+  font-size:13px;font-weight:500;padding:8px 13px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  color:#dbe4ff;transition:.18s;white-space:nowrap;
+}
+.tbtn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.tbtn.gold{background:linear-gradient(150deg,#f8d888,#d19a2c);color:#2b1c02;border-color:transparent;font-weight:700}
+.tbtn.gold:hover{filter:brightness(1.07)}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.screen{display:none;flex:1;min-height:0}
+.screen.active{display:flex;flex-direction:column}
+
+/* ============ 首页 ============ */
+#s-home{overflow-y:auto;padding:clamp(18px,4vh,44px) clamp(14px,4vw,32px) 40px}
+.home-wrap{width:min(1080px,100%);margin:0 auto}
+.hero{text-align:center;margin-bottom:clamp(20px,4vh,38px)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.22em;color:#9fb0d8;text-transform:uppercase;
+  padding:6px 14px;border:1px solid rgba(255,255,255,.14);border-radius:99px;
+  background:rgba(255,255,255,.04);margin-bottom:16px;
+}
+.hero h1{
+  margin:0;font-family:Cinzel,Georgia,serif;font-weight:900;
+  font-size:clamp(40px,8.4vw,86px);line-height:.96;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff6d8 8%,#f5c451 46%,#c7842a 78%,#f3d489 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(245,196,81,.28));
+}
+.hero h2{
+  margin:10px 0 0;font-size:clamp(17px,2.6vw,24px);font-weight:700;letter-spacing:.16em;color:#e7dcc0
+}
+.hero p.sub{margin:14px auto 0;max-width:640px;color:#9aa8c9;font-size:14.5px;line-height:1.85}
+.hr-orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px 0 0;color:#5a6a92}
+.hr-orn i{height:1px;width:clamp(40px,12vw,120px);background:linear-gradient(90deg,transparent,#5a6a92)}
+.hr-orn i:last-child{background:linear-gradient(90deg,#5a6a92,transparent)}
+.hr-orn span{font-size:12px;letter-spacing:.3em}
+
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,2vw,22px)}
+.mode{
+  position:relative;text-align:left;overflow:hidden;
+  padding:24px 22px 20px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  transition:.22s cubic-bezier(.2,.8,.2,1);
+}
+.mode::after{
+  content:'';position:absolute;inset:auto -30% -60% -30%;height:160px;
+  background:radial-gradient(closest-side,var(--glow),transparent 72%);opacity:.5;
+  pointer-events:none;
+}
+.mode:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.26);box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.mode.red{--glow:rgba(255,90,77,.55)}
+.mode.blue{--glow:rgba(84,150,255,.55)}
+.mode .ico{font-size:26px;margin-bottom:12px;display:block}
+.mode h3{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:.02em}
+.mode .tag{font-size:11.5px;color:#99a8cc;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:10px}
+.mode ul{margin:0 0 18px;padding-left:18px;color:#a9b6d4;font-size:13.4px;line-height:1.9}
+.mode .go{
+  display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;
+  padding:10px 20px;border-radius:11px;
+}
+.mode.red .go{background:linear-gradient(150deg,#ff8a72,#d63a26);color:#fff;box-shadow:0 8px 20px -8px rgba(214,58,38,.9)}
+.mode.blue .go{background:linear-gradient(150deg,#7fb4ff,#2a63d4);color:#fff;box-shadow:0 8px 20px -8px rgba(42,99,212,.9)}
+.mode .go:hover{filter:brightness(1.08)}
+.feats{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:clamp(20px,4vh,34px)}
+.feat{
+  font-size:12.5px;color:#a8b5d3;padding:7px 13px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);
+}
+.feat b{color:#f5c451;font-weight:700}
+
+/* ============ 战斗 ============ */
+#s-battle{padding:0 0 12px}
+.hud{
+  display:grid;grid-template-columns:1fr minmax(120px,.7fr) 1fr;
+  gap:clamp(8px,2vw,22px);align-items:center;
+  padding:12px clamp(10px,2.4vw,26px) 6px;
+}
+.side{
+  padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);transition:.3s;
+}
+.side.active{border-color:rgba(245,196,81,.55);background:rgba(245,196,81,.09);box-shadow:0 0 0 1px rgba(245,196,81,.25),0 0 24px -8px rgba(245,196,81,.7)}
+.side .row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.side .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.side.red .dot{background:#ff5a4d;box-shadow:0 0 10px #ff5a4d}
+.side.blue .dot{background:#5496ff;box-shadow:0 0 10px #5496ff}
+.side .nm{font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .hp{margin-left:auto;font-family:Cinzel,Georgia,serif;font-weight:900;font-size:15px}
+.hpbar{position:relative;height:9px;border-radius:99px;background:rgba(0,0,0,.45);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.hpbar > span{display:block;height:100%;width:100%;border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1);position:relative;z-index:2}
+.hpbar > .ghost{
+  position:absolute;left:0;top:0;height:100%;width:100%;border-radius:99px;z-index:1;
+  background:rgba(255,255,255,.55);transition:width .7s cubic-bezier(.25,.9,.3,1) .16s;
+}
+.side.red .hpbar > span{background:linear-gradient(90deg,#ff8f6f,#e03a26)}
+.side.blue .hpbar > span{background:linear-gradient(90deg,#8ec1ff,#2a63d4)}
+.side.right .row{flex-direction:row-reverse}
+.side.right .hp{margin-left:0;margin-right:auto}
+.center-hud{text-align:center}
+.center-hud .rnd{font-size:12px;letter-spacing:.2em;color:#93a2c5;margin-bottom:6px}
+.center-hud .rnd b{font-family:Cinzel,serif;font-size:15px;color:#e9eefc}
+.timerline{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.timerline > span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5ee7a8,#f5c451);transition:width .12s linear}
+.timerline.warn > span{background:linear-gradient(90deg,#ff9a5a,#ff3b30)}
+
+/* 战场 */
+.field{
+  position:relative;flex:1;min-height:clamp(200px,30vh,300px);margin:4px clamp(10px,2.4vw,26px) 10px;
+  border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);
+  background:#0d1630 url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K58ZbOUiOoyGUNx7eflc6eMZnpd") center 24% / cover no-repeat;
+  isolation:isolate;
+}
+.vignette{
+  position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .7s;
+  background:radial-gradient(120% 100% at 50% 50%,transparent 42%,rgba(175,22,10,.62) 100%);
+}
+.field.critical .vignette{opacity:1;animation:vignettePulse 1.7s ease-in-out infinite}
+@keyframes vignettePulse{0%,100%{opacity:.42}50%{opacity:.95}}
+.alarm{
+  position:absolute;top:10px;left:50%;transform:translate(-50%,-8px);z-index:9;
+  font-size:12px;font-weight:800;letter-spacing:.16em;color:#ffdbcf;white-space:nowrap;
+  padding:4px 14px;border-radius:99px;border:1px solid rgba(255,90,77,.5);
+  background:rgba(72,10,8,.8);box-shadow:0 0 20px rgba(255,60,40,.5);
+  opacity:0;transition:.3s;pointer-events:none;
+}
+.alarm.on{opacity:1;transform:translate(-50%,0);animation:alarmPulse 1.1s ease-in-out infinite}
+@keyframes alarmPulse{0%,100%{box-shadow:0 0 14px rgba(255,60,40,.4)}50%{box-shadow:0 0 32px rgba(255,80,50,.95)}}
+
+/* 飞龙 */
+.dragon{position:absolute;bottom:57%;width:clamp(78px,9.6vw,140px);z-index:4;pointer-events:none;
+  animation:hoverFly 5.4s ease-in-out infinite alternate}
+.dragon img{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,120,80,.22));
+  animation:wingBreath 1.8s ease-in-out infinite alternate;
+}
+.dragon.l{left:16%}
+.dragon.r{right:16%;animation-duration:6.6s;animation-direction:alternate-reverse}
+.dragon.r img{
+  transform:scaleX(-1);
+  animation-name:wingBreathL;
+  filter:hue-rotate(198deg) saturate(.92) brightness(1.06) drop-shadow(0 14px 18px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(90,160,255,.26));
+}
+@keyframes wingBreath{from{transform:scaleY(1) rotate(0deg)}to{transform:scaleY(.94) rotate(-1.2deg)}}
+@keyframes wingBreathL{from{transform:scaleX(-1) scaleY(1) rotate(0deg)}to{transform:scaleX(-1) scaleY(.94) rotate(1.2deg)}}
+@keyframes hoverFly{from{transform:translate(0,0)}to{transform:translate(14px,-18px)}}
+
+/* 小兵 */
+.troop{position:absolute;bottom:7%;width:clamp(32px,3.6vw,50px);z-index:5;pointer-events:none}
+.troop img{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.65));
+  animation:stepBob .26s ease-in-out infinite alternate;
+}
+.troop.l img{
+  filter:hue-rotate(200deg) saturate(.9) drop-shadow(0 4px 7px rgba(0,0,0,.65));
+}
+.troop.r{left:14%;animation:marchR 1.05s cubic-bezier(.3,0,.55,1) forwards}
+.troop.l{left:76%;animation:marchL 1.05s cubic-bezier(.3,0,.55,1) forwards}
+@keyframes marchR{from{left:14%;opacity:0}12%{opacity:1}to{left:70%;opacity:1}}
+@keyframes marchL{from{left:76%;opacity:0}12%{opacity:1}to{left:18%;opacity:1}}
+@keyframes stepBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.guard{position:absolute;bottom:6.5%;width:clamp(26px,2.8vw,40px);z-index:5;pointer-events:none;opacity:.96}
+.guard img{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.65));
+  animation:idleBob 2.4s ease-in-out infinite alternate;
+}
+.guard.b img{
+  filter:hue-rotate(200deg) saturate(.9) drop-shadow(0 4px 7px rgba(0,0,0,.65));
+}
+@keyframes idleBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+.castle{
+  position:absolute;bottom:2%;width:clamp(116px,17.5vw,220px);z-index:3;
+  transition:filter .3s;
+}
+.castle.left{left:clamp(2px,1.4vw,26px)}
+.castle.right{right:clamp(2px,1.4vw,26px);transform:scaleX(-1)}
+.castle .keep{
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.62));
+  transition:filter .55s ease;
+}
+.castle.dmg1 .keep{
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.62)) brightness(.9) saturate(.92) sepia(.14);
+}
+.castle.dmg2 .keep{
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.62)) brightness(.7) saturate(.7) sepia(.22);
+}
+.castle.fire .keep{
+  filter:drop-shadow(0 0 20px rgba(255,200,130,.45)) drop-shadow(0 14px 22px rgba(0,0,0,.62));
+}
+.castle.hit .keep{animation:shake .45s}
+.castle.dmg2::after{
+  content:'';position:absolute;left:8%;right:8%;top:6%;bottom:0;z-index:2;
+  background:radial-gradient(52% 42% at 50% 34%,rgba(255,132,44,.5),rgba(255,90,30,.16) 55%,transparent 74%);
+  animation:ruinFlicker 1.3s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes shake{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-4px,2px)}45%{transform:translate(4px,-2px)}
+  70%{transform:translate(-3px,1px)}
+}
+.hp-tag{z-index:7;
+  position:absolute;left:50%;transform:translateX(-50%);top:-6px;
+  font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;
+  background:rgba(7,12,24,.85);border:1px solid rgba(255,255,255,.16);white-space:nowrap;
+}
+.castle.right .hp-tag{z-index:7;transform:translateX(-50%) scaleX(-1)}
+
+/* 天空、火把、粒子等表现层 */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{
+  position:absolute;display:block;border-radius:50%;filter:blur(20px);
+  background:rgba(122,152,215,.16);
+}
+.sky i:nth-child(1){width:260px;height:56px;top:14%;left:-24%;animation:cloudMove 78s linear infinite}
+.sky i:nth-child(2){width:190px;height:40px;top:33%;left:-38%;background:rgba(160,182,232,.11);animation:cloudMove 104s linear infinite 9s}
+.sky i:nth-child(3){width:320px;height:66px;top:5%;left:-56%;animation:cloudMove 132s linear infinite 22s}
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(190vw)}}
+
+.torch{
+  position:absolute;bottom:7%;width:10px;height:18px;
+  border-radius:50% 50% 45% 45%;
+  background:radial-gradient(circle at 50% 72%,#fff5cf,#ffbe57 42%,#e2571d 74%,rgba(226,87,29,0) 82%);
+  box-shadow:0 0 20px 7px rgba(255,150,50,.32);
+  animation:torchFlick 1.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.castle.left .torch{left:44%}
+.castle.right .torch{right:44%}
+@keyframes torchFlick{
+  0%{transform:scale(1,1);opacity:.82}
+  55%{transform:scale(1.14,1.22) translateY(-2px);opacity:1}
+  100%{transform:scale(.94,1.04);opacity:.78}
+}
+
+.spark{
+  position:absolute;width:5px;height:5px;border-radius:50%;z-index:9;
+  background:#ffdc8a;box-shadow:0 0 10px 2px rgba(255,170,60,.85);
+  pointer-events:none;animation:sparkFly .78s cubic-bezier(.2,.7,.4,1) forwards;
+}
+@keyframes sparkFly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}
+}
+
+.field.hitstop{animation:hitPulse .26s ease-out}
+@keyframes hitPulse{0%{transform:scale(1)}35%{transform:scale(1.015)}100%{transform:scale(1)}}
+
+.castle .cracks,.castle .ruin{opacity:0;transition:opacity .55s}
+.castle.dmg1 .cracks{opacity:.75}
+.castle.dmg2 .cracks{opacity:.95}
+.castle.dmg2 .ruin{
+  opacity:1;animation:ruinFlicker 1.3s ease-in-out infinite alternate;
+}
+@keyframes ruinFlicker{
+  from{filter:drop-shadow(0 0 5px rgba(255,120,40,.45))}
+  to{filter:drop-shadow(0 0 16px rgba(255,150,60,.95))}
+}
+.castle.dmg2 .torch{opacity:0}
+
+.pop{
+  position:absolute;left:50%;top:24%;z-index:9;pointer-events:none;
+  transform:translateX(-50%);
+  font-family:Cinzel,Georgia,serif;font-weight:900;letter-spacing:.12em;
+  font-size:clamp(15px,2.4vw,24px);color:#ffd98a;
+  text-shadow:0 0 20px rgba(255,140,50,.95),0 2px 8px rgba(0,0,0,.8);
+  animation:popUp 1s ease-out forwards;
+}
+@keyframes popUp{
+  0%{opacity:0;transform:translate(-50%,12px) scale(.72)}
+  28%{opacity:1;transform:translate(-50%,0) scale(1.08)}
+  100%{opacity:0;transform:translate(-50%,-28px) scale(1)}
+}
+
+.side.pulse .hp{animation:hpGlow .45s ease-out}
+@keyframes hpGlow{0%{color:#fff;text-shadow:0 0 14px rgba(255,110,90,.95)}100%{color:inherit;text-shadow:none}}
+
+/* 飞行物 */
+.projectile{
+  position:absolute;bottom:26%;left:14%;z-index:6;pointer-events:none;
+  width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff8dc,#f5c451 45%,#d18b19 100%);
+  box-shadow:0 0 16px 5px rgba(245,196,81,.55);
+  animation-fill-mode:both;
+}
+.projectile.toLeft{
+  left:76%;
+  background:radial-gradient(circle at 34% 30%,#e8f3ff,#7fb0ff 45%,#2a63d4 100%);
+  box-shadow:0 0 16px 5px rgba(84,150,255,.55);
+}
+.projectile.toLeft{
+  background:radial-gradient(circle at 34% 30%,#e8f3ff,#7fb0ff 45%,#2a63d4 100%);
+  box-shadow:0 0 16px 5px rgba(84,150,255,.55);
+}
+.projectile.toRight{animation:flyR .6s cubic-bezier(.35,.05,.4,1) forwards}
+.projectile.toLeft{animation:flyL .6s cubic-bezier(.35,.05,.4,1) forwards}
+@keyframes flyR{
+  0%{left:14%;opacity:0;transform:translateY(0) scale(.5)}
+  15%{opacity:1;transform:translateY(-10px) scale(1)}
+  50%{transform:translateY(-46px) scale(1.05)}
+  100%{left:76%;opacity:.9;transform:translateY(-4px) scale(.9)}
+}
+@keyframes flyL{
+  0%{left:76%;opacity:0;transform:translateY(0) scale(.5) scaleX(-1)}
+  15%{opacity:1;transform:translateY(-10px) scale(1) scaleX(-1)}
+  50%{transform:translateY(-46px) scale(1.05) scaleX(-1)}
+  100%{left:14%;opacity:.9;transform:translateY(-4px) scale(.9) scaleX(-1)}
+}
+.dmg{
+  position:absolute;bottom:44%;font-family:Cinzel,serif;font-weight:900;
+  font-size:clamp(20px,3.4vw,38px);color:#ffe08a;pointer-events:none;z-index:8;
+  -webkit-text-stroke:1.5px rgba(60,20,0,.55);
+  text-shadow:0 0 18px rgba(255,140,40,.85),0 3px 10px rgba(0,0,0,.95);
+  animation:floatUp 1.15s cubic-bezier(.2,.9,.3,1) forwards;
+}
+.dmg.crit{color:#fff2c4;font-size:clamp(26px,4.6vw,48px);
+  text-shadow:0 0 24px rgba(255,90,40,.95),0 0 60px rgba(255,60,20,.6),0 3px 10px rgba(0,0,0,.95)}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(10px) scale(.5) rotate(-6deg)}
+  18%{opacity:1;transform:translateY(-4px) scale(1.35) rotate(2deg)}
+  34%{transform:translateY(-14px) scale(1.05) rotate(0)}
+  100%{opacity:0;transform:translateY(-78px) scale(.95)}
+}
+
+/* —— 吐息 / 飞石 / 震屏 —— */
+.dragon.attack{animation:dragonLunge .75s cubic-bezier(.3,1.2,.4,1) !important}
+@keyframes dragonLunge{
+  0%{transform:translate(0,0) scale(1)}
+  22%{transform:translate(7%,10%) scale(1.1) rotate(4deg)}
+  55%{transform:translate(4%,6%) scale(1.05) rotate(-2deg)}
+  100%{transform:translate(0,0) scale(1)}
+}
+.dragon.r.attack{animation-name:dragonLungeL !important}
+@keyframes dragonLungeL{
+  0%{transform:translate(0,0) scale(1)}
+  22%{transform:translate(-7%,10%) scale(1.1) rotate(-4deg)}
+  55%{transform:translate(-4%,6%) scale(1.05) rotate(2deg)}
+  100%{transform:translate(0,0) scale(1)}
+}
+.breath{
+  position:absolute;z-index:6;pointer-events:none;height:clamp(16px,2.2vw,30px);
+  transform-origin:left center;
+  background:linear-gradient(90deg,#fffbe8 0%,#ffd27a 18%,rgba(255,150,50,.82) 52%,rgba(255,80,15,0) 100%);
+  filter:blur(4px);border-radius:50% 100% 50% 100%/60% 60% 40% 40%;clip-path:polygon(0 18%,100% 44%,100% 56%,0 82%);
+  animation:breathGo .62s cubic-bezier(.15,.8,.3,1) forwards;
+}
+.breath.blue{
+  background:linear-gradient(90deg,#eaf6ff 0%,#9fd0ff 18%,rgba(80,160,255,.82) 52%,rgba(30,90,255,0) 100%);
+}
+@keyframes breathGo{
+  0%{opacity:0;transform:rotate(var(--ang)) scaleX(.12) scaleY(.4)}
+  24%{opacity:1;transform:rotate(var(--ang)) scaleX(.6) scaleY(.95)}
+  72%{opacity:.95;transform:rotate(var(--ang)) scaleX(1) scaleY(1.05)}
+  100%{opacity:0;transform:rotate(var(--ang)) scaleX(1.05) scaleY(1.25)}
+}
+.ember{
+  position:absolute;width:6px;height:6px;border-radius:50%;z-index:7;pointer-events:none;
+  background:radial-gradient(circle,#fff6d0,#ff9a3c 55%,rgba(255,90,20,0) 72%);
+  box-shadow:0 0 12px 3px rgba(255,140,40,.7);
+  animation:emberFly .85s ease-out forwards;
+}
+.ember.blue{
+  background:radial-gradient(circle,#eef8ff,#6fb4ff 55%,rgba(40,110,255,0) 72%);
+  box-shadow:0 0 12px 3px rgba(90,160,255,.7);
+}
+@keyframes emberFly{
+  0%{opacity:0;transform:translate(0,0) scale(.4)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(.7)}
+}
+.chunk{
+  position:absolute;z-index:7;pointer-events:none;border-radius:2px;
+  background:linear-gradient(155deg,#b9c0cc,#6c7789 55%,#333c4d);
+  clip-path:polygon(16% 0,100% 24%,76% 100%,0 70%);
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+  animation:chunkFly 1.05s cubic-bezier(.32,.62,.45,1) forwards;
+}
+@keyframes chunkFly{
+  0%{opacity:1;transform:translate(0,0) rotate(0deg)}
+  42%{opacity:1;transform:translate(calc(var(--dx) * .72),var(--dy)) rotate(calc(var(--rot) * .45))}
+  100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 210px)) rotate(var(--rot))}
+}
+.dust{
+  position:absolute;z-index:6;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,206,190,.75),rgba(150,142,128,.35) 55%,transparent 72%);
+  animation:dustPuff .9s ease-out forwards;
+}
+@keyframes dustPuff{
+  0%{opacity:.85;transform:translate(-50%,-50%) scale(.3)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}
+}
+.field.quake{animation:quake .34s cubic-bezier(.36,.07,.19,.97)}
+@keyframes quake{
+  0%{transform:translate(0,0) scale(1)}
+  12%{transform:translate(-7px,3px) scale(1.014)}
+  32%{transform:translate(6px,-4px) scale(1.008)}
+  52%{transform:translate(-4px,-2px) scale(1.004)}
+  74%{transform:translate(3px,2px) scale(1.002)}
+  100%{transform:translate(0,0) scale(1)}
+}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt.correct{animation:optPop .3s ease-out}
+.opt.wrong{animation:optShake .3s ease-out}
+@keyframes optPop{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes optShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.log{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:7;
+  display:flex;flex-direction:column-reverse;gap:3px;align-items:center;
+  max-width:64%;pointer-events:none;
+}
+.log div{
+  font-size:11.5px;color:#b9c6e2;background:rgba(6,11,22,.7);
+  padding:3px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.07);
+  animation:logIn .3s ease-out;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+/* 答题面板 */
+.quiz{
+  margin:0 clamp(10px,2.4vw,26px);
+  padding:clamp(12px,1.8vw,18px) clamp(12px,2vw,22px);
+  border-radius:16px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,rgba(20,29,48,.92),rgba(12,19,34,.96));
+  box-shadow:0 -10px 40px -20px rgba(0,0,0,.9);
+}
+.quiz-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{
+  font-size:11.5px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:7px;
+  background:rgba(245,196,81,.16);color:#f7d67d;border:1px solid rgba(245,196,81,.3);
+}
+.badge.ghost{background:rgba(255,255,255,.06);color:#a9b7d6;border-color:rgba(255,255,255,.12)}
+.combo{margin-left:auto;font-size:12.5px;font-weight:800;color:#ff9c5b;letter-spacing:.06em;opacity:0;transition:.25s}
+.combo.on{opacity:1;text-shadow:0 0 14px rgba(255,120,60,.8)}
+.energy{display:flex;gap:4px;margin-top:6px}
+.energy i{
+  flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.13);
+  transition:background .3s,box-shadow .3s;
+}
+.energy i.on{background:linear-gradient(90deg,#ffd27a,#ff8a3c);box-shadow:0 0 9px rgba(255,150,60,.85)}
+.side.right .energy{flex-direction:row-reverse}
+.thunder-btn{
+  padding:4px 13px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.04em;
+  background:linear-gradient(150deg,#ffe0a0,#e6621f);color:#2b1200;
+  box-shadow:0 0 20px rgba(255,140,50,.65);
+  animation:pulseBtn 1.1s ease-in-out infinite;
+}
+.thunder-btn:hover{filter:brightness(1.08)}
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.badge.crit{background:rgba(255,90,77,.18);color:#ffb3a8;border-color:rgba(255,90,77,.45)}
+.quiz.crit{
+  border-color:rgba(255,90,77,.5);
+  box-shadow:0 0 0 1px rgba(255,90,77,.22),0 0 46px -12px rgba(255,90,77,.75);
+}
+.prompt{
+  font-family:Cinzel,Georgia,'Noto Sans SC',serif;
+  font-size:clamp(24px,4.6vw,46px);font-weight:900;letter-spacing:.01em;
+  line-height:1.24;margin:4px 0 14px;word-break:break-word;
+  background:linear-gradient(180deg,#ffffff,#c9d6f2);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.prompt.zh{font-family:'Noto Sans SC',sans-serif;font-size:clamp(20px,3.6vw,36px);font-weight:800;letter-spacing:.03em}
+.prompt.listen{
+  font-family:'Noto Sans SC',sans-serif;font-size:clamp(19px,3vw,30px);
+  background:none;-webkit-text-fill-color:#f5c451;color:#f5c451;cursor:pointer;
+  display:inline-flex;align-items:center;gap:10px;letter-spacing:.04em;
+  border-bottom:2px dashed rgba(245,196,81,.45);padding-bottom:4px;
+}
+.prompt.listen:hover{-webkit-text-fill-color:#ffe6a8;color:#ffe6a8;border-bottom-color:rgba(245,196,81,.8)}
+.prompt.listen::before{content:'';width:0;height:0;border-left:12px solid #f5c451;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.2vw,11px)}
+.opt-grid.one{grid-template-columns:1fr}
+.opt{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  padding:clamp(9px,1.4vw,13px) clamp(11px,1.6vw,16px);
+  border-radius:11px;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.045);
+  font-size:clamp(14px,1.9vw,18px);font-weight:600;color:#e6edff;
+  transition:.14s;position:relative;overflow:hidden;
+}
+.opt .key{
+  flex:0 0 auto;font-family:Cinzel,serif;font-size:12px;font-weight:900;
+  width:21px;height:21px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);color:#9fb0d3;
+}
+.opt span.txt{display:block;line-height:1.35}
+.opt:hover{border-color:rgba(245,196,81,.55);background:rgba(245,196,81,.1);transform:translateY(-1px)}
+.opt.correct{border-color:#3ee08a;background:rgba(62,224,138,.16);box-shadow:0 0 0 1px rgba(62,224,138,.35)}
+.opt.correct .key{background:#3ee08a;color:#04240f}
+.opt.wrong{border-color:#ff5a4d;background:rgba(255,90,77,.16)}
+.opt.wrong .key{background:#ff5a4d;color:#2b0503}
+.opt:disabled{cursor:default;transform:none}
+.spell-row{display:flex;gap:10px;align-items:center}
+.spell-row input{
+  flex:1;min-width:0;padding:clamp(11px,1.5vw,15px) 16px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  color:#fff;font-size:clamp(17px,2.3vw,22px);font-weight:700;letter-spacing:.06em;
+  font-family:inherit;outline:none;transition:.18s;
+}
+.spell-row input:focus{border-color:#f5c451;background:rgba(245,196,81,.08);box-shadow:0 0 0 3px rgba(245,196,81,.16)}
+.spell-row input::placeholder{color:#6e7d9f;letter-spacing:.02em;font-weight:400}
+.spell-row button{
+  padding:clamp(11px,1.5vw,15px) clamp(18px,2.6vw,30px);border-radius:11px;
+  background:linear-gradient(150deg,#f8d888,#d19a2c);color:#2b1c02;font-weight:800;font-size:15px;
+  box-shadow:0 8px 20px -10px rgba(209,154,44,.9);white-space:nowrap;
+}
+.spell-row button:hover{filter:brightness(1.07)}
+.feedback{min-height:22px;margin-top:10px;font-size:13.5px;font-weight:600;color:#9aa8c8;line-height:1.6}
+.feedback.ok{color:#5ee7a8}
+.feedback.no{color:#ff8d80}
+.hint-line{font-size:13px;color:#8fa0c4;margin:-6px 0 12px;letter-spacing:.08em}
+
+/* 闪屏 */
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:80}
+#flash.on{animation:flashOut .55s ease-out}
+@keyframes flashOut{0%{opacity:.9}100%{opacity:0}}
+@keyframes quake{
+  0%,100%{transform:translate(0,0)}
+  15%{transform:translate(-6px,3px)}30%{transform:translate(6px,-3px)}
+  45%{transform:translate(-5px,-2px)}60%{transform:translate(5px,2px)}
+  80%{transform:translate(-3px,1px)}
+}
+.shake-body{animation:quake .5s}
+
+/* ============ 结算 ============ */
+#s-over{overflow-y:auto;padding:clamp(16px,3vh,34px) clamp(14px,4vw,32px)}
+.over-wrap{width:min(760px,100%);margin:0 auto;text-align:center}
+.over-title{
+  font-family:Cinzel,Georgia,serif;font-weight:900;letter-spacing:.03em;
+  font-size:clamp(28px,6vw,54px);margin:0 0 6px;
+  background:linear-gradient(180deg,#fff6d8,#f5c451 60%,#c7842a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.over-sub{color:#9aa8c9;font-size:14px;margin:0 0 22px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:22px}
+.stat{
+  padding:14px 10px;border-radius:13px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);
+}
+.stat b{display:block;font-family:Cinzel,serif;font-size:clamp(20px,3vw,28px);font-weight:900;color:#f5c451}
+.stat span{font-size:12px;color:#94a3c4;letter-spacing:.1em}
+.wrongbox{text-align:left;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);padding:16px;margin-bottom:22px}
+.wrongbox h4{margin:0 0 10px;font-size:14px;letter-spacing:.1em;color:#c2cfe9;display:flex;align-items:center;gap:8px}
+.wrongbox h4 em{font-style:normal;font-size:11.5px;color:#8494b8;font-weight:400;letter-spacing:0}
+.wlist{display:grid;gap:7px;max-height:38vh;overflow-y:auto;padding-right:4px}
+.wrow{
+  display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;
+  background:rgba(255,255,255,.045);font-size:14px;
+}
+.wrow .en{font-weight:700;color:#e8efff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wrow .pos{font-size:11px;color:#7d8cb0;flex:0 0 auto}
+.wrow .zh{margin-left:auto;color:#a9b6d4;text-align:right;font-size:13px;min-width:0}
+.wrow .say{flex:0 0 auto;font-size:13px;opacity:.55;padding:2px 4px}
+.wrow .say:hover{opacity:1}
+.wrow .say,.vrow .say{
+  color:#f5c451;border:1px solid rgba(245,196,81,.32);border-radius:6px;
+  padding:1px 6px;line-height:1.6;font-size:11.5px;
+}
+.wrow .say:hover,.vrow .say:hover{background:rgba(245,196,81,.16)}
+.over-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bigbtn{
+  padding:13px 26px;border-radius:12px;font-weight:800;font-size:15px;transition:.18s;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+}
+.bigbtn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.bigbtn.gold{background:linear-gradient(150deg,#f8d888,#d19a2c);color:#2b1c02;border-color:transparent;box-shadow:0 10px 26px -14px rgba(209,154,44,.95)}
+
+/* ============ 弹层 ============ */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .mask{position:absolute;inset:0;background:rgba(3,6,14,.8);backdrop-filter:blur(8px)}
+.panel{
+  position:relative;width:min(720px,100%);max-height:82vh;display:flex;flex-direction:column;
+  border-radius:18px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,#121a2e,#0b1222);
+  box-shadow:0 30px 80px -30px #000;overflow:hidden;
+}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);position:static;background:none;backdrop-filter:none}
+.panel header h3{margin:0;font-size:16px;letter-spacing:.08em}
+.panel .body{padding:16px 20px 20px;overflow-y:auto}
+.panel .close{font-size:20px;line-height:1;color:#9aa8c9;padding:4px 8px;border-radius:8px}
+.panel .close:hover{background:rgba(255,255,255,.1);color:#fff}
+.vlist{display:grid;gap:6px}
+.vrow{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03);font-size:14px}
+.vrow:nth-child(odd){background:rgba(255,255,255,.05)}
+.vrow b{color:#eaf1ff;font-weight:700;min-width:0}
+.vrow i{font-style:normal;font-size:11px;color:#7d8cb0}
+.vrow span{margin-left:auto;color:#a9b6d4;font-size:13px;text-align:right}
+.how p{margin:0 0 12px;font-size:14px;line-height:1.85;color:#b3c0dc}
+.how ol{margin:0 0 14px;padding-left:20px;color:#b3c0dc;font-size:14px;line-height:1.95}
+.how b{color:#f5c451}
+
+/* ============ 响应式 ============ */
+@media (max-width:720px){
+  .hud{grid-template-columns:1fr 90px 1fr;gap:8px;padding:8px 10px 4px}
+  .side{padding:7px 8px}
+  .side .nm{font-size:11.5px}
+  .opt-grid{grid-template-columns:1fr}
+  .brand small{display:none}
+  .field{min-height:110px}
+  .castle{bottom:10%}
+}
+@media (max-height:620px){
+  .field{min-height:96px}
+  .prompt{margin:2px 0 8px}
+  .quiz{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#818a9e"/>
+      <stop offset=".5" stop-color="#5a6377"/>
+      <stop offset="1" stop-color="#343b4a"/>
+    </linearGradient>
+    <radialGradient id="torchGlow">
+      <stop offset="0" stop-color="#ffc168" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffc168" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <g fill="none" stroke="#3a2405" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.5 5.5 8 16"/>
+            <path d="M15.5 4.2 19.8 8.5"/>
+            <path d="M6.6 13.4 10.6 17.4"/>
+            <path d="M5.2 18.8 8 16"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <b>WORD SIEGE</b>
+        <small>词塔攻坚 · 八上 Unit 3</small>
+      </div>
+    </div>
+    <div class="top-tools">
+      <button class="tbtn" id="btnVocab">词表</button>
+      <button class="tbtn" id="btnHow">玩法</button>
+      <button class="tbtn" id="btnSound">音效：开</button>
+      <button class="tbtn gold" id="btnHome">返回首页</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 视图：首页 ===== -->
+    <section class="screen active" id="s-home">
+      <div class="home-wrap">
+        <div class="hero">
+          <div class="eyebrow">8A · Unit 3 · Make it happen!</div>
+          <h1>WORD SIEGE</h1>
+          <h2>词 塔 攻 坚</h2>
+          <div class="hr-orn"><i></i><span>◆</span><i></i></div>
+          <p class="sub">答对一题，发兵一次。连击不断，雷霆破城。同一个词表，四种考法，把单词练到能认、能写、能听、能用。</p>
+        </div>
+
+        <div class="modes">
+          <div class="mode red">
+            <span class="ico">
+              <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <path d="M4 29V15h4v-3h3v3h3v-3h3v3h3v-3h3v3h4v14z" fill="#e8734f"/>
+                <path d="M13 29v-5a3 3 0 0 1 6 0v5z" fill="#20293d"/>
+                <path d="M16 12V5M16 5l6 2-6 2" stroke="#f6cf7c" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="tag">Solo Campaign</span>
+            <h3>单人闯关</h3>
+            <ul>
+              <li>守住自己的城墙，48 题打完拿下敌堡</li>
+              <li>答错扣城墙，连击越高伤害越猛</li>
+              <li>结算自动生成错词本，可只练错词</li>
+            </ul>
+            <button class="go" data-mode="solo">开始攻城 →</button>
+          </div>
+          <div class="mode blue">
+            <span class="ico">
+              <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <path d="M6 26 24 8M22 5l5 5M5 21l6 6" stroke="#8ec1ff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <path d="M26 26 8 8M10 5l-5 5M27 21l-6 6" stroke="#ff8a72" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </span>
+            <span class="tag">Two Players · 同屏对战</span>
+            <h3>双人对战</h3>
+            <ul>
+              <li>红蓝轮流答题，答对轰对方城堡</li>
+              <li>每题 15 秒，超时即失误自损</li>
+              <li>适合投屏课堂 PK，一局约 5 分钟</li>
+            </ul>
+            <button class="go" data-mode="duel">进入战场 →</button>
+          </div>
+        </div>
+
+        <div class="feats">
+          <span class="feat">词条 <b id="featCount">0</b> 个</span>
+          <span class="feat">四种题型 · <b>英译中 / 中译英 / 拼写 / 听音</b></span>
+          <span class="feat">充能 <b>3 格</b> 手动释放雷霆一击</span>
+          <span class="feat">每 <b>5 题</b> 出现一次暴击题</span>
+          <span class="feat">键盘 <b>1–4</b> 秒答</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图：战斗 ===== -->
+    <section class="screen" id="s-battle">
+      <div class="hud">
+        <div class="side red" id="side1">
+          <div class="row"><span class="dot"></span><span class="nm" id="name1">红方</span><span class="hp" id="hpNum1">100</span></div>
+          <div class="hpbar"><i class="ghost" id="hpGhost1"></i><span id="hpBar1"></span></div>
+          <div class="energy" id="en1"><i></i><i></i><i></i></div>
+        </div>
+        <div class="center-hud">
+          <div class="rnd">第 <b id="roundNum">1</b> 题</div>
+          <div class="timerline" id="timerLine"><span id="timerFill"></span></div>
+        </div>
+        <div class="side blue right" id="side2">
+          <div class="row"><span class="dot"></span><span class="nm" id="name2">蓝方</span><span class="hp" id="hpNum2">100</span></div>
+          <div class="hpbar"><i class="ghost" id="hpGhost2"></i><span id="hpBar2"></span></div>
+          <div class="energy" id="en2"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="field" id="field">
+        
+        
+        
+        
+        
+
+        <div class="dragon l" aria-hidden="true">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ko8tbq5pko2q4YxNzGAc1SEAnie" alt="">
+        </div>
+        <div class="dragon r" aria-hidden="true">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ko8tbq5pko2q4YxNzGAc1SEAnie" alt="">
+        </div>
+
+        <div class="guard" style="left:19%" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8j7b8ZgGooDxsxrdWRcy3llnMd" alt=""></div>
+        <div class="guard" style="left:22.5%" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8j7b8ZgGooDxsxrdWRcy3llnMd" alt=""></div>
+        <div class="guard b" style="right:19%" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8j7b8ZgGooDxsxrdWRcy3llnMd" alt=""></div>
+        <div class="guard b" style="right:22.5%" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8j7b8ZgGooDxsxrdWRcy3llnMd" alt=""></div>
+        <div class="castle left red" id="castle1">
+          <div class="hp-tag" id="tag1">城墙</div>
+
+          <img class="keep" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B1m7bOpoxo5QHfxZ6m9clfeQnqI" alt="">
+        </div>
+
+        <div class="castle right blue" id="castle2">
+          <div class="hp-tag" id="tag2">城墙</div>
+
+          <img class="keep" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/By9TbCvJeoTIPMxj54ccakKZn3c" alt="">
+        </div>
+
+        <div class="vignette"></div>
+        <div class="alarm" id="alarm">我方城墙告急</div>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-head">
+          <span class="badge" id="qType">英 → 中</span>
+          <span class="badge ghost" id="qTurn">我方回合</span>
+          <span class="combo" id="qCombo"></span>
+          <button class="thunder-btn" id="btnThunder" hidden>雷霆一击</button>
+        </div>
+        <div class="prompt" id="qPrompt">—</div>
+        <div class="hint-line" id="qHint" hidden></div>
+        <div class="opt-grid" id="qOptions"></div>
+        <div class="spell-row" id="qSpell" hidden>
+          <input id="spellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入英文拼写，回车提交">
+          <button id="spellBtn">出 击</button>
+        </div>
+        <div class="feedback" id="qFeedback"></div>
+      </div>
+    </section>
+
+    <!-- ===== 视图：结算 ===== -->
+    <section class="screen" id="s-over">
+      <div class="over-wrap" id="overWrap"></div>
+    </section>
+  </main>
+</div>
+
+<div id="flash"></div>
+
+<!-- 词表 -->
+<div class="modal" id="mVocab">
+  <div class="mask" data-close="mVocab"></div>
+  <div class="panel">
+    <header>
+      <h3>词表 · 八上 Unit 3 Make it happen!</h3>
+      <button class="close" data-close="mVocab">✕</button>
+    </header>
+    <div class="body"><div class="vlist" id="vlist"></div></div>
+  </div>
+</div>
+
+<!-- 玩法 -->
+<div class="modal" id="mHow">
+  <div class="mask" data-close="mHow"></div>
+  <div class="panel">
+    <header>
+      <h3>玩法说明</h3>
+      <button class="close" data-close="mHow">✕</button>
+    </header>
+    <div class="body how">
+      <p><b>核心循环：</b>出题 → 作答 → 答对则我方发兵、扣除敌方城墙；答错或超时则城墙受损。</p>
+      <ol>
+        <li><b>题型</b>：英译中、中译英、拼写（单给中文写英文）、听音选义（系统朗读单词）。</li>
+        <li><b>连击</b>：连续答对累积连击，伤害递增（基础 10 点起，每层 +2，上限 18）；答错连击清零。</li>
+        <li><b>能量与雷霆</b>：每答对 1 题充能 1 格（共 3 格），答错扣 1 格。满格后点「雷霆一击」或按 <b>Q</b>，立即对敌堡造成 30 点固定伤害。何时放，是你的取舍。</li>
+        <li><b>暴击题</b>：每第 5 题标红，答题时间缩短到 6 折，答对伤害翻倍，答错扣血 1.5 倍。</li>
+        <li><b>单人闯关</b>：敌方城堡 220 点，我方城墙 100 点。答错或超时扣 12 点。把敌堡清零即通关。</li>
+        <li><b>双人对战</b>：双方各 100 点，轮流答题，每题 15 秒。答对轰掉对手 9 点起（连击加成），答错自损 6 点。</li>
+        <li><b>复盘</b>：每局结束生成错词本，可点 🔊 重听，也可选择「只练错词」再来一局。</li>
+      </ol>
+      <p style="color:#8898bd;font-size:13px">键盘操作：选项 <b>1 / 2 / 3 / 4</b>，拼写题 <b>Enter</b> 提交。建议投屏到教室大屏使用。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   词表数据：八上 Unit 3 · Make it happen!
+   [英文, 中文, 词性, 类型 w=单词 p=词组]
+   ========================================================= */
+const RAW = [
+["fair","展会","n.","w"],
+["block","块状物","n.","w"],
+["artificial","人工制造的","adj.","w"],
+["hook","钩状物","n.","w"],
+["cost","价格为；需支付","v.","w"],
+["condition","状况","n.","w"],
+["blow sb. away","使某人惊讶","phr.","p"],
+["lend","借出","v.","w"],
+["lend sb. a hand","帮助某人做事","phr.","p"],
+["improve","改进","v.","w"],
+["printer","打印机","n.","w"],
+["invent","发明","v.","w"],
+["signal","信号","n.","w"],
+["weigh","重量为……","v.","w"],
+["kilogram","千克","n.","w"],
+["fix","解决","v.","w"],
+["one after another","依次","phr.","p"],
+["invention","发明物","n.","w"],
+["download","下载","v.","w"],
+["allow","允许，准许","v.","w"],
+["blind","失去视力的","adj.","w"],
+["science fair","科学展","phr.","p"],
+["robotic arm","机器手臂","phr.","p"],
+["artificial arm","假臂","phr.","p"],
+["build sth. out of sth.","用某物建造某物","phr.","p"],
+["shake hands with sb.","与某人握手","phr.","p"],
+["for the first time","第一次","phr.","p"],
+["be born with / without…","生来有／没有……","phr.","p"],
+["create a difficult condition for sb.","给某人造成困境","phr.","p"],
+["lend a hand to sb.","给某人搭把手","phr.","p"],
+["improve one's work","改进某人的作品","phr.","p"],
+["for one's 16th birthday","作为16岁生日礼物","phr.","p"],
+["weigh…kilograms","重……千克","phr.","p"],
+["keep working on sth.","持续从事某事","phr.","p"],
+["fix problems one after another","逐个解决问题","phr.","p"],
+["hit on success","获得成功","phr.","p"],
+["make money from sth.","从某事物中赚钱","phr.","p"],
+["decide to post one's design online","决定把设计发布到网上","phr.","p"],
+["be made from…","由某物制成","phr.","p"],
+["be able to do sth.","能够做某事","phr.","p"],
+["for free","不收费","phr.","p"],
+["machine","机器","n.","w"],
+["warn","警告","v.","w"],
+["object","物体","n.","w"],
+["sense","检测","v.","w"],
+["congratulations","祝贺","n.","w"],
+["everyday","日常生活的","adj.","w"],
+["trouble","困扰","v.","w"],
+["have Parkinson's disease","患有帕金森病","phr.","p"],
+["knock sth. over","把某物撞翻","phr.","p"],
+["notice a problem","注意到一个问题","phr.","p"],
+["have a hard time doing sth.","做某事有困难","phr.","p"],
+["warn sb. about sth.","提醒某人注意某事","phr.","p"],
+["in the way","挡道","phr.","p"],
+["sense objects nearby","检测出附近的物体","phr.","p"],
+["win an award","赢得奖项","phr.","p"],
+["receive many congratulations","收到许多祝贺","phr.","p"],
+["improve sb.'s living conditions","改善某人的生活条件","phr.","p"],
+["apply sth. to sth.","把某物应用于某事物","phr.","p"],
+["real life","现实生活","phr.","p"],
+["wish to do sth.","希望做某事","phr.","p"],
+["decide to do sth.","决定做某事","phr.","p"],
+["want to do sth.","想要做某事","phr.","p"],
+["hope to do sth.","希望做某事","phr.","p"],
+["keep doing sth.","不断做某事","phr.","p"],
+["enjoy doing sth.","享受做某事","phr.","p"],
+["creative","有创造力的","adj.","w"],
+["imaginative","有想象力的","adj.","w"],
+["inventor","发明家","n.","w"],
+["glue","胶水","n.","w"],
+["fail","失败","v.","w"],
+["on purpose","故意地","phr.","p"],
+["by accident","偶然地","phr.","p"],
+["take place","发生","phr.","p"],
+["think differently","换个方式思考","phr.","p"],
+["find a new way to do sth.","找到做某事的新方法","phr.","p"],
+["give up","放弃","phr.","p"],
+["try to do sth.","努力做某事","phr.","p"],
+["learn from mistakes","吸取教训","phr.","p"],
+["in the end","最后","phr.","p"],
+["curiosity","好奇心","n.","w"],
+["once","曾经","adv.","w"],
+["talent","天赋","n.","w"],
+["passionately","强烈地","adv.","w"],
+["drive","促使","v.","w"],
+["detector","探测器","n.","w"],
+["achievement","成就","n.","w"],
+["role","作用","n.","w"],
+["development","发展","n.","w"],
+["be drawn to","被……吸引","phr.","p"],
+["electricity","电","n.","w"],
+["during","在……期间","prep.","w"],
+["more","更多","pron.","w"],
+["lightning","闪电","n.","w"],
+["lightning rod","避雷针","phr.","p"],
+["pioneer","先驱","n.","w"],
+["exploration","探索","n.","w"],
+["test","试验","v.","w"],
+["later","以后的","adj.","w"],
+["generation","一代人","n.","w"],
+["be curious about…","对……感到好奇","phr.","p"],
+["the result of…","……的结果","phr.","p"],
+["drive sb. to do sth.","促使某人做某事","phr.","p"],
+["spend time doing sth.","花时间做某事","phr.","p"],
+["play an important role in…","在……中起重要作用","phr.","p"],
+["do research","做研究","phr.","p"],
+["out of curiosity","出于好奇","phr.","p"],
+["protect…from…","保护某人免受伤害","phr.","p"],
+["lose one's life","失去生命","phr.","p"],
+["even though","尽管","phr.","p"],
+["lead to success","带来成功","phr.","p"],
+["give sb. the courage to do sth.","给某人做某事的勇气","phr.","p"],
+["stay curious","保持好奇","phr.","p"],
+["qualities","品质","n.","w"],
+["warn sb. to do sth.","告诫某人做某事","phr.","p"]
+];
+
+// 中文释义去重（如 fix / solve 同为“解决”），避免中译英歧义
+const WORDS = (() => {
+  const seen = new Set(), out = [];
+  RAW.forEach(([en, zh, pos, t]) => {
+    const key = zh.replace(/\s/g, '');
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ en, zh, pos, t });
+  });
+  return out;
+})();
+const BY_ZH = new Map(WORDS.map(w => [w.zh, w]));
+
+/* =========================================================
+   工具函数
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+function shuffle(a) {
+  const x = a.slice();
+  for (let i = x.length - 1; i > 0; i--) { const j = rnd(i + 1); [x[i], x[j]] = [x[j], x[i]]; }
+  return x;
+}
+const isSingleWord = s => /^[A-Za-z]{4,}$/.test(s);
+const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+/* =========================================================
+   音效（WebAudio 合成，无外部资源）
+   ========================================================= */
+const S = { muted: false, mode: 'solo', pool: null };
+let AC = null;
+function audio() {
+  if (!AC) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    AC = new Ctx();
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(f1, dur, type = 'sine', vol = 0.12, delay = 0, f2 = null) {
+  if (S.muted) return;
+  const c = audio(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type;
+  const t = c.currentTime + delay;
+  o.frequency.setValueAtTime(f1, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(18, f2), t + dur);
+  o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.022, dur * 0.25));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.start(t); o.stop(t + dur + 0.04);
+}
+
+function noiseBurst(dur, vol, freq, type = 'bandpass', delay = 0, q = 1) {
+  if (S.muted) return;
+  const c = audio(); if (!c) return;
+  const len = Math.max(1, Math.floor(c.sampleRate * dur));
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+  const g = c.createGain();
+  const t = c.currentTime + delay;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(c.destination);
+  src.start(t); src.stop(t + dur + 0.02);
+}
+
+function sfx(name) {
+  switch (name) {
+    case 'click':
+      tone(720, 0.05, 'triangle', 0.05); break;
+    case 'shot':
+      noiseBurst(0.16, 0.13, 1100, 'bandpass', 0, 0.9); break;
+    case 'hit':
+      noiseBurst(0.09, 0.32, 1700, 'bandpass', 0, 1.1);   // 破空击打
+      tone(160, 0.17, 'sine', 0.17, 0, 55);               // 低频冲击
+      noiseBurst(0.22, 0.09, 420, 'lowpass', 0.02);       // 砖石碎裂
+      noiseBurst(0.05, 0.12, 3000, 'highpass', 0.01);     // 金属尾音
+      break;
+    case 'breath':                                        // 龙吐息：低吼 + 火流
+      tone(150, 0.46, 'sawtooth', 0.1, 0, 62);
+      noiseBurst(0.55, 0.15, 820, 'bandpass', 0.03, 0.55);
+      noiseBurst(0.32, 0.06, 2800, 'highpass', 0.1);
+      break;
+    case 'crash':                                         // 城墙被砸穿
+      noiseBurst(0.36, 0.24, 240, 'lowpass', 0.01);
+      tone(74, 0.28, 'sine', 0.21, 0, 32);
+      noiseBurst(0.12, 0.15, 1500, 'bandpass', 0.03, 0.85);
+      noiseBurst(0.05, 0.1, 3600, 'highpass', 0.05);
+      break;
+    case 'rock':                                          // 碎石落地
+      noiseBurst(0.09, 0.11, 620, 'lowpass', 0, 1.2);
+      noiseBurst(0.06, 0.06, 1800, 'bandpass', 0.02, 1.5);
+      break;
+    case 'combo':
+      tone(880, 0.09, 'triangle', 0.07, 0);
+      tone(1174, 0.09, 'triangle', 0.06, 0.07);
+      tone(1568, 0.14, 'triangle', 0.06, 0.14);
+      break;
+    case 'miss':
+      tone(300, 0.26, 'sawtooth', 0.1, 0, 130);
+      tone(200, 0.3, 'sine', 0.09, 0.07, 90);
+      noiseBurst(0.12, 0.1, 700, 'lowpass', 0.05);
+      break;
+    case 'thunder':
+      noiseBurst(0.95, 0.5, 340, 'lowpass', 0);
+      tone(110, 0.75, 'sawtooth', 0.17, 0, 38);
+      noiseBurst(0.14, 0.32, 3200, 'highpass', 0.03);
+      break;
+    case 'win':
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.42, 'sine', 0.12, i * 0.13));
+      [523.25, 659.25, 783.99].forEach(f => tone(f, 1.1, 'triangle', 0.06, 0.55));
+      break;
+    case 'lose':
+      [392, 329.6, 261.6, 196].forEach((f, i) => tone(f, 0.42, 'sine', 0.11, i * 0.16));
+      break;
+    case 'tick':
+      tone(1250, 0.04, 'square', 0.045); break;
+  }
+}
+
+/* 背景音乐：轻量级和弦铺底，不占用外部音频资源 */
+const BGM = { timer: null, step: 0 };
+const BGM_CHORDS = [
+  [130.81, 196.00, 261.63],
+  [110.00, 164.81, 220.00],
+  [87.31, 130.81, 174.61],
+  [98.00, 146.83, 196.00]
+];
+function bgmStep() {
+  if (S.muted || !AC) return;
+  const chord = BGM_CHORDS[Math.floor(BGM.step / 4) % BGM_CHORDS.length];
+  if (BGM.step % 4 === 0) chord.forEach(f => tone(f, 2.0, 'triangle', 0.035));
+  if (BGM.step % 2 === 0) tone(chord[0] / 2, 0.6, 'sine', 0.045);
+  if (BGM.step % 4 === 2) noiseBurst(0.05, 0.025, 6500, 'highpass', 0);
+  BGM.step++;
+}
+function startBGM() {
+  if (!audio() || BGM.timer) return;
+  BGM.step = 0;
+  BGM.timer = setInterval(bgmStep, 620);
+}
+function speak(text) {
+  if (!hasSpeech) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/sb\.|sth\.|…/g, ' '));
+    u.lang = 'en-US'; u.rate = 0.88; u.pitch = 1;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* ignore */ }
+}
+
+/* =========================================================
+   界面切换
+   ========================================================= */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+}
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+
+/* =========================================================
+   出题
+   ========================================================= */
+let recent = [];
+function pickItem(pool) {
+  for (let i = 0; i < 40; i++) {
+    const it = pool[rnd(pool.length)];
+    if (!recent.includes(it.en)) {
+      recent.push(it.en);
+      if (recent.length > 10) recent.shift();
+      return it;
+    }
+  }
+  return pool[rnd(pool.length)];
+}
+function distractors(pool, item, n) {
+  const same = pool.filter(x => x.t === item.t && x.en !== item.en);
+  const base = same.length >= n ? same : pool.filter(x => x.en !== item.en);
+  return shuffle(base).slice(0, n);
+}
+function makeQuestion(poolOverride) {
+  const distPool = WORDS;
+  const itemPool = (poolOverride && poolOverride.length) ? poolOverride : distPool;
+  const item = itemPool === distPool ? pickItem(distPool) : itemPool[rnd(itemPool.length)];
+  let types = ['en2zh', 'zh2en'];
+  if (isSingleWord(item.en)) types.push('spell');
+  if (hasSpeech) types.push('listen');
+  const type = types[rnd(types.length)];
+
+  if (type === 'en2zh' || type === 'listen') {
+    const opts = shuffle([item, ...distractors(distPool, item, 3)]);
+    return {
+      type, item,
+      prompt: item.en,
+      options: opts.map(o => o.zh),
+      answer: item.zh
+    };
+  }
+  if (type === 'zh2en') {
+    const opts = shuffle([item, ...distractors(distPool, item, 3)]);
+    return {
+      type, item,
+      prompt: item.zh,
+      options: opts.map(o => o.en),
+      answer: item.en
+    };
+  }
+  // spell
+  return { type: 'spell', item, prompt: item.zh, answer: item.en };
+}
+
+/* =========================================================
+   战斗状态
+   ========================================================= */
+const RULES = {
+  solo: { hp1: 100, hp2: 220, base: 10, step: 2, cap: 18, penalty: 12, timer: 20, maxQ: 48 },
+  duel: { hp1: 120, hp2: 120, base: 9,  step: 3, cap: 20, penalty: 6,  timer: 15, maxQ: 99 }
+};
+let B = null;
+let ticker = null;
+
+function startGame(mode, pool) {
+  S.mode = mode;
+  const R = RULES[mode];
+  B = {
+    mode, R,
+    p1: { hp: R.hp1, max: R.hp1, combo: 0, maxCombo: 0, correct: 0, answered: 0, energy: 0 },
+    p2: { hp: R.hp2, max: R.hp2, combo: 0, maxCombo: 0, correct: 0, answered: 0, energy: 0 },
+    turn: 'p1',
+    qIndex: 0,
+    locked: true,
+    wrong: [],
+    startTime: Date.now(),
+    q: null,
+    timeLeft: 0,
+    lastActor: 'p1'
+  };
+  recent = [];
+  S.pool = pool || null;
+  startBGM();
+
+  $('name1').textContent = mode === 'duel' ? '红方 · P1' : '我方城墙';
+  $('name2').textContent = mode === 'duel' ? '蓝方 · P2' : '敌方城堡';
+  $('tag1').textContent = mode === 'duel' ? '红方' : '我方';
+  $('tag2').textContent = mode === 'duel' ? '蓝方' : '敌方';
+  $('log').innerHTML = '';
+
+  show('s-battle');
+  renderHUD();
+  addLog(mode === 'duel' ? '红蓝对峙，答题即发兵。' : '敌军压境，答对一题发兵一次。');
+  nextQuestion();
+}
+
+function activeSide() { return B.mode === 'duel' ? B.turn : 'p1'; }
+function otherSide(s) { return s === 'p1' ? 'p2' : 'p1'; }
+
+function renderHUD() {
+  const p1 = B.p1, p2 = B.p2;
+  $('hpNum1').textContent = p1.hp;
+  $('hpNum2').textContent = p2.hp;
+  const setBar = (bar, ghost, s) => {
+    const cur = Math.max(0, s.hp / s.max * 100);
+    const prev = bar._w == null ? cur : bar._w;
+    ghost.style.transition = 'none';
+    ghost.style.width = Math.max(prev, cur) + '%';
+    void ghost.offsetWidth;
+    ghost.style.transition = '';
+    ghost.style.width = cur + '%';
+    bar.style.width = cur + '%';
+    bar._w = cur;
+  };
+  setBar($('hpBar1'), $('hpGhost1'), p1);
+  setBar($('hpBar2'), $('hpGhost2'), p2);
+
+  const dmgState = (el, s) => {
+    const r = s.hp / s.max;
+    el.classList.toggle('dmg2', r <= 0.33);
+    el.classList.toggle('dmg1', r > 0.33 && r <= 0.66);
+  };
+  dmgState($('castle1'), p1);
+  dmgState($('castle2'), p2);
+
+  const act = activeSide();
+  $('side1').classList.toggle('active', act === 'p1');
+  $('side2').classList.toggle('active', act === 'p2');
+  $('castle1').classList.toggle('fire', act === 'p1');
+  $('castle2').classList.toggle('fire', act === 'p2');
+
+  const a = B[act];
+  $('qTurn').textContent = B.mode === 'duel'
+    ? (act === 'p1' ? '红方回合' : '蓝方回合')
+    : '我方行动';
+  const comboEl = $('qCombo');
+  if (a.combo >= 2) {
+    comboEl.textContent = '连击 ×' + a.combo;
+    comboEl.classList.add('on');
+  } else {
+    comboEl.textContent = '';
+    comboEl.classList.remove('on');
+  }
+
+  const paintEnergy = (box, s) => {
+    [...box.children].forEach((p, i) => p.classList.toggle('on', i < s.energy));
+  };
+  paintEnergy($('en1'), p1);
+  paintEnergy($('en2'), p2);
+
+  const tb = $('btnThunder');
+  const ready = a.energy >= 3 && !B.locked && !B.finished;
+  tb.hidden = !ready;
+
+  $('roundNum').textContent = B.qIndex;
+  updateCritical();
+}
+
+function addLog(text) {
+  const box = $('log');
+  const d = document.createElement('div');
+  d.textContent = text;
+  box.appendChild(d);
+  while (box.children.length > 3) box.removeChild(box.firstChild);
+}
+
+/* =========================================================
+   渲染题目
+   ========================================================= */
+const TYPE_LABEL = { en2zh: '英 → 中', zh2en: '中 → 英', spell: '拼写', listen: '听音选义' };
+
+function nextQuestion() {
+  if (B.p1.hp <= 0 || B.p2.hp <= 0) { endGame(); return; }
+  if (B.mode === 'solo' && B.qIndex >= B.R.maxQ) { endGame(); return; }
+
+  B.qIndex++;
+  B.q = makeQuestion(S.pool);
+  B.locked = false;
+
+  const q = B.q;
+  q.crit = B.qIndex % 5 === 0;
+  $('qType').textContent = TYPE_LABEL[q.type] + (q.crit ? ' · 双倍伤害' : '');
+  $('qType').classList.toggle('crit', !!q.crit);
+  document.querySelector('.quiz').classList.toggle('crit', !!q.crit);
+  $('qFeedback').textContent = '';
+  $('qFeedback').className = 'feedback';
+  $('qPrompt').className = 'prompt' + (q.type === 'zh2en' || q.type === 'spell' ? ' zh' : '');
+  $('qOptions').innerHTML = '';
+  $('qSpell').hidden = true;
+  $('qHint').hidden = true;
+  $('spellInput').disabled = false;
+  $('spellBtn').disabled = false;
+
+  if (q.type === 'spell') {
+    $('qPrompt').textContent = q.prompt;
+    $('qPrompt').onclick = null;
+    const hint = q.answer.split('').map((c, i) => i === 0 ? c : '_').join(' ');
+    $('qHint').hidden = false;
+    $('qHint').textContent = `${q.item.pos} · ${q.answer.length} 个字母 · ${hint}`;
+    $('qSpell').hidden = false;
+    const inp = $('spellInput');
+    inp.value = '';
+    setTimeout(() => inp.focus(), 60);
+  } else {
+    $('qPrompt').textContent = q.prompt;
+    if (q.type === 'listen') {
+      $('qPrompt').textContent = '点击播放发音';
+      $('qPrompt').classList.add('listen');
+      $('qPrompt').onclick = () => speak(q.item.en);
+      $('qHint').hidden = false;
+      $('qHint').innerHTML = '';
+      const t1 = document.createElement('span');
+      t1.textContent = '听发音，选择正确释义（可重复点击）　';
+      const rv = document.createElement('button');
+      rv.textContent = '显示单词';
+      rv.style.cssText = 'font-size:12px;color:#7d8cb0;text-decoration:underline;padding:0';
+      rv.addEventListener('click', () => {
+        $('qHint').textContent = '本题单词：' + q.item.en;
+      });
+      $('qHint').append(t1, rv);
+      setTimeout(() => speak(q.item.en), 120);
+    } else {
+      $('qPrompt').onclick = null;
+    }
+    const grid = $('qOptions');
+    const maxLen = Math.max(...q.options.map(o => o.length));
+    grid.classList.toggle('one', maxLen > 13 || q.options.length <= 2);
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.innerHTML = `<span class="key">${i + 1}</span><span class="txt"></span>`;
+      btn.querySelector('.txt').textContent = opt;
+      btn.addEventListener('click', () => judge(opt, btn));
+      grid.appendChild(btn);
+    });
+  }
+  renderHUD();
+  startTimer(q.crit ? Math.round(B.R.timer * 0.6) : B.R.timer);
+}
+
+function startTimer(sec) {
+  clearInterval(ticker);
+  B.timeLeft = sec;
+  startTimer._last = sec;
+  const line = $('timerLine');
+  const fill = $('timerFill');
+  line.classList.remove('warn');
+  fill.style.width = '100%';
+  ticker = setInterval(() => {
+    B.timeLeft -= 0.1;
+    const pct = Math.max(0, B.timeLeft / sec * 100);
+    fill.style.width = pct + '%';
+    line.classList.toggle('warn', pct < 34);
+    const s = Math.ceil(B.timeLeft);
+    if (s !== startTimer._last) {
+      startTimer._last = s;
+      if (s <= 5 && s > 0) sfx('tick');
+    }
+    if (B.timeLeft <= 0) {
+      clearInterval(ticker);
+      if (!B.locked) timeOut();
+    }
+  }, 100);
+}
+
+/* =========================================================
+   判定与战斗表现
+   ========================================================= */
+function judge(choice, btnEl) {
+  if (B.locked) return;
+  B.locked = true;
+  clearInterval(ticker);
+  const q = B.q;
+  const ok = String(choice).trim().toLowerCase() === String(q.answer).trim().toLowerCase();
+
+  if (q.type !== 'spell') {
+    [...$('qOptions').children].forEach(b => {
+      b.disabled = true;
+      const t = b.querySelector('.txt').textContent;
+      if (t === q.answer) b.classList.add('correct');
+      else if (b === btnEl) b.classList.add('wrong');
+    });
+  } else {
+    $('spellInput').disabled = true;
+    $('spellBtn').disabled = true;
+    if (!ok) $('spellInput').value = '';
+  }
+
+  if (ok) onCorrect(q);
+  else onWrong(q);
+}
+
+function timeOut() {
+  B.locked = true;
+  clearInterval(ticker);
+  if (B.q.type !== 'spell') {
+    [...$('qOptions').children].forEach(b => {
+      b.disabled = true;
+      if (b.querySelector('.txt').textContent === B.q.answer) b.classList.add('correct');
+    });
+  } else {
+    $('spellInput').disabled = true; $('spellBtn').disabled = true;
+  }
+  onWrong(B.q, true);
+}
+
+function onCorrect(q) {
+  const actor = activeSide();
+  const foe = otherSide(actor);
+  const R = B.R;
+  const a = B[actor];
+
+  a.correct++; a.answered++;
+  a.combo++;
+  a.maxCombo = Math.max(a.maxCombo, a.combo);
+  a.energy = Math.min(3, a.energy + 1);
+
+  let dmg = Math.min(R.base + (a.combo - 1) * R.step, R.cap);
+  if (q.crit) dmg *= 2;
+
+  const fb = $('qFeedback');
+  fb.className = 'feedback ok';
+  fb.textContent = (q.crit ? '暴击！' : '命中！') + `${q.item.en} — ${q.item.zh}　伤害 ${dmg}`;
+
+  sfx('hit');
+  shoot(actor === 'p1');
+  if (a.combo >= 2) {
+    setTimeout(() => { sfx('combo'); popText('连击 ×' + a.combo); }, 130);
+  }
+  if (q.crit) popText('暴击 ×2');
+
+  setTimeout(() => {
+    B[foe].hp = Math.max(0, B[foe].hp - dmg);
+    hitCastle(foe, dmg, q.crit);
+    renderHUD();
+    addLog(`${actor === 'p1' ? (B.mode === 'duel' ? '红方' : '我方') : (B.mode === 'duel' ? '蓝方' : '敌方')}答对 · 敌堡 -${dmg}`);
+    checkEnd();
+  }, q.crit ? 560 : 470);
+
+  queueNext(actor, true);
+}
+
+function onWrong(q, isTimeout) {
+  const actor = activeSide();
+  const R = B.R;
+  const a = B[actor];
+  a.answered++; a.combo = 0;
+  a.energy = Math.max(0, a.energy - 1);
+  const dmg = q.crit ? Math.round(R.penalty * 1.5) : R.penalty;
+
+  if (!B.wrong.some(w => w.en === q.item.en)) B.wrong.push(q.item);
+
+  const fb = $('qFeedback');
+  fb.className = 'feedback no';
+  fb.textContent = isTimeout
+    ? `超时！正确答案：${q.item.en} — ${q.item.zh}　城墙 -${dmg}`
+    : `答错。正确答案：${q.item.en} — ${q.item.zh}　城墙 -${dmg}`;
+
+  sfx('miss');
+  shoot(actor !== 'p1');
+  if (q.type === 'listen') setTimeout(() => speak(q.item.en), 300);
+
+  setTimeout(() => {
+    B[actor].hp = Math.max(0, B[actor].hp - dmg);
+    hitCastle(actor, dmg, q.crit);
+    renderHUD();
+    addLog(`${actor === 'p1' ? (B.mode === 'duel' ? '红方' : '我方') : (B.mode === 'duel' ? '蓝方' : '敌方')}失误 · 城墙 -${dmg}`);
+    checkEnd();
+  }, 420);
+
+  queueNext(actor, false);
+}
+
+function queueNext(actor, correct) {
+  const delay = correct ? 1250 : 2300;
+  const myToken = ++queueToken;
+  setTimeout(() => {
+    if (myToken !== queueToken) return;
+    if (!B || B.finished) return;
+    if (B.p1.hp <= 0 || B.p2.hp <= 0) { endGame(); return; }
+    if (B.mode === 'duel') B.turn = otherSide(actor);
+    renderHUD();
+    nextQuestion();
+  }, delay);
+}
+let queueToken = 0;
+
+function shoot(fromLeft) {
+  const field = $('field');
+  const dEl = document.querySelector(fromLeft ? '.dragon.l' : '.dragon.r');
+  const cEl = $(fromLeft ? 'castle2' : 'castle1');
+  if (dEl) {
+    dEl.classList.add('attack');
+    setTimeout(() => dEl.classList.remove('attack'), 820);
+  }
+  sfx('breath');
+
+  const fr = field.getBoundingClientRect();
+  const dr = dEl ? dEl.getBoundingClientRect() : null;
+  const cr = cEl.getBoundingClientRect();
+
+  const sx = dr ? (dr.left - fr.left) + dr.width * (fromLeft ? 0.86 : 0.14) : fr.width * (fromLeft ? 0.25 : 0.75);
+  const sy = dr ? (dr.top - fr.top) + dr.height * 0.6 : fr.height * 0.55;
+  const tx = (cr.left - fr.left) + cr.width * 0.5;
+  const ty = (cr.top - fr.top) + cr.height * 0.34;
+
+  const dx = tx - sx, dy = ty - sy;
+  const len = Math.hypot(dx, dy);
+  const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+
+  const b = document.createElement('div');
+  b.className = 'breath' + (fromLeft ? '' : ' blue');
+  b.style.left = sx + 'px';
+  b.style.top = sy + 'px';
+  b.style.width = len + 'px';
+  b.style.setProperty('--ang', ang + 'deg');
+  field.appendChild(b);
+  setTimeout(() => b.remove(), 780);
+
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => {
+      const t = 0.1 + Math.random() * 0.85;
+      const e = document.createElement('i');
+      e.className = 'ember' + (fromLeft ? '' : ' blue');
+      e.style.left = (sx + dx * t) + 'px';
+      e.style.top = (sy + dy * t) + 'px';
+      e.style.setProperty('--ex', ((Math.random() - 0.5) * 70) + 'px');
+      e.style.setProperty('--ey', (-(18 + Math.random() * 60)) + 'px');
+      field.appendChild(e);
+      setTimeout(() => e.remove(), 900);
+    }, i * 34);
+  }
+
+  sendTroops(fromLeft);
+}
+
+const SOLDIER_SVG = '<img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8j7b8ZgGooDxsxrdWRcy3llnMd" alt="">';
+
+function sendTroops(fromLeft) {
+  const field = $('field');
+  for (let i = 0; i < 2; i++) {
+    const s = document.createElement('div');
+    s.className = 'troop ' + (fromLeft ? 'r' : 'l');
+    s.style.animationDelay = (i * 90) + 'ms';
+    s.innerHTML = SOLDIER_SVG;
+    field.appendChild(s);
+    setTimeout(() => s.remove(), 1750 + i * 90);
+  }
+  setTimeout(() => clash(fromLeft), 700);
+}
+
+function clash(fromLeft) {
+  const field = $('field');
+  const fr = field.getBoundingClientRect();
+  const cx = fr.width * 0.5, cy = fr.height * 0.86;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('i');
+    p.className = 'spark';
+    p.style.left = cx + 'px';
+    p.style.top = cy + 'px';
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 18 + Math.random() * 50;
+    p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    p.style.setProperty('--dy', (Math.sin(ang) * dist * 0.5 - 16) + 'px');
+    p.style.animationDelay = (Math.random() * 90) + 'ms';
+    field.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+  noiseBurst(0.07, 0.1, 2400, 'highpass', 0);
+  tone(220, 0.07, 'square', 0.04, 0, 140);
+}
+
+/* 破城紧迫感：低血线 → 红色暗角、警报、心跳 */
+let heartTimer = null;
+function heartBeat() {
+  if (S.muted) return;
+  tone(54, 0.17, 'sine', 0.14, 0, 40);
+  setTimeout(() => tone(44, 0.2, 'sine', 0.09), 160);
+}
+function startHeart() {
+  if (heartTimer) return;
+  heartBeat();
+  heartTimer = setInterval(heartBeat, 1150);
+}
+function stopHeart() {
+  if (heartTimer) { clearInterval(heartTimer); heartTimer = null; }
+}
+function updateCritical() {
+  if (!B) return;
+  const r1 = B.p1.hp / B.p1.max;
+  const r2 = B.p2.hp / B.p2.max;
+  const mine = r1 <= 0.3, foe = r2 <= 0.3;
+  const danger = (mine || foe) && !B.finished;
+  $('field').classList.toggle('critical', danger);
+  const al = $('alarm');
+  if (al) {
+    al.textContent = mine ? '我方城墙告急' : (foe ? '敌堡即将陷落' : '');
+    al.classList.toggle('on', danger);
+  }
+  if (danger) startHeart(); else stopHeart();
+}
+
+function burst(side) {
+  const field = $('field');
+  const el = side === 'p1' ? $('castle1') : $('castle2');
+  const fr = field.getBoundingClientRect();
+  const cr = el.getBoundingClientRect();
+  const cx = cr.left - fr.left + cr.width * 0.5;
+  const cy = cr.top - fr.top + cr.height * 0.42;
+  const n = 18;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i');
+    p.className = 'spark';
+    const ang = Math.PI * (1.05 + Math.random() * 0.9);
+    const dist = 40 + Math.random() * 100;
+    p.style.left = cx + 'px';
+    p.style.top = cy + 'px';
+    p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    p.style.setProperty('--dy', (Math.sin(ang) * dist * -0.4 - 20 - Math.random() * 40) + 'px');
+    p.style.animationDelay = (Math.random() * 80) + 'ms';
+    if (Math.random() < 0.3) p.style.transform = 'scale(1.6)';
+    field.appendChild(p);
+    setTimeout(() => p.remove(), 950);
+  }
+}
+
+function popText(text) {
+  const field = $('field');
+  const d = document.createElement('div');
+  d.className = 'pop';
+  d.textContent = text;
+  field.appendChild(d);
+  setTimeout(() => d.remove(), 1050);
+}
+
+function hitCastle(side, dmg, crit) {
+  const el = $(side === 'p1' ? 'castle1' : 'castle2');
+  el.classList.add('hit');
+  setTimeout(() => el.classList.remove('hit'), 500);
+
+  const sideEl = $(side === 'p1' ? 'side1' : 'side2');
+  sideEl.classList.add('pulse');
+  setTimeout(() => sideEl.classList.remove('pulse'), 480);
+
+  burst(side);
+  rubble(side);
+  sfx('crash');
+
+  const field = $('field');
+  field.classList.remove('hitstop');
+  void field.offsetWidth;
+  field.classList.add('hitstop');
+  field.classList.remove('quake');
+  void field.offsetWidth;
+  field.classList.add('quake');
+  setTimeout(() => field.classList.remove('quake'), 380);
+
+  const d = document.createElement('div');
+  d.className = 'dmg' + (crit ? ' crit' : '');
+  d.textContent = '-' + dmg;
+  d.style.left = side === 'p1' ? '13%' : 'auto';
+  d.style.right = side === 'p1' ? 'auto' : '13%';
+  field.appendChild(d);
+  setTimeout(() => d.remove(), 1200);
+}
+
+/* 飞石：石墙被击穿时的碎块与尘土 */
+function rubble(side) {
+  const field = $('field');
+  const el = $(side === 'p1' ? 'castle1' : 'castle2');
+  const fr = field.getBoundingClientRect();
+  const cr = el.getBoundingClientRect();
+  const cx = cr.left - fr.left + cr.width * 0.5;
+  const cy = cr.top - fr.top + cr.height * 0.34;
+
+  for (let i = 0; i < 10; i++) {
+    const c = document.createElement('i');
+    c.className = 'chunk';
+    const w = 6 + Math.random() * 10;
+    c.style.width = w + 'px';
+    c.style.height = (w * (0.7 + Math.random() * 0.5)) + 'px';
+    c.style.left = (cx + (Math.random() - 0.5) * cr.width * 0.55) + 'px';
+    c.style.top = (cy + (Math.random() - 0.5) * cr.height * 0.28) + 'px';
+    c.style.setProperty('--dx', ((Math.random() - 0.5) * 200) + 'px');
+    c.style.setProperty('--dy', (-(48 + Math.random() * 86)) + 'px');
+    c.style.setProperty('--rot', ((Math.random() - 0.5) * 900) + 'deg');
+    c.style.animationDelay = (Math.random() * 80) + 'ms';
+    field.appendChild(c);
+    setTimeout(() => c.remove(), 1250);
+  }
+
+  const d = document.createElement('i');
+  d.className = 'dust';
+  d.style.left = cx + 'px';
+  d.style.top = (cy + cr.height * 0.22) + 'px';
+  d.style.width = (cr.width * 0.9) + 'px';
+  d.style.height = (cr.height * 0.55) + 'px';
+  field.appendChild(d);
+  setTimeout(() => d.remove(), 950);
+  setTimeout(() => sfx('rock'), 330);
+}
+
+function fxThunder() {
+  const f = $('flash');
+  f.classList.remove('on');
+  void f.offsetWidth;
+  f.classList.add('on');
+  document.body.classList.add('shake-body');
+  setTimeout(() => document.body.classList.remove('shake-body'), 520);
+}
+
+/* 蓄满能量后手动释放：固定 30 点伤害，可留到关键时刻 */
+const THUNDER_DMG = 30;
+function releaseThunder() {
+  if (!B || B.locked || B.finished) return;
+  const actor = activeSide();
+  if (B[actor].energy < 3) return;
+  const foe = otherSide(actor);
+
+  B[actor].energy = 0;
+  sfx('thunder');
+  fxThunder();
+  shoot(actor === 'p1');
+  popText('雷霆一击 -' + THUNDER_DMG);
+  renderHUD();
+
+  setTimeout(() => {
+    if (!B || B.finished) return;
+    B[foe].hp = Math.max(0, B[foe].hp - THUNDER_DMG);
+    hitCastle(foe, THUNDER_DMG);
+    renderHUD();
+    addLog(`${actor === 'p1' ? (B.mode === 'duel' ? '红方' : '我方') : (B.mode === 'duel' ? '蓝方' : '敌方')}雷霆一击 · 敌堡 -${THUNDER_DMG}`);
+    checkEnd();
+  }, 460);
+}
+
+function checkEnd() {
+  if (B.p1.hp <= 0 || B.p2.hp <= 0) {
+    clearInterval(ticker);
+    queueToken++;
+    B.ended = true;
+    setTimeout(endGame, 900);
+  }
+}
+
+/* =========================================================
+   结算
+   ========================================================= */
+function endGame() {
+  if (!B || B.finished) return;
+  B.finished = true;
+  clearInterval(ticker);
+  stopHeart();
+  $('field').classList.remove('critical');
+  const al = $('alarm'); if (al) al.classList.remove('on');
+  queueToken++;
+
+  const secs = Math.max(1, Math.round((Date.now() - B.startTime) / 1000));
+  const acc = B.p1.answered ? Math.round(B.p1.correct / B.p1.answered * 100) : 0;
+  let title, sub, won;
+  if (B.mode === 'solo') {
+    won = B.p2.hp <= 0;
+    title = won ? '攻城成功' : '守城失败';
+    sub = won ? '敌堡已被攻破，本局词汇掌握度不错。' : '城墙被攻破了，先复盘错词再来一次。';
+  } else {
+    const p1w = B.p2.hp <= 0 && B.p1.hp > 0;
+    const draw = B.p1.hp <= 0 && B.p2.hp <= 0;
+    won = p1w;
+    title = draw ? '同归于尽' : (p1w ? '红方获胜' : '蓝方获胜');
+    sub = draw ? '双方城墙同时被攻破。' : `剩余城墙：红方 ${B.p1.hp} · 蓝方 ${B.p2.hp}`;
+  }
+  won ? sfx('win') : sfx('lose');
+
+  const accAll = B.p2.answered ? Math.round(B.p2.correct / B.p2.answered * 100) : acc;
+  const stats = B.mode === 'duel'
+    ? [
+        { v: B.p1.correct + ' / ' + B.p1.answered, l: '红方 答对/题量' },
+        { v: B.p2.correct + ' / ' + B.p2.answered, l: '蓝方 答对/题量' },
+        { v: secs + 's', l: '用时' },
+        { v: B.wrong.length, l: '错词数' }
+      ]
+    : [
+        { v: B.p1.correct + ' / ' + B.p1.answered, l: '答对 / 题量' },
+        { v: acc + '%', l: '正确率' },
+        { v: '×' + B.p1.maxCombo, l: '最高连击' },
+        { v: secs + 's', l: '用时' }
+      ];
+
+  const wrongHTML = B.wrong.length
+    ? `<div class="wrongbox">
+         <h4>错词本 <em>共 ${B.wrong.length} 个，点「读」可重听</em></h4>
+         <div class="wlist">${B.wrong.map((w, i) => `
+           <div class="wrow">
+             <span class="en">${escapeHTML(w.en)}</span>
+             <span class="pos">${escapeHTML(w.pos)}</span>
+             <span class="zh">${escapeHTML(w.zh)}</span>
+             <button class="say" data-say="${i}">读</button>
+           </div>`).join('')}</div>
+       </div>`
+    : `<div class="wrongbox"><h4>错词本</h4><p style="margin:0;color:#7fbf9b;font-size:13.5px">本局没有错词，稳。</p></div>`;
+
+  $('overWrap').innerHTML = `
+    <h2 class="over-title">${title}</h2>
+    <p class="over-sub">${sub}</p>
+    <div class="stat-grid">
+      ${stats.map(s => `<div class="stat"><b>${s.v}</b><span>${s.l}</span></div>`).join('')}
+    </div>
+    ${wrongHTML}
+    <div class="over-actions">
+      ${B.wrong.length && B.mode === 'solo' ? '<button class="bigbtn gold" id="btnWrongPool">只练错词</button>' : ''}
+      <button class="bigbtn ${B.wrong.length && B.mode === 'solo' ? '' : 'gold'}" id="btnAgain">再来一局</button>
+      <button class="bigbtn" id="btnSwitch">${B.mode === 'solo' ? '去打双人' : '去闯单人'}</button>
+      <button class="bigbtn" id="btnBack">回首页</button>
+    </div>`;
+
+  show('s-over');
+  window.scrollTo(0, 0);
+
+  const sayBtns = $('overWrap').querySelectorAll('[data-say]');
+  sayBtns.forEach(b => b.addEventListener('click', () => {
+    const w = B.wrong[+b.dataset.say];
+    if (w) speak(w.en);
+  }));
+  const wrongPoolBtn = $('btnWrongPool');
+  if (wrongPoolBtn) wrongPoolBtn.addEventListener('click', () => {
+    const pool = B.wrong.slice();
+    startGame('solo', pool);
+  });
+  $('btnAgain').addEventListener('click', () => startGame(B.mode, null));
+  $('btnSwitch').addEventListener('click', () => startGame(B.mode === 'solo' ? 'duel' : 'solo', null));
+  $('btnBack').addEventListener('click', () => { B = null; show('s-home'); });
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* =========================================================
+   词表
+   ========================================================= */
+function buildVocab() {
+  $('featCount').textContent = WORDS.length;
+  $('vlist').innerHTML = WORDS.map((w, i) => `
+    <div class="vrow">
+      <b>${escapeHTML(w.en)}</b>
+      <i>${escapeHTML(w.pos)}</i>
+      <span>${escapeHTML(w.zh)}</span>
+      <button class="say" data-v="${i}" style="flex:0 0 auto;opacity:.6;padding:0 4px">读</button>
+    </div>`).join('');
+  $('vlist').querySelectorAll('[data-v]').forEach(b => {
+    b.addEventListener('click', () => speak(WORDS[+b.dataset.v].en));
+  });
+}
+
+/* =========================================================
+   事件绑定
+   ========================================================= */
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sfx('click');
+    startGame(btn.dataset.mode, null);
+  });
+});
+document.querySelectorAll('[data-close]').forEach(el => {
+  el.addEventListener('click', () => closeModal(el.dataset.close));
+});
+$('btnVocab').addEventListener('click', () => openModal('mVocab'));
+$('btnHow').addEventListener('click', () => openModal('mHow'));
+$('btnHome').addEventListener('click', () => {
+  if (B && !B.finished && B.qIndex > 0) {
+    if (!confirm('退出本局会丢失当前进度，确定返回首页？')) return;
+  }
+  clearInterval(ticker); queueToken++; B = null;
+  show('s-home');
+});
+$('btnSound').addEventListener('click', () => {
+  S.muted = !S.muted;
+  $('btnSound').textContent = S.muted ? '音效：关' : '音效：开';
+  if (S.muted && hasSpeech) window.speechSynthesis.cancel();
+  if (!S.muted) sfx('click');
+});
+$('btnThunder').addEventListener('click', () => releaseThunder());
+$('spellBtn').addEventListener('click', () => {
+  if (B && !B.locked && B.q && B.q.type === 'spell') judge($('spellInput').value, null);
+});
+$('spellInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (B && !B.locked && B.q && B.q.type === 'spell') judge($('spellInput').value, null);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!B || B.finished || B.locked) return;
+  if (e.key === 'q' || e.key === 'Q') { releaseThunder(); return; }
+  if (B.q && B.q.type === 'spell') return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4) {
+    const btns = $('qOptions').children;
+    if (btns[n - 1]) btns[n - 1].click();
+  }
+});
+document.addEventListener('click', e => {
+  if (!AC) { /* 首次交互再创建音频上下文 */ }
+}, { once: true });
+
+/* =========================================================
+   启动
+   ========================================================= */
+buildVocab();
+</script>
+</body>
+</html>
+

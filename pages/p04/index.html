@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>司马光砸缸 · 四关喊麦</title>
+<style>
+/* ===================== 基础 ===================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  background:#0b0420;color:#fff;overflow:hidden;transition:background .5s,color .5s;}
+#app{height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate}
+
+/* ===================== 主题 ===================== */
+body[data-theme="neon"]{background:radial-gradient(circle at 20% 15%,#3a1052 0%,#120634 42%,#06020f 100%);color:#fff;}
+body[data-theme="neon"] .glowline{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 82% 78%,rgba(255,45,149,.35),transparent 45%),
+             radial-gradient(circle at 12% 88%,rgba(0,229,255,.28),transparent 45%);
+  mix-blend-mode:screen;}
+body[data-theme="neon"] .char{text-shadow:0 0 12px rgba(255,45,149,.9),0 0 34px rgba(120,0,255,.75)}
+
+body[data-theme="board"]{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.06),transparent 40%),
+  linear-gradient(160deg,#20493a 0%,#153227 55%,#0d231b 100%);color:#f2f6ef;}
+body[data-theme="board"] .glowline{position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);}
+body[data-theme="board"] .char{font-family:"KaiTi","STKaiti",serif;text-shadow:1px 1px 0 rgba(0,0,0,.5)}
+
+body[data-theme="paper"]{background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(210,69,59,.13) 38px 39px),
+  linear-gradient(180deg,#fdfaf1,#f6efdd);color:#2b3a2f;}
+body[data-theme="paper"] .glowline{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 58px,rgba(210,69,59,.28) 58px 59px,transparent 58px);}
+body[data-theme="paper"] .char{font-family:"KaiTi","STKaiti",serif}
+body[data-theme="paper"] .topbar,body[data-theme="paper"] .bottombar{border-color:rgba(43,58,47,.2)}
+
+/* ===================== 顶栏 ===================== */
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand h1{font-size:18px;letter-spacing:1px;font-weight:800}
+.brand .sub{font-size:11px;opacity:.55;letter-spacing:2px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs.level{margin-left:auto}
+.tab{cursor:pointer;border:1px solid rgba(255,255,255,.22);background:transparent;color:inherit;
+  padding:7px 13px;border-radius:999px;font-size:13px;font-family:inherit;transition:.2s;white-space:nowrap;}
+body[data-theme="paper"] .tab{border-color:rgba(43,58,47,.28)}
+.tab:hover{transform:translateY(-1px)}
+.tab.on{background:currentColor;color:#0b0420;font-weight:700;border-color:transparent}
+body[data-theme="board"] .tab.on{color:#153227}
+body[data-theme="paper"] .tab.on{color:#fdfaf1}
+.tabs.content .tab{opacity:.75;font-size:12px;padding:6px 11px}
+.tabs.content .tab.on{opacity:1}
+
+/* ===================== 舞台 ===================== */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 24px 4px;text-align:center;position:relative;z-index:1}
+.seg-badge{font-size:13px;letter-spacing:5px;opacity:.65;margin-bottom:8px;min-height:18px;}
+.pinyin{font-size:clamp(13px,2vw,20px);letter-spacing:.28em;opacity:.55;min-height:1.4em;
+  margin-bottom:8px;font-family:"Segoe UI","Microsoft YaHei",sans-serif;max-width:1100px;line-height:1.7;}
+.card{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  max-width:1180px;min-height:26vh}
+.char{display:inline-block;font-size:clamp(56px,11.5vw,160px);line-height:1.06;font-weight:800;
+  padding:0 4px;transform:translateY(6px);opacity:0;}
+.char.in{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.86)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.char.blank{color:transparent;opacity:1;transform:none;animation:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1em;height:1em;margin:0 .06em;padding:0;
+  border:4px dashed currentColor;border-radius:14px;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 24px rgba(255,255,255,.06);}
+body[data-theme="paper"] .char.blank{background:rgba(43,58,47,.06);box-shadow:none}
+.char.answer{color:#ffd166;border:none;background:transparent;display:inline-block;min-width:auto;height:auto}
+body[data-theme="paper"] .char.answer{color:#d2453b}
+.card.beat .char.in{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards,bob .3s ease-out}
+@keyframes bob{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+.meaning{margin-top:16px;font-size:clamp(13px,1.6vw,18px);opacity:.7;letter-spacing:.04em;min-height:1.5em}
+
+/* 节奏点 */
+.dots{display:flex;gap:18px;margin-top:12px;height:34px;align-items:center}
+.dot{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;opacity:.3;transition:.12s}
+.dot.on{opacity:1;transform:scale(1.5);box-shadow:0 0 16px currentColor}
+.dot.past{opacity:.7}
+
+/* 田字格 */
+.grid-box{display:flex;gap:14px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+.tzg{width:82px;height:82px;border:2px solid currentColor;opacity:.4;position:relative;border-radius:4px}
+.tzg:before,.tzg:after{content:"";position:absolute;background:currentColor;opacity:.4}
+.tzg:before{left:50%;top:0;bottom:0;width:1px}
+.tzg:after{top:50%;left:0;right:0;height:1px}
+
+/* ===================== 底栏 ===================== */
+.bottombar{position:relative;z-index:5;border-top:1px solid rgba(255,255,255,.12);
+  padding:10px 20px 14px;display:flex;flex-direction:column;gap:9px;}
+.progress{height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+body[data-theme="paper"] .progress{background:rgba(43,58,47,.14)}
+.progress i{display:block;height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#00e5ff,#ff2d95);transition:width .1s linear}
+.controls{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:12px}
+.btn{cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;padding:10px 24px;
+  border-radius:999px;border:none;color:#06020f;background:linear-gradient(135deg,#00e5ff,#ff2d95);transition:.2s;}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit;font-weight:600;padding:8px 15px;font-size:12px}
+.field{display:flex;align-items:center;gap:6px;opacity:.85}
+.field label{font-size:11px;letter-spacing:1px;opacity:.7}
+select,input[type=range]{font-family:inherit;color:inherit;background:transparent;
+  border:1px solid rgba(255,255,255,.26);border-radius:8px;padding:4px 7px;font-size:12px}
+body[data-theme="paper"] select{border-color:rgba(43,58,47,.3)}
+body[data-theme="paper"] select option{color:#2b3a2f}
+input[type=range]{width:84px;padding:0;border:none}
+.hint{margin-left:auto;font-size:11px;opacity:.45;letter-spacing:.4px}
+kbd{border:1px solid currentColor;border-radius:4px;padding:1px 5px;font-size:10px;opacity:.8}
+.hide{display:none !important}
+
+@media (max-width:720px){
+  .hint{display:none}
+  .brand .sub{display:none}
+  .char{font-size:clamp(44px,14vw,88px)}
+}
+</style>
+</head>
+<body data-theme="neon">
+<div id="app">
+  <div class="glowline"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="pageTitle">司马光砸缸</h1>
+      <span class="sub" id="pageSub">四关喊麦 · 三年级上 第24课</span>
+    </div>
+    <nav class="tabs content" id="contentTabs"></nav>
+    <nav class="tabs level" id="levelTabs"></nav>
+  </header>
+
+  <main class="stage">
+    <div class="seg-badge" id="segBadge">准备开始</div>
+    <div class="pinyin" id="pinyin"></div>
+    <div class="card" id="card"><span class="char in">司</span><span class="char in">马</span><span class="char in">光</span></div>
+    <div class="dots" id="dots"></div>
+    <div class="meaning" id="meaning">第一关先跟着读，读到顺口为止</div>
+    <div class="grid-box" id="gridBox" style="display:none"></div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="controls">
+      <button class="btn" id="playBtn">开 始</button>
+      <button class="btn ghost" id="stopBtn">停止</button>
+      <button class="btn ghost" id="revealBtn">对答案</button>
+
+      <div class="field">
+        <label>鼓点</label>
+        <select id="beatSel">
+          <option value="guofeng">中国风鼓</option>
+          <option value="trap">Trap 燃</option>
+          <option value="funk">轻快</option>
+          <option value="none">只打节拍点</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>音乐</label>
+        <select id="bgmSel">
+          <option value="0" selected>原创喊麦风</option>
+          <option value="1">沉缓 Reserved</option>
+          <option value="2">Babylon 律动</option>
+          <option value="3">Club 电音</option>
+          <option value="4">House 舞曲</option>
+          <option value="5">抖音 DJ ①</option>
+          <option value="6">抖音 DJ ②</option>
+          <option value="7">抖音 DJ ③</option>
+          <option value="none">不要音乐</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>乐量</label>
+        <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.3">
+      </div>
+
+      <div class="field">
+        <label>速度</label>
+        <select id="tempoSel">
+          <option value="84">慢</option>
+          <option value="100" selected>中</option>
+          <option value="120">快</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>遍数</label>
+        <select id="loopSel">
+          <option value="1">1 遍</option>
+          <option value="2" selected>2 遍</option>
+          <option value="3">3 遍</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>留白</label>
+        <select id="gapSel">
+          <option value="0">不留白</option>
+          <option value="0.6">短</option>
+          <option value="1" selected>等长</option>
+          <option value="1.6">长</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>音量</label>
+        <input type="range" id="vol" min="0" max="1" step="0.05" value="0.7">
+      </div>
+
+      <button class="btn ghost" id="themeBtn">换模板</button>
+      <span class="hint"><kbd>空格</kbd> 播放/暂停 · <kbd>1-4</kbd> 选关 · <kbd>T</kbd> 换模板</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   司马光砸缸 · 四关喊麦
+   一关 跟读：播放录好的 AI 喊读音轨，逐句显示
+   二关 挖空：挖掉一半字，鼓点打拍，自己念，可对答案
+   三关 挖更多：只剩三分之一提示，更狠
+   四关 只给节奏：不出字不出声，只给节拍点，凭记忆背
+   ===================================================================== */
+
+/* ---------- 1. 文本 ---------- */
+const SECTIONS = {
+  yuanwen: {
+    label:"原文", hint:"《宋史·司马光传》 群儿戏于庭",
+    src:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N7RNb3Aq2orCnyxF411cbg1Rnod",
+    segs:[
+      { from:0, to:0, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtJkbiIiboWTDKxWPhNcfFhdn6b" },
+      { from:1, to:1, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OfOVb7lSboiQJrxYGR4cSf2CnCd" },
+      { from:2, to:2, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ft5TbUuqGorcrExT502cxbsBnOc" },
+      { from:3, to:3, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WIlpbEh9VoJo7dxzjSIc0wXtnzf" },
+      { from:4, to:4, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BKABbA8Y7oMVtSxWJUEcJb6QnIy" },
+      { from:5, to:5, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OCT7bAKncoeIaDxm0lncapjjnse" },
+      { from:6, to:6, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O75JbpvA0o9NaqxgW9QcXGjInnh" },
+      { from:7, to:7, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UPtWbfW2noUmBWxKtkmcK6C4nSc" },
+      { from:8, to:8, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CyZdbQcepoFuZLxrlCTcVlmQnMc" },
+      { from:9, to:9, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MQGPbCJd8oQfeBxMVAKcHYvOnRd" },
+      { from:10, to:10, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HdwrbKQxEoHdx6xRLc1ch1h0nHb" },
+      { from:11, to:11, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OzwsbfpxSoA5tdxgfKnckcDZnHg" }
+    ],
+    steps:[
+      { t:"群儿", py:"qún ér", beats:2 },
+      { t:"戏于庭", py:"xì yú tíng", beats:3 },
+      { t:"一儿", py:"yì ér", beats:2 },
+      { t:"登瓮", py:"dēng wèng", beats:2, note:"登瓮：爬上大水缸（瓮，口小肚大的陶器）" },
+      { t:"足跌", py:"zú diē", beats:2 },
+      { t:"没水中", py:"mò shuǐ zhōng", beats:3, note:"「没」读 mò，淹没、沉下去的意思" },
+      { t:"众皆", py:"zhòng jiē", beats:2 },
+      { t:"弃去", py:"qì qù", beats:2 },
+      { t:"光持石", py:"guāng chí shí", beats:3, note:"光：指司马光。持石：拿起石头" },
+      { t:"击瓮破之", py:"jī wèng pò zhī", beats:4 },
+      { t:"水迸", py:"shuǐ bèng", beats:2 },
+      { t:"儿得活", py:"ér dé huó", beats:3 }
+    ]
+  },
+  yiwen: {
+    label:"白话", hint:"用大白话说一遍",
+    src:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdcubyVMaoDrIPxgqtSczWzBnae",
+    steps:[
+      { t:"一群小孩", beats:2 }, { t:"在庭院里玩", beats:3 }, { t:"有个小孩", beats:2 },
+      { t:"爬上大水缸", beats:3 }, { t:"脚一滑", beats:2 }, { t:"掉进水里", beats:3 },
+      { t:"大家全跑了", beats:3 }, { t:"只有司马光", beats:3 }, { t:"抱起石头", beats:2 },
+      { t:"砸破水缸", beats:3 }, { t:"水涌出来", beats:2 }, { t:"小孩得救了", beats:3 }
+    ]
+  },
+  shengzi: {
+    label:"生字", hint:"本课要会写的字",
+    src:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CC7ybzrJRooN9qxtxCjcacBunNd",
+    grid:true,
+    steps:[
+      { t:"司", py:"sī", beats:4 }, { t:"庭", py:"tíng", beats:4 }, { t:"登", py:"dēng", beats:4 },
+      { t:"跌", py:"diē", beats:4 }, { t:"众", py:"zhòng", beats:4 }, { t:"弃", py:"qì", beats:4 },
+      { t:"瓮", py:"wèng", beats:4 }, { t:"迸", py:"bèng", beats:4 }, { t:"皆", py:"jiē", beats:4 }
+    ]
+  },
+  yujiaao: {
+    label:"渔家傲", hint:"〔宋〕范仲淹《渔家傲·秋思》",
+    segs:[
+      { from:0, to:0, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WIM3bj5GloOpXuxL5htc3J71nab" },
+      { from:1, to:1, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NUUpbpR76ohD2ixZ1gncO3SxnNf" },
+      { from:2, to:2, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EmLIbful4oVhTAxqdqgcNGWznrI" },
+      { from:3, to:3, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Smj3bu81qokABCxN8RzcgnXKnrN" },
+      { from:4, to:4, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A3YHbfxnJoI6RQxLGtHcBE8OnQb" },
+      { from:5, to:5, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XVytb9pSToHpKBxje15cl1bDnXc" },
+      { from:6, to:6, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IawObyEepoJ2p6xpXEkclVGJnje" },
+      { from:7, to:7, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NzysbhmPRoPwLVxp4OacTTv6nXg" },
+      { from:8, to:8, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RqfhbvNckoOuOzxFpAOcgEyznUe" },
+      { from:9, to:9, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Op1xbcgnxoNyCaxjezDcAmWSn2c" }
+    ],
+    steps:[
+      { t:"塞下秋来风景异", py:"sài xià qiū lái fēng jǐng yì", beats:7 },
+      { t:"衡阳雁去无留意", py:"héng yáng yàn qù wú liú yì", beats:7 },
+      { t:"四面边声连角起", py:"sì miàn biān shēng lián jiǎo qǐ", beats:7 },
+      { t:"千嶂里", py:"qiān zhàng lǐ", beats:3 },
+      { t:"长烟落日孤城闭", py:"cháng yān luò rì gū chéng bì", beats:7 },
+      { t:"浊酒一杯家万里", py:"zhuó jiǔ yī bēi jiā wàn lǐ", beats:7 },
+      { t:"燕然未勒归无计", py:"yān rán wèi lè guī wú jì", beats:7 },
+      { t:"羌管悠悠霜满地", py:"qiāng guǎn yōu yōu shuāng mǎn dì", beats:7 },
+      { t:"人不寐", py:"rén bù mèi", beats:3 },
+      { t:"将军白发征夫泪", py:"jiāng jūn bái fà zhēng fū lèi", beats:7 }
+    ]
+  },
+  pozhenzi: {
+    label:"破阵子", hint:"〔宋〕辛弃疾《破阵子·为陈同甫赋壮词以寄之》",
+    segs:[
+      { from:0, to:0, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MW7Lb0MPPoJXpFx7SzFclhF2ne4" },
+      { from:1, to:1, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/COJIb3IgYoCdENxT5oNcUJ5lnWg" },
+      { from:2, to:2, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XXXpbPTaWouB6zxvEsqcNmmKnXf" },
+      { from:3, to:3, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NShebhFdIoDagOxBJidcpLbBnqg" },
+      { from:4, to:4, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VInBbwlN9obFLTxH4INc6BkXnzh" },
+      { from:5, to:5, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S6uKbsvOXo9g6BxI6CPcy0WtnKe" },
+      { from:6, to:6, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FzJJbm3SZohVH0xUqHocz3y4nHe" },
+      { from:7, to:7, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MYWKblYEeojSS5xq3IscDub7nWf" },
+      { from:8, to:8, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WIsibkdiCock4Vxky8qcqSidnBb" },
+      { from:9, to:9, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R3j7bpbpQoXR9rxNRGGcs0aMnec" }
+    ],
+    steps:[
+      { t:"醉里挑灯看剑", py:"zuì lǐ tiǎo dēng kàn jiàn", beats:6 },
+      { t:"梦回吹角连营", py:"mèng huí chuī jiǎo lián yíng", beats:6 },
+      { t:"八百里分麾下炙", py:"bā bǎi lǐ fēn huī xià zhì", beats:7 },
+      { t:"五十弦翻塞外声", py:"wǔ shí xián fān sài wài shēng", beats:7 },
+      { t:"沙场秋点兵", py:"shā chǎng qiū diǎn bīng", beats:5 },
+      { t:"马作的卢飞快", py:"mǎ zuò dì lú fēi kuài", beats:6 },
+      { t:"弓如霹雳弦惊", py:"gōng rú pī lì xián jīng", beats:6 },
+      { t:"了却君王天下事", py:"liǎo què jūn wáng tiān xià shì", beats:7 },
+      { t:"赢得生前身后名", py:"yíng dé shēng qián shēn hòu míng", beats:7 },
+      { t:"可怜白发生", py:"kě lián bái fà shēng", beats:5 }
+    ]
+  },
+  jiangchengzi: {
+    label:"江城子", hint:"〔宋〕苏轼《江城子·密州出猎》",
+    segs:[
+      { from:0, to:0, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CFX7ba2jVoLGXKxSO3wcbhEQnTd" },
+      { from:1, to:1, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SHV7bTPmkoK7lJxqV36cAMCBnPd" },
+      { from:2, to:2, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XyyybNt7FoEkDxxWTl3cNBOtnBf" },
+      { from:3, to:3, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tle3bd5ERoR84CxKZCtcE1Ggnoe" },
+      { from:4, to:4, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NgTnbXEIroncvlx7B7wcGl12n6d" },
+      { from:5, to:5, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ScU7bjdZJo2TODxVOj3csfZrnre" },
+      { from:6, to:6, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TfnFbZ8GPoBT8DxTWF9cx9zGnae" },
+      { from:7, to:7, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YyQzbnNEmo3W61xHT5Bc1e1hnWh" },
+      { from:8, to:8, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RPBCbOMfYoyXpexXe48c9FNwn9E" },
+      { from:9, to:9, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ab5ybTfbToCM6jxA9SCc8hvPn3c" },
+      { from:10, to:10, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IWe2bDPkYogdL8xg5XncIurunOo" },
+      { from:11, to:11, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QLUxb7eykoSUPYxcDCUcoIoXnpB" },
+      { from:12, to:12, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tb1TbXL2SozNeVxl9nCcN1V3nig" },
+      { from:13, to:13, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HNCpbg5Cno4Dtlx8dNActutFnHU" },
+      { from:14, to:14, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UnRObrigNoO4xlxy97McDReCnBb" },
+      { from:15, to:15, url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GJNrbQ6KOoQItVxH4WVcgTeOnCP" }
+    ],
+    steps:[
+      { t:"老夫聊发少年狂", py:"lǎo fū liáo fā shào nián kuáng", beats:7 },
+      { t:"左牵黄", py:"zuǒ qiān huáng", beats:3 },
+      { t:"右擎苍", py:"yòu qíng cāng", beats:3 },
+      { t:"锦帽貂裘", py:"jǐn mào diāo qiú", beats:4 },
+      { t:"千骑卷平冈", py:"qiān jì juǎn píng gāng", beats:5 },
+      { t:"为报倾城随太守", py:"wèi bào qīng chéng suí tài shǒu", beats:7 },
+      { t:"亲射虎", py:"qīn shè hǔ", beats:3 },
+      { t:"看孙郎", py:"kàn sūn láng", beats:3 },
+      { t:"酒酣胸胆尚开张", py:"jiǔ hān xiōng dǎn shàng kāi zhāng", beats:7 },
+      { t:"鬓微霜", py:"bìn wēi shuāng", beats:3 },
+      { t:"又何妨", py:"yòu hé fáng", beats:3 },
+      { t:"持节云中", py:"chí jié yún zhōng", beats:4 },
+      { t:"何日遣冯唐", py:"hé rì qiǎn féng táng", beats:5 },
+      { t:"会挽雕弓如满月", py:"huì wǎn diāo gōng rú mǎn yuè", beats:7 },
+      { t:"西北望", py:"xī běi wàng", beats:3 },
+      { t:"射天狼", py:"shè tiān láng", beats:3 }
+    ]
+  }
+};
+
+/* ---------- 2. 关卡 ---------- */
+const LEVELS = [
+  { id:1, label:"一 跟读", desc:"跟着音轨逐句念，念顺了再进下一关" },
+  { id:2, label:"二 挖空", desc:"主干字挖掉了，跟着鼓点自己念" },
+  { id:3, label:"三 挖更多", desc:"只剩几个字，看你能不能补全" },
+  { id:4, label:"四 只给节奏", desc:"不给字不给声，跟着节拍点背出来" }
+];
+
+/* ---------- 3. DOM ---------- */
+const $ = id=>document.getElementById(id);
+const elCard=$("card"), elPy=$("pinyin"), elMean=$("meaning"), elBadge=$("segBadge"),
+      elBar=$("bar"), elContentTabs=$("contentTabs"), elLevelTabs=$("levelTabs"),
+      elGrid=$("gridBox"), elPlay=$("playBtn"), elDots=$("dots"), elReveal=$("revealBtn");
+
+/* ---------- 4. 状态 ---------- */
+let secKey="yuanwen", level=1;
+let timeline=[], totalBeats=0;
+let loops=2, loopDone=0, tempo=100, beatStyle="guofeng", vol=0.7;
+let reveal=false;
+let playing=false, curPhrase=-1, segIdx=0, gapRatio=1, gapTimer=null;
+
+let audio=new Audio(); audio.preload="auto";
+
+/* 背景音乐：可选 5 首（第 1 首为原创喊麦风，其余 4 首为免版权电子乐） */
+const MUSIC = [
+  { name:"原创喊麦风", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RI8wbHor8oTcUdxk2v0cNw0Unmd" },
+  { name:"沉缓 Reserved", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WrHFbrvmVojnMVxeRVucVcmpnOg" },
+  { name:"Babylon 律动", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I8vAbYMdooQFh9xN2v2c03vUnqe" },
+  { name:"Club 电音", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GMFgbmphIoAhhkxT2Wvcp3hynud" },
+  { name:"House 舞曲", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Iu2kbMx50obZW3xVRYzco1HznMh" },
+  { name:"抖音 DJ ①", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BBk5bQ55foczFmxolZ8cFc89nWh" },
+  { name:"抖音 DJ ②", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JnQ8bDfmRoCmYIxFfyrcWIR7nSb" },
+  { name:"抖音 DJ ③", url:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DYsOb3zTDoWYZCx3zKUcYjLUnJS" }
+];
+let musicIdx = 0;
+let bgm = new Audio(MUSIC[0].url);
+bgm.preload = "auto";
+bgm.loop = true;
+bgm.volume = 0.3;
+let bgmOn = true, bgmVol = 0.3;
+
+let ac=null, comp=null, master=null, musicBus=null, reverb=null, noiseBuf=null;
+let nextBeatTime=0, beatIndex=0, timerId=null, rafId=null;
+
+/* ---------- 5. 时间轴 ---------- */
+function buildTimeline(){
+  timeline=[]; let b=0;
+  SECTIONS[secKey].steps.forEach(s=>{ timeline.push({step:s, startBeat:b}); b+=s.beats; });
+  totalBeats=b;
+  elBar.style.width="0%";
+}
+
+/* ---------- 6. 主题 ---------- */
+const THEMES=[{id:"neon",name:"霓虹现场"},{id:"board",name:"黑板报"},{id:"paper",name:"作业纸"}];
+let themeIdx=0;
+function applyTheme(i){
+  themeIdx=(i+THEMES.length)%THEMES.length;
+  document.body.dataset.theme=THEMES[themeIdx].id;
+  $("themeBtn").textContent=THEMES[themeIdx].name;
+}
+
+/* ---------- 7. 导航 ---------- */
+function renderNav(){
+  elContentTabs.innerHTML="";
+  Object.keys(SECTIONS).forEach(k=>{
+    const b=document.createElement("button");
+    b.className="tab"+(k===secKey?" on":"");
+    b.textContent=SECTIONS[k].label;
+    b.onclick=()=>{
+      if(k===secKey) return;
+      stopAll(); secKey=k; buildTimeline(); curPhrase=-1;
+      renderNav(); refreshStage();
+    };
+    elContentTabs.appendChild(b);
+  });
+  elLevelTabs.innerHTML="";
+  LEVELS.forEach(l=>{
+    const b=document.createElement("button");
+    b.className="tab"+(l.id===level?" on":"");
+    b.textContent=l.label;
+    b.onclick=()=>{
+      if(l.id===level) return;
+      stopAll(); level=l.id; reveal=false; curPhrase=-1;
+      renderNav(); refreshStage();
+    };
+    elLevelTabs.appendChild(b);
+  });
+}
+
+/* ---------- 8. 舞台渲染 ---------- */
+function refreshStage(){
+  const sec=SECTIONS[secKey], lv=LEVELS[level-1];
+  const TITLES = {
+    yuanwen:["司马光砸缸","四关喊麦 · 三年级上 第24课"],
+    yiwen:["司马光砸缸 · 白话","用大白话说一遍"],
+    shengzi:["司马光 · 生字","本课要会写的字"],
+    yujiaao:["渔家傲·秋思","〔宋〕范仲淹 · 四关喊麦"],
+    pozhenzi:["破阵子","〔宋〕辛弃疾 · 四关喊麦"],
+    jiangchengzi:["江城子·密州出猎","〔宋〕苏轼 · 四关喊麦"]
+  };
+  const tt = TITLES[secKey] || [sec.label, ""];
+  if($("pageTitle")) $("pageTitle").textContent = tt[0];
+  if($("pageSub")) $("pageSub").textContent = tt[1];
+  elBadge.textContent = level===1 ? sec.hint : lv.desc;
+  elGrid.style.display = (sec.grid && level===1) ? "flex" : "none";
+  elDots.style.display = (level>=2) ? "flex" : "none";
+  elReveal.classList.toggle("hide", level===1 || level===4);
+  elMean.textContent = level===1 ? "点「开始」，跟着声音一起念" : "跟着鼓点自己念，卡住了点「对答案」";
+  showPhrase(0);
+}
+
+function maskChars(text){
+  const chars=[...text];
+  if(level===1) return chars;
+  if(chars.length===1) return ["□"];
+  if(level===2) return chars.map((c,i)=> (i%2===1 ? "□" : c));
+  if(level===3) return chars.map((c,i)=> (i%3===0 ? c : "□"));
+  return chars.map(()=> "□");
+}
+
+function showPhrase(idx){
+  const item = timeline[Math.max(0, Math.min(idx, timeline.length-1))];
+  const step = item.step;
+  const full = [...step.t];
+  const masked = maskChars(step.t);
+
+  elPy.textContent = (level!==4 || reveal) ? (step.py||"") : "";
+
+  elCard.innerHTML="";
+  masked.forEach((c,i)=>{
+    const isBlank = c === "□";
+    const s=document.createElement("span");
+    s.className = "char" + (isBlank ? (reveal ? " answer" : " blank") : "");
+    s.textContent = isBlank ? (reveal ? full[i] : "□") : c;
+    s.style.animationDelay=(i*50)+"ms";
+    elCard.appendChild(s);
+    requestAnimationFrame(()=>s.classList.add("in"));
+  });
+
+  if(level===1 && SECTIONS[secKey].grid){
+    elGrid.innerHTML="";
+    full.forEach(()=>{ const d=document.createElement("div"); d.className="tzg"; elGrid.appendChild(d); });
+  }
+
+  if(level!==1){
+    elMean.textContent = reveal
+      ? (step.note || SECTIONS[secKey].hint)
+      : "跟着鼓点自己念，卡住了点「对答案」";
+  }
+}
+
+function renderDots(beats, cur){
+  if(level<2) return;
+  elDots.innerHTML="";
+  for(let i=0;i<beats;i++){
+    const d=document.createElement("span");
+    d.className="dot"+(i<cur?" past":"")+(i===cur?" on":"");
+    elDots.appendChild(d);
+  }
+}
+
+/* =====================================================================
+   9. 鼓点引擎
+   ===================================================================== */
+const SCALE=[220.00,261.63,293.66,329.63,392.00,440.00,523.25,587.33];
+const CHORDS=[[110.00,164.81,220.00,261.63],[87.31,130.81,174.61,220.00],
+              [130.81,196.00,246.94,261.63],[98.00,146.83,196.00,246.94]];
+
+function makeIR(sec,decay){
+  const rate=ac.sampleRate, len=Math.floor(rate*sec), buf=ac.createBuffer(2,len,rate);
+  for(let ch=0;ch<2;ch++){
+    const d=buf.getChannelData(ch);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);
+  }
+  return buf;
+}
+function initAudio(){
+  if(ac) return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  comp=ac.createDynamicsCompressor();
+  comp.threshold.value=-16; comp.knee.value=22; comp.ratio.value=3;
+  comp.attack.value=0.004; comp.release.value=0.22;
+  master=ac.createGain(); master.gain.value=0.9;
+  comp.connect(master); master.connect(ac.destination);
+  musicBus=ac.createGain(); musicBus.gain.value=vol*0.6; musicBus.connect(comp);
+  reverb=ac.createConvolver(); reverb.buffer=makeIR(2.0,2.8);
+  const rg=ac.createGain(); rg.gain.value=0.3; reverb.connect(rg); rg.connect(comp);
+  const len=ac.sampleRate*0.6;
+  noiseBuf=ac.createBuffer(1,len,ac.sampleRate);
+  const nd=noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++) nd[i]=Math.random()*2-1;
+}
+
+function kick(t,v){
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(160,t);
+  o.frequency.exponentialRampToValueAtTime(46,t+0.15);
+  g.gain.setValueAtTime(v||0.9,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+  o.connect(g); g.connect(musicBus); o.start(t); o.stop(t+0.32);
+}
+function snare(t,v){
+  const s=ac.createBufferSource(); s.buffer=noiseBuf;
+  const f=ac.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1900; f.Q.value=0.9;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(v||0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+  s.connect(f); f.connect(g); g.connect(musicBus);
+  const rg=ac.createGain(); rg.gain.value=0.25; g.connect(rg); rg.connect(reverb);
+  s.start(t); s.stop(t+0.2);
+}
+function hat(t,v,open){
+  const s=ac.createBufferSource(); s.buffer=noiseBuf;
+  const f=ac.createBiquadFilter(); f.type="highpass"; f.frequency.value=7600;
+  const g=ac.createGain(); const dur=open?0.16:0.045;
+  g.gain.setValueAtTime(v||0.09,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  s.connect(f); f.connect(g); g.connect(musicBus); s.start(t); s.stop(t+dur+0.02);
+}
+function wood(t,v){
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type="triangle"; o.frequency.setValueAtTime(900,t);
+  o.frequency.exponentialRampToValueAtTime(520,t+0.05);
+  g.gain.setValueAtTime(v||0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+  o.connect(g); g.connect(musicBus); o.start(t); o.stop(t+0.1);
+}
+function pluck(t,freq,v){
+  const o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter();
+  o.type="triangle"; o.frequency.value=freq; o2.type="sawtooth"; o2.frequency.value=freq*2.005;
+  f.type="lowpass"; f.frequency.setValueAtTime(4200,t); f.frequency.exponentialRampToValueAtTime(900,t+0.35);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v||0.12,t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.45);
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(musicBus);
+  const rg=ac.createGain(); rg.gain.value=0.3; g.connect(rg); rg.connect(reverb);
+  o.start(t); o2.start(t); o.stop(t+0.5); o2.stop(t+0.5);
+}
+function pad(t,freqs,dur,v){
+  freqs.forEach((fr,i)=>{
+    const o=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter();
+    o.type = i===0 ? "sine":"sawtooth"; o.frequency.value=fr; o.detune.value=(i-1.5)*6;
+    f.type="lowpass"; f.frequency.value=1100;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime((v||0.05)*(i===0?1.5:1),t+dur*0.25);
+    g.gain.linearRampToValueAtTime(0.0001,t+dur);
+    o.connect(f); f.connect(g); g.connect(musicBus);
+    const rg=ac.createGain(); rg.gain.value=0.4; g.connect(rg); rg.connect(reverb);
+    o.start(t); o.stop(t+dur+0.02);
+  });
+}
+function bass(t,freq,dur,v){
+  const o=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter();
+  o.type="sawtooth"; o.frequency.setValueAtTime(freq,t);
+  f.type="lowpass"; f.frequency.setValueAtTime(420,t); f.frequency.exponentialRampToValueAtTime(180,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(v||0.2,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(f); f.connect(g); g.connect(musicBus); o.start(t); o.stop(t+dur+0.02);
+}
+function bass808(t,freq,dur){
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(freq*2,t);
+  o.frequency.exponentialRampToValueAtTime(freq,t+0.09);
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.45,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(musicBus); o.start(t); o.stop(t+dur+0.02);
+}
+
+const ARP=[0,2,1,3,2,4,3,2,1,2,3,4,5,4,2,1];
+
+function scheduleBar(bar,t,bpm){
+  const beat=60/bpm;
+  if(beatStyle==="none"){
+    // 只打节拍点：每拍一个木鱼，重拍更响
+    wood(t,0.24); wood(t+beat*0.5,0.08);
+    return;
+  }
+  const st=beat/4, chord=CHORDS[bar%4];
+  pad(t,[chord[1],chord[2],chord[3]],beat*4*0.98,0.045);
+
+  if(beatStyle==="trap"){
+    kick(t,0.95); kick(t+beat*1.75,0.7); kick(t+beat*2.5,0.8);
+    snare(t+beat*2,0.3);
+    for(let i=0;i<8;i++) hat(t+i*beat/2, i%2?0.05:0.09);
+    for(let i=0;i<8;i++) hat(t+beat*3+i*st/2, 0.055+i*0.008);
+    bass808(t,chord[0],beat*1.4); bass808(t+beat*2.5,chord[0]*1.12,beat*1.2);
+  } else if(beatStyle==="funk"){
+    kick(t,0.85); kick(t+beat*1.5,0.6); kick(t+beat*2.75,0.7);
+    snare(t+beat,0.26); snare(t+beat*3,0.26);
+    for(let i=0;i<16;i++) hat(t+i*st, i%4===2?0.1:0.055);
+    hat(t+beat*3.5,0.14,true);
+    for(let i=0;i<8;i++) if(i%2===0||i===5) bass(t+i*beat/2,chord[0],beat*0.4,0.18);
+  } else {
+    kick(t,0.9); kick(t+beat*2,0.75); kick(t+beat*2.75,0.45);
+    snare(t+beat*2,0.22);
+    wood(t,0.14); wood(t+beat*2,0.12);
+    hat(t,0.08); hat(t+beat,0.06); hat(t+beat*2,0.08); hat(t+beat*3,0.06);
+    bass(t,chord[0],beat*0.9); bass(t+beat*1.5,chord[0],beat*0.5,0.15);
+    bass(t+beat*2.5,chord[0]*1.5,beat*0.8,0.17);
+  }
+
+  const dens = beatStyle==="funk" ? 16 : 12;
+  for(let i=0;i<dens;i++){
+    if(Math.random()<0.3) continue;
+    pluck(t+i*(beat*4/dens), SCALE[ARP[i%ARP.length]]*2, 0.09+(i%4===0?0.04:0));
+  }
+}
+
+/* =====================================================================
+   10. 播放
+   ===================================================================== */
+function startBgm(){
+  if(!bgmOn) return;
+  try{
+    bgm.playbackRate = 1;
+    bgm.volume = bgmVol;
+    bgm.play().catch(()=>{});
+  }catch(e){}
+}
+function stopBgm(){
+  try{ bgm.pause(); bgm.currentTime = 0; }catch(e){}
+}
+function switchMusic(i){
+  musicIdx = i;
+  try{
+    bgm.pause();
+    bgm.src = MUSIC[i].url;
+    bgm.load();
+    bgm.volume = bgmVol;
+    if(playing && bgmOn) bgm.play().catch(()=>{});
+  }catch(e){}
+}
+
+function startLevel1(){
+  const sec=SECTIONS[secKey];
+  try{ bgm.currentTime = 0; }catch(e){}
+  startBgm();
+  audio.volume=vol; audio.playbackRate=1;
+  playing=true; elPlay.textContent="暂 停";
+  elBadge.textContent="第 1 遍 / 共 "+loops+" 遍";
+  curPhrase=-1; loopDone=0;
+  if(sec.segs){ segIdx=0; loadSeg(0); }
+  else {
+    if(!audio.src || audio.dataset.sec!==secKey){
+      audio.src=sec.src; audio.dataset.sec=secKey;
+    }
+    audio.currentTime=0;
+    audio.play().catch(()=>{ elBadge.textContent="音轨加载中，再点一次"; });
+  }
+  audioLoop();
+}
+
+function loadSeg(i){
+  const seg=SECTIONS[secKey].segs[i];
+  if(!seg) return;
+  segIdx=i;
+  if(level===1) elBadge.textContent="第 "+(loopDone+1)+" 遍 / 共 "+loops+" 遍";
+  audio.src=seg.url;
+  audio.dataset.sec=secKey;
+  audio.currentTime=0;
+  audio.play().catch(()=>{ elBadge.textContent="音轨加载中，再点一次"; });
+}
+
+/* 跟读留白：一段念完，停一会儿让孩子自己念 */
+function gapThen(segDur, next){
+  if(gapRatio<=0 || !(segDur>0)){ next(); return; }
+  const ms=Math.max(900, segDur*1000*gapRatio);
+  elBadge.textContent="该 你 念 了 · 念完自动继续";
+  gapTimer=setTimeout(()=>{
+    gapTimer=null;
+    if(playing) next();
+  }, ms);
+}
+
+function audioLoop(){
+  if(!playing || level!==1) return;
+  const sec=SECTIONS[secKey];
+  const dur=audio.duration;
+  if(dur && isFinite(dur)){
+    const prog=Math.min(1,audio.currentTime/dur);
+    if(sec.segs){
+      const seg=sec.segs[segIdx] || {from:0,to:0};
+      const count=seg.to-seg.from+1;
+      const idx=Math.min(seg.to, seg.from+Math.floor(prog*count));
+      let before=0; for(let i=0;i<seg.from;i++) before+=timeline[i]?timeline[i].step.beats:0;
+      let segBeats=0; for(let i=seg.from;i<=seg.to;i++) segBeats+=timeline[i]?timeline[i].step.beats:0;
+      elBar.style.width=Math.min(100,((before+prog*segBeats)/totalBeats)*100)+"%";
+      if(idx!==curPhrase){
+        curPhrase=idx;
+        showPhrase(idx);
+        elCard.classList.add("beat");
+        setTimeout(()=>elCard.classList.remove("beat"),300);
+      }
+    } else {
+      elBar.style.width=(prog*100)+"%";
+      let acc=0, idx=0;
+      for(let i=0;i<timeline.length;i++){
+        if(prog >= acc/totalBeats) idx=i;
+        acc+=timeline[i].step.beats;
+      }
+      if(idx!==curPhrase){
+        curPhrase=idx;
+        showPhrase(idx);
+        elCard.classList.add("beat");
+        setTimeout(()=>elCard.classList.remove("beat"),300);
+      }
+    }
+  }
+  rafId=requestAnimationFrame(audioLoop);
+}
+
+audio.addEventListener("ended", ()=>{
+  if(level!==1) return;
+  const sec=SECTIONS[secKey];
+  const segDur = audio.duration || 0;
+  if(sec.segs && segIdx < sec.segs.length-1){
+    gapThen(segDur, ()=>loadSeg(segIdx+1));
+    return;
+  }
+  loopDone++;
+  if(loopDone<loops){
+    gapThen(segDur, ()=>{
+      curPhrase=-1;
+      elBadge.textContent="第 "+(loopDone+1)+" 遍 / 共 "+loops+" 遍";
+      if(sec.segs) loadSeg(0);
+      else { audio.currentTime=0; audio.play().catch(()=>{}); }
+    });
+  } else {
+    gapThen(segDur, finish);
+  }
+});
+
+function startBeats(){
+  initAudio();
+  if(ac.state==="suspended") ac.resume();
+  startBgm();
+  playing=true; elPlay.textContent="暂 停";
+  curPhrase=-1;
+  beatIndex=0; loopDone=0;
+  nextBeatTime=ac.currentTime+0.3;
+  elBadge.textContent="第 1 遍 / 共 "+loops+" 遍";
+  beatTick();
+}
+
+function beatTick(){
+  if(!playing || (level===1 && !SECTIONS[secKey].noVoice)) return;
+  while(nextBeatTime < ac.currentTime + 0.16){
+    const b=beatIndex, tp=nextBeatTime;
+    if(b%4===0) scheduleBar(Math.floor(b/4), tp, tempo);
+
+    let idx=0;
+    for(let i=0;i<timeline.length;i++) if(b>=timeline[i].startBeat) idx=i;
+    const item=timeline[idx];
+    const inPhrase=b-item.startBeat;
+    const delay=Math.max(0,(tp-ac.currentTime)*1000);
+
+    setTimeout(()=>{
+      if(!playing) return;
+      if(idx!==curPhrase){
+        curPhrase=idx;
+        showPhrase(idx);
+        elCard.classList.add("beat");
+        setTimeout(()=>elCard.classList.remove("beat"),300);
+      }
+      renderDots(item.step.beats, inPhrase);
+      elBar.style.width=Math.min(100,(b/totalBeats)*100)+"%";
+    }, delay);
+
+    nextBeatTime += 60/tempo;
+    beatIndex++;
+
+    if(beatIndex>=totalBeats){
+      loopDone++;
+      if(loopDone>=loops){ setTimeout(finish,700); break; }
+      beatIndex=0; curPhrase=-1;
+    }
+  }
+  timerId=setTimeout(beatTick,25);
+}
+
+function stopAll(){
+  playing=false;
+  if(timerId){ clearTimeout(timerId); timerId=null; }
+  if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
+  if(gapTimer){ clearTimeout(gapTimer); gapTimer=null; }
+  try{ audio.pause(); }catch(e){}
+  stopBgm();
+  elPlay.textContent="开 始";
+  elBar.style.width="0%";
+  curPhrase=-1;
+  elDots.innerHTML="";
+}
+
+function finish(){
+  playing=false;
+  if(timerId){ clearTimeout(timerId); timerId=null; }
+  if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
+  stopBgm();
+  elPlay.textContent="再 来 一 遍";
+  elBadge.textContent="完 成 · 共 "+loops+" 遍";
+  elBar.style.width="100%";
+  const tips={1:"念顺了就进第二关，把主干字挖掉试试",2:"第二关过了，去第三关，空更多",
+              3:"第三关扛住了，第四关只给节奏点",4:"四关都过了，这篇可以背下来了"};
+  elMean.textContent=tips[level];
+}
+
+/* ---------- 11. 事件 ---------- */
+elPlay.onclick=()=>{
+  if(playing){ stopAll(); elPlay.textContent="继 续"; return; }
+  if(level===1) startLevel1(); else startBeats();
+};
+
+$("stopBtn").onclick=()=>{
+  stopAll();
+  if(level===1){ try{ audio.currentTime=0; audio.dataset.sec=""; }catch(e){} }
+  beatIndex=0;
+  refreshStage();
+  elBadge.textContent="准备开始";
+};
+
+elReveal.onclick=()=>{
+  reveal=!reveal;
+  elReveal.textContent = reveal ? "盖回去" : "对答案";
+  if(curPhrase>=0) showPhrase(curPhrase);
+};
+
+$("beatSel").onchange=e=>{
+  beatStyle=e.target.value;
+  if(beatStyle!=="none" && !ac) initAudio();
+};
+$("tempoSel").onchange=e=>{ tempo=parseInt(e.target.value,10); };
+$("bgmSel").onchange=e=>{
+  const v=e.target.value;
+  if(v==="none"){ bgmOn=false; stopBgm(); return; }
+  bgmOn=true;
+  switchMusic(parseInt(v,10));
+};
+$("bgmVol").oninput=e=>{
+  bgmVol=parseFloat(e.target.value);
+  bgm.volume=bgmVol;
+};
+$("loopSel").onchange=e=>{ loops=parseInt(e.target.value,10); };
+$("gapSel").onchange=e=>{ gapRatio=parseFloat(e.target.value); };
+$("vol").oninput=e=>{
+  vol=parseFloat(e.target.value);
+  audio.volume=vol;
+  if(musicBus) musicBus.gain.value=vol*0.6;
+};
+$("themeBtn").onclick=()=>applyTheme(themeIdx+1);
+
+document.addEventListener("keydown", e=>{
+  if(e.code==="Space"){ e.preventDefault(); elPlay.click(); }
+  if(e.key==="t"||e.key==="T") applyTheme(themeIdx+1);
+  if(e.key>="1" && e.key<="4"){
+    const l=parseInt(e.key,10);
+    if(l!==level){ stopAll(); level=l; reveal=false; curPhrase=-1; renderNav(); refreshStage(); }
+  }
+});
+
+/* ---------- 12. 初始化 ---------- */
+function init(){
+  buildTimeline(); renderNav(); applyTheme(0);
+  elDots.style.display="none";
+  elReveal.classList.add("hide");
+  showPhrase(0);
+  elBadge.textContent="准 备 开 始";
+  elPlay.textContent="开 始";
+}
+init();
+</script>
+</body>
+</html>

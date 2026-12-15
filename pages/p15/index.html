@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审题大冒险 · 线和角闯关岛</title>
+<style>
+  :root{
+    --bg:#f2f6fc; --card:#ffffff; --ink:#1f2a44; --sub:#5a6884;
+    --line:#dbe3f0; --red:#e5484d; --blue:#3b82c4; --yellow:#f0a21b;
+    --green:#2f9e6b; --shadow:0 8px 26px rgba(31,42,68,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 18px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px 22px;box-shadow:var(--shadow);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand h1{font-size:24px;margin:0;letter-spacing:.5px}
+  .brand p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+  .logo{width:50px;height:50px;border-radius:14px;background:#eef4ff;
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .stars{font-size:18px;font-weight:700;color:var(--yellow);
+    background:#fff8e8;border:1px solid #f5dfa8;border-radius:999px;padding:8px 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px;box-shadow:var(--shadow);margin-top:20px}
+  h2{font-size:22px;margin:0 0 6px}
+  h3{font-size:18px;margin:0 0 10px}
+  .muted{color:var(--sub)}
+  .map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .node{position:relative;border:2px solid var(--line);background:#fbfcff;
+    border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer;
+    transition:transform .15s ease,border-color .15s ease;min-height:132px}
+  .node:hover{transform:translateY(-3px)}
+  .node.lock{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
+  .node.done{border-color:var(--green);background:#f1fbf6}
+  .node .ic{height:52px}
+  .node .nm{font-weight:700;font-size:16px;margin-top:4px}
+  .node .st{font-size:14px;color:var(--yellow);letter-spacing:1px}
+  .node .lb{font-size:12px;color:var(--sub)}
+  .intro{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .intro svg{flex:none}
+  .penbar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+  .pen{display:flex;align-items:center;gap:8px;border:2px solid var(--line);
+    background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;
+    font-size:15px;font-weight:600;transition:.15s}
+  .pen:hover{transform:translateY(-2px)}
+  .pen.on{box-shadow:0 0 0 3px rgba(59,130,196,.18)}
+  .pen .dot{width:16px;height:16px;border-radius:50%;flex:none}
+  .pen small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+  .legend{background:#f7faff;border:1px dashed var(--line);border-radius:12px;
+    padding:10px 14px;font-size:14px;color:var(--sub);margin:12px 0 0}
+  .story{background:#fff7e9;border-left:5px solid var(--yellow);
+    border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:15px}
+  .qhead{font-size:14px;color:var(--sub);margin:18px 0 8px;font-weight:600}
+  .question{background:#f8faff;border:1px solid var(--line);border-radius:14px;
+    padding:18px;font-size:20px;line-height:2.3}
+  .tok{display:inline-block;padding:1px 3px;margin:0 1px;border-radius:8px;
+    cursor:pointer;border:2px solid transparent;transition:background .15s,color .15s}
+  .tok:hover{background:#eef3fc}
+  .tok.mark-red{background:#fde9ea;border-color:var(--red);color:#b52d31;
+    text-decoration:underline wavy var(--red)}
+  .tok.mark-blue{background:#e7f1fc;border-color:var(--blue);color:#225e9c;
+    text-decoration:underline wavy var(--blue)}
+  .tok.mark-yellow{background:#fff3d9;border-color:var(--yellow);color:#a86a04;
+    text-decoration:underline wavy var(--yellow)}
+  .tok.reading{background:#dff0e6;border-color:var(--green)}
+  .tok.hint{animation:pulse 1s infinite;border-color:var(--green)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,158,107,.45)}50%{box-shadow:0 0 0 8px rgba(47,158,107,0)}}
+  .snail{width:100%;max-width:520px;display:block;margin:6px auto 10px}
+  .btn{border:none;border-radius:12px;padding:12px 22px;font-size:16px;
+    font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.soft{background:#eef3fc;color:var(--ink)}
+  .btn.gold{background:var(--yellow);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .feedback{margin-top:14px;border-radius:12px;padding:0 16px;display:none;font-size:15px}
+  .feedback.show{display:block}
+  .feedback.ok{background:#eaf8f0;border:1px solid #bfe6cf;color:#1c6e49}
+  .feedback.no{background:#fff4f0;border:1px solid #f5cfbf;color:#9a4a2f}
+  .answerbox{margin-top:16px;display:none;background:#f7faff;
+    border:1px solid var(--line);border-radius:14px;padding:18px}
+  .answerbox.show{display:block}
+  .opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .opt{border:2px solid var(--line);background:#fff;border-radius:12px;
+    padding:10px 16px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .opt:hover{border-color:var(--blue)}
+  .opt.right{background:#eaf8f0;border-color:var(--green)}
+  .opt.wrong{background:#fff4f0;border-color:var(--red)}
+  .explain{margin-top:12px;background:#fff;border-left:4px solid var(--green);
+    border-radius:0 10px 10px 0;padding:10px 14px;display:none}
+  .explain.show{display:block}
+  .badge{text-align:center;padding:14px}
+  .badge .big{font-size:34px;color:var(--yellow);letter-spacing:4px}
+  .rule{margin-top:20px;background:linear-gradient(135deg,#fffaf0,#f0f7ff);
+    border:2px solid var(--yellow);border-radius:18px;padding:22px}
+  .rule ol{margin:8px 0 0;padding-left:26px;font-size:17px}
+  .rule li{margin:6px 0}
+  details{margin-top:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px}
+  summary{cursor:pointer;font-weight:700;color:var(--blue)}
+  details p{color:var(--sub);font-size:15px}
+  .top-actions{display:flex;gap:8px}
+  @media(max-width:640px){.map{grid-template-columns:repeat(2,1fr)}
+    .brand h1{font-size:20px}.question{font-size:18px}.wrap{padding:14px 12px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3b82c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/>
+        </svg>
+      </div>
+      <div><h1>审题大冒险</h1><p>线和角闯关岛 · 教你把题目"圈"明白</p></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="stars" id="starBox">★ 0 / 15</div>
+      <div class="top-actions"><button class="btn soft" id="resetBtn">重新开始</button></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PENS = {
+    red:    {name:"指令笔", desc:"要我做什么", color:"#e5484d"},
+    blue:   {name:"线索笔", desc:"给了我什么", color:"#3b82c4"},
+    yellow: {name:"目标笔", desc:"要求什么 / 填哪里", color:"#f0a21b"}
+  };
+
+  var LEVELS = [
+    {
+      id:1, name:"读题林", label:"读题", icon:"tree",
+      story:"欢迎来到审题森林！这一关不用你自己想——老师一步一步带着你圈。你只要点一个大按钮，我就圈给你看，跟着学就行啦。",
+      demoSteps:[
+        {i:0, pen:"blue", say:"先找时间：“9时整”告诉我们是几点——这是题目给的线索，用蓝色线索笔圈起来。"},
+        {i:2, pen:"blue", say:"再看“分针和时针”，告诉我们看哪两根针——也是线索，用蓝笔圈。"},
+        {i:4, pen:"yellow", say:"最后看“（　）”，这是要我们填答案的地方——用黄色目标笔圈起来。"}
+      ],
+      clock:true,
+      qhead:"第 5 题 · 来自你的试卷（填空题）",
+      tokens:[
+        {t:"9时整",k:"blue"},{t:"，钟面上的",k:"none"},
+        {t:"分针和时针",k:"blue"},{t:"所形成的角是",k:"none"},
+        {t:"（　）",k:"yellow"},{t:"角。",k:"none"}
+      ],
+      ask:"看下面的时钟：9时整，时针和分针形成的是什么角？",
+      options:["锐角","直角","钝角","平角"], answer:1,
+      tip:"看时钟图：分针指着12，时针指着9，它们之间方方正正的——这就是直角。",
+      explain:"9时整，分针指向12，时针指向9，正好是一个直角。你跟着老师用蓝笔圈出线索、黄笔圈出要填的括号，这道题就读明白啦！",
+      cheer:"第一关通过！你跟着老师把题读明白了——这一步，好多同学都做不到呢！"
+    },
+    {
+      id:2, name:"关键词谷", label:"圈目标", icon:"valley",
+      story:"穿过森林，来到关键词山谷。山谷里的秘密都躲在括号（　）里。找到这些“要填的地方”，就找到了宝藏入口！",
+      qhead:"第 3 题 · 来自你的试卷（填空题）",
+      tokens:[
+        {t:"红领巾",k:"blue"},{t:"上有",k:"none"},
+        {t:"（　）个角",k:"yellow"},{t:"，其中",k:"none"},
+        {t:"（　）个是锐角",k:"yellow"},{t:"，",k:"none"},
+        {t:"（　）个是钝角",k:"yellow"},{t:"。",k:"none"}
+      ],
+      ask:"红领巾上一共有几个角？",
+      options:["1个","2个","3个","4个"], answer:2,
+      tip:"三个括号就是要填的目标，用黄笔把它们全圈出来。",
+      explain:"红领巾是一个三角形，一共有3个角：上面1个钝角，下面2个锐角。所以三个括号依次填 3、2、1。",
+      cheer:"漂亮！括号里的“问题”再也逃不过你的眼睛了。"
+    },
+    {
+      id:3, name:"指令峰", label:"圈指令", icon:"peak",
+      story:"前面是指令峰！这里的题目会“命令”你做事——画√、画×、画线段。看清楚命令，卷子就不会空着啦。这一关特别重要！",
+      qhead:"第 2 题 · 来自你的试卷（填空题）",
+      tokens:[
+        {t:"下面的图形中，是角的",k:"none"},
+        {t:"在（　）里",k:"none"},
+        {t:"画“√”",k:"red"},
+        {t:"，不是的",k:"none"},
+        {t:"画“×”",k:"red"},
+        {t:"。",k:"none"}
+      ],
+      ask:"这道题要我们做什么？",
+      options:["把答案填在括号里","画“√”或画“×”","数一数有几个角","把图形连起来"], answer:1,
+      tip:"用红笔圈出表示动作的词：题目让你“画”什么？",
+      explain:"看到“画√”“画×”就知道：要在括号里画符号，而不是写数字。这种“动作词”就是题目的指令，圈出来，你就知道该动笔了！",
+      cheer:"太棒了！你抓住了题目的“命令”——卷子再也不会空白啦。"
+    },
+    {
+      id:4, name:"陷阱沼", label:"抓矛盾", icon:"swamp",
+      story:"小心！陷阱沼泽里有会骗人的句子。“10厘米长的直线”听起来像真的，其实藏着大坑。圈出线索，把它揪出来！",
+      qhead:"判断题第 2 题 · 来自你的试卷",
+      tokens:[
+        {t:"张明明",k:"none"},{t:"测量出",k:"red"},
+        {t:"一条长度是",k:"none"},{t:"10厘米",k:"blue"},
+        {t:"的直线",k:"blue"},{t:"。（　）",k:"yellow"}
+      ],
+      ask:"这句话说得对吗？",
+      options:["对（画√）","错（画×）"], answer:1,
+      tip:"蓝笔圈出“10厘米”和“直线”：直线有端点吗？能量出长度吗？",
+      explain:"直线可以向两端无限延伸，根本量不出长度！能测量出长度的是线段。圈出“10厘米”和“直线”这一对，矛盾就露出来了，所以要画×。",
+      cheer:"厉害！连陷阱都被你发现了，你比题目还聪明！"
+    },
+    {
+      id:5, name:"智慧岛", label:"综合闯", icon:"island",
+      story:"最后一关智慧岛！小蜗牛要回家，哪条路最近、哪条最远？用上你学会的三支笔，独立完成它——你一定可以！",
+      qhead:"解决问题第 3 题 · 来自你的试卷",
+      diagram:true,
+      tokens:[
+        {t:"小蜗牛要回家，它走下面四条路中的",k:"none"},
+        {t:"哪一条最近",k:"yellow"},{t:"？",k:"none"},
+        {t:"哪一条最远",k:"yellow"},{t:"？",k:"none"},
+        {t:"为什么",k:"yellow"},{t:"？",k:"none"}
+      ],
+      ask:"小蜗牛走哪条路最近？",
+      options:["第1条","第2条","第3条","第4条"], answer:2,
+      tip:"找找哪条路是直直的、一点弯都没有的。",
+      explain:"第3条路是连接蜗牛和家的线段。数学上有个重要的结论：两点之间，线段最短。所以第3条路最近；弯得最厉害的那条最远。",
+      cheer:"通关！五关全破，你已经是一名真正的“审题小侦探”！"
+    }
+  ];
+
+  var STORAGE_KEY = "shenti_daxiantao_v1";
+  var state = {stars:[0,0,0,0,0], unlocked:0};
+  var cur = -1;
+  var marks = [];
+  var pen = "red";
+  var readTimer = null;
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){ var d = JSON.parse(raw);
+        if(d && d.stars && d.stars.length===5){ state=d; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+  function totalStars(){ return state.stars.reduce(function(a,b){return a+b;},0); }
+
+  function icon(name){
+    var s = '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">';
+    if(name==="tree") s+='<path d="M20 4 8 22h24L20 4Z" stroke="#2f9e6b"/><path d="M20 16 11 30h18L20 16Z" stroke="#2f9e6b"/><path d="M20 30v6" stroke="#8a5a2b"/>';
+    else if(name==="valley") s+='<path d="M4 32 14 12l8 12 6-8 8 16" stroke="#3b82c4"/><circle cx="14" cy="10" r="3" fill="#f0a21b" stroke="#f0a21b"/>';
+    else if(name==="peak") s+='<path d="M4 34 20 6l16 28" stroke="#e5484d"/><path d="M13 20h14" stroke="#e5484d"/>';
+    else if(name==="swamp") s+='<path d="M4 26c4-4 8 4 12 0s8 4 12 0 8 4 8 0" stroke="#3b82c4"/><path d="M12 18l-3-6 6 3 5-7 2 9" stroke="#8a5a2b"/>';
+    else s+='<path d="M4 34h32" stroke="#2f9e6b"/><path d="M12 34c0-12 16-12 16 0" stroke="#2f9e6b"/><path d="M20 22V8" stroke="#e5484d"/><circle cx="20" cy="6" r="3" fill="#f0a21b" stroke="#f0a21b"/>';
+    return s+'</svg>';
+  }
+
+  function hero(){
+    return '<svg width="86" height="86" viewBox="0 0 90 90" fill="none">'+
+      '<circle cx="45" cy="45" r="42" fill="#eef4ff"/>'+
+      '<circle cx="45" cy="38" r="15" fill="#fff" stroke="#3b82c4" stroke-width="2.5"/>'+
+      '<circle cx="39" cy="37" r="2.4" fill="#1f2a44"/><circle cx="51" cy="37" r="2.4" fill="#1f2a44"/>'+
+      '<path d="M39 44q6 6 12 0" stroke="#1f2a44" stroke-width="2" stroke-linecap="round"/>'+
+      '<path d="M22 30q23-20 46 0" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M30 76q15-22 30 0" fill="#3b82c4"/>'+
+      '<path d="M62 58l10-6 4 7-11 5" fill="#f0a21b" stroke="#a86a04" stroke-width="1.5"/>'+
+      '</svg>';
+  }
+
+  function snailDiagram(){
+    return '<svg class="snail" viewBox="0 0 520 130" fill="none" stroke-width="2.5">'+
+      '<text x="20" y="20" font-size="14" fill="#5a6884" stroke="none">家</text>'+
+      '<path d="M40 60v34h26V60" stroke="#8a5a2b"/><path d="M46 60v-9h14v9" stroke="#8a5a2b"/>'+
+      '<text x="455" y="20" font-size="14" fill="#5a6884" stroke="none">蜗牛</text>'+
+      '<circle cx="470" cy="78" r="13" fill="#e7f1fc" stroke="#3b82c4"/>'+
+      '<path d="M470 92q14 8 28 0" stroke="#3b82c4"/>'+
+      '<path d="M66 92 Q160 118 466 92" stroke="#9fb0c9"/><text x="250" y="120" font-size="14" fill="#5a6884" stroke="none">1</text>'+
+      '<path d="M66 88 Q200 56 466 88" stroke="#9fb0c9"/><text x="250" y="58" font-size="14" fill="#5a6884" stroke="none">4</text>'+
+      '<path d="M66 86 Q170 86 466 86" stroke="#9fb0c9"/><text x="250" y="82" font-size="14" fill="#5a6884" stroke="none">2</text>'+
+      '<path d="M66 84 L466 84" stroke="#e5484d" stroke-width="3.5"/><text x="250" y="76" font-size="15" fill="#e5484d" stroke="none">3（直直的）</text>'+
+      '</svg>';
+  }
+
+  function clockDiagram(){
+    return '<svg class="snail" viewBox="0 0 520 200" fill="none" stroke-width="2.5">'+
+      '<text x="20" y="24" font-size="15" fill="#5a6884" stroke="none">9点整的钟面：分针指12，时针指9，中间是方方正正的直角</text>'+
+      '<circle cx="150" cy="112" r="72" fill="#fff" stroke="#1f2a44" stroke-width="3"/>'+
+      '<circle cx="150" cy="112" r="4" fill="#1f2a44" stroke="none"/>'+
+      '<text x="144" y="34" font-size="16" fill="#1f2a44" stroke="none">12</text>'+
+      '<text x="206" y="118" font-size="16" fill="#1f2a44" stroke="none">3</text>'+
+      '<text x="144" y="196" font-size="16" fill="#1f2a44" stroke="none">6</text>'+
+      '<text x="70" y="118" font-size="16" fill="#1f2a44" stroke="none">9</text>'+
+      '<path d="M150 112 V48" stroke="#3b82c4" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M150 112 H86" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/>'+
+      '<path d="M132 112 V94 H150" stroke="#f0a21b" stroke-width="3.5"/>'+
+      '<text x="285" y="92" font-size="17" fill="#1f2a44" stroke="none">红色时针指 9</text>'+
+      '<text x="285" y="124" font-size="17" fill="#1f2a44" stroke="none">蓝色分针指 12</text>'+
+      '<text x="285" y="164" font-size="19" fill="#2f9e6b" stroke="none" font-weight="600">合起来 = 直角 ✓</text>'+
+      '</svg>';
+  }
+
+  function renderMap(){
+    stopReading();
+    var h = '<div class="card">'+
+      '<div class="intro">'+hero()+
+        '<div><h2>小探险家，欢迎回来！</h2>'+
+        '<p class="muted" style="margin:4px 0 0">你的任务：闯过 5 关，学会把题目里的重点"圈"出来。每过一关得一颗星，集齐 15 颗就是审题小侦探！</p>'+
+        '<p class="muted" style="margin:6px 0 0;font-size:14px">remember：拿到卷子先动笔圈一圈，千万不要空着——空白的卷子，再聪明的孩子也拿不到分。</p></div>'+
+      '</div>'+
+      '<div class="map">';
+    for(var i=0;i<LEVELS.length;i++){
+      var L=LEVELS[i], done=state.stars[i]>0, lock=i>state.unlocked;
+      var cls = lock?"node lock":(done?"node done":"node");
+      h+='<div class="'+cls+'" data-level="'+i+'">'+
+         '<div class="ic">'+icon(L.icon)+'</div>'+
+         '<div class="nm">'+L.name+'</div>'+
+         '<div class="lb">'+L.label+'</div>'+
+         '<div class="st">'+(done?"★":"☆")+'</div>'+
+         '</div>';
+    }
+    h+='</div>';
+
+    if(totalStars()>=15){
+      h+='<div class="rule"><h3>🏆 五关全破 · 审题口诀</h3>'+
+         '<ol><li><b>读</b>——把整道题从头读到尾，不漏字。</li>'+
+         '<li><b>圈</b>——蓝笔圈"线索"、黄笔圈"目标"、红笔圈"指令"。</li>'+
+         '<li><b>答</b>——照着圈出来的词去想答案，做完再检查一遍。</li></ol>'+
+         '<p style="margin:12px 0 0;color:#a86a04">记住：会圈关键词的人，卷子永远不会空白。</p></div>';
+    }
+    h+='</div>';
+
+    h+='<details><summary>给爸爸妈妈的话（关于怎么陪孩子玩）</summary>'+
+       '<p>这套闯关把"审题"这件看不见的事，变成了能点、能圈、能检查的动作。请陪孩子一关一关过，重点不是答案对错，而是让他养成"先圈再算"的习惯。圈对了就大声夸他——他不是不会，他只是还没学会怎么下手。孩子很聪明，缺的只是方法信心和一点点动笔的勇气。</p>'+
+       '<p style="margin-top:8px">题目全部取自《小学三年级数学2026年秋上册练习作业（十二）》"线和角（B）"；内容对应《义务教育数学课程标准（2022年版2025年修订）》第二学段"图形的认识与测量"。</p>'+
+       '</details>';
+
+    var app=document.getElementById("app");
+    app.innerHTML=h;
+    document.getElementById("starBox").textContent="★ "+totalStars()+" / 15";
+    Array.prototype.forEach.call(app.querySelectorAll(".node"),function(n){
+      n.addEventListener("click",function(){
+        if(n.classList.contains("lock")){
+          flash("先通过前面的关卡，才能解锁这里哦！");return;
+        }
+        openLevel(parseInt(n.getAttribute("data-level"),10));
+      });
+    });
+  }
+
+  function flash(msg){
+    var d=document.createElement("div");
+    d.textContent=msg;
+    d.style.cssText="position:fixed;left:50%;top:24px;transform:translateX(-50%);background:#1f2a44;color:#fff;padding:10px 18px;border-radius:999px;z-index:99;font-size:14px";
+    document.body.appendChild(d);
+    setTimeout(function(){ if(d.parentNode)d.parentNode.removeChild(d); },2200);
+  }
+
+  function openLevel(idx){
+    cur=idx; marks=new Array(LEVELS[idx].tokens.length).fill(null); pen="red"; demoIdx=0;
+    renderLevel();
+  }
+
+  var demoIdx = 0;
+  function demoNext(){
+    var L=LEVELS[cur];
+    var steps=L.demoSteps;
+    if(demoIdx<steps.length){
+      var s=steps[demoIdx];
+      pen=s.pen; marks[s.i]=s.pen;
+      Array.prototype.forEach.call(document.querySelectorAll(".pen"),function(b){
+        b.classList.toggle("on", b.getAttribute("data-pen")===pen);
+      });
+      var t=document.querySelector('.tok[data-i="'+s.i+'"]');
+      if(t){ t.className="tok mark-"+s.pen+" hint";
+        setTimeout((function(el){return function(){el.classList.remove("hint");};})(t),1600); }
+      var fb=document.getElementById("feedback");
+      fb.className="feedback show ok";
+      fb.innerHTML="<b>第 "+(demoIdx+1)+" 步：</b>"+s.say;
+      demoIdx++;
+      document.getElementById("demoBtn").textContent=
+        demoIdx>=steps.length ? "好啦，带我去看答案 →" : "看下一步，跟着圈 →";
+    }else{
+      document.getElementById("answerbox").classList.add("show");
+      var fb2=document.getElementById("feedback");
+      fb2.className="feedback show ok";
+      fb2.innerHTML="<b>圈好了！</b>三处都圈完了。看下面的时钟，选出答案吧——你一定行！";
+      var box=document.getElementById("answerbox");
+      if(box && box.scrollIntoView) box.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  }
+
+  function renderLevel(){
+    stopReading();
+    var L=LEVELS[cur];
+    var isDemo=!!L.demoSteps;
+    var h='<div class="card">'+
+      '<div class="qhead" style="margin-top:0">第 '+(cur+1)+' 关 / 5 · '+L.name+'　'+'★'.repeat(state.stars[cur])+'</div>'+
+      '<div class="story">'+L.story+'</div>';
+    if(isDemo){
+      h+='<div style="background:#eaf8f0;border:2px solid #2f9e6b;border-radius:14px;padding:16px;margin:14px 0">'+
+         '<div style="font-size:18px;font-weight:700;color:#1c6e49;margin-bottom:6px">小手准备好，老师带你一步一步圈</div>'+
+         '<div class="muted" style="font-size:14px;margin-bottom:12px">不用自己想，只要点下面的大按钮，我会替你把词圈好，并告诉你为什么。</div>'+
+         '<button class="btn gold" id="demoBtn">看第一步，跟着圈 →</button></div>';
+    }
+    h+='<h3>先选一支魔法笔，再去圈题目</h3>'+
+      '<div class="penbar">';
+    var order=["blue","yellow","red"];
+    for(var i=0;i<order.length;i++){
+      var key=order[i], p=PENS[key];
+      h+='<button class="pen'+(pen===key?" on":"")+'" data-pen="'+key+'">'+
+         '<span class="dot" style="background:'+p.color+'"></span>'+
+         '<span>'+p.name+'<small>'+p.desc+'</small></span></button>';
+    }
+    h+='</div>'+
+      '<div class="legend">蓝笔圈"给了什么"（线索）　·　黄笔圈"求什么"（目标）　·　红笔圈"要我做什么"（指令）。点一下词块打标记，再点一下取消。</div>'+
+      '<div class="qhead">'+L.qhead+'</div>';
+    if(L.diagram) h+=snailDiagram();
+    h+='<div class="question" id="question">';
+    for(var j=0;j<L.tokens.length;j++){
+      var cls = marks[j]?(" mark-"+marks[j]):"";
+      h+='<span class="tok'+cls+'" data-i="'+j+'">'+L.tokens[j].t+'</span>';
+    }
+    h+='</div>'+
+      '<div class="actions">'+
+        '<button class="btn primary" id="checkBtn">检查圈得对不对</button>'+
+        '<button class="btn soft" id="hintBtn">给我一点提示</button>'+
+        '<button class="btn soft" id="readBtn">带我读一遍</button>'+
+        '<button class="btn soft" id="clearBtn">重圈</button>'+
+        '<button class="btn soft" id="backBtn">回地图</button>'+
+      '</div>'+
+      '<div class="feedback" id="feedback"></div>'+
+      '<div class="answerbox" id="answerbox">'+
+        (L.clock?clockDiagram():"")+
+        '<h3>'+L.ask+'</h3><div class="opts">';
+    for(var k=0;k<L.options.length;k++){
+      h+='<button class="opt" data-opt="'+k+'">'+L.options[k]+'</button>';
+    }
+    h+='</div><div class="explain" id="explain"></div>'+
+       '<div id="afterAnswer"></div></div>'+
+      '</div>';
+
+    var app=document.getElementById("app");
+    app.innerHTML=h;
+    document.getElementById("starBox").textContent="★ "+totalStars()+" / 15";
+
+    Array.prototype.forEach.call(app.querySelectorAll(".pen"),function(b){
+      b.addEventListener("click",function(){
+        pen=b.getAttribute("data-pen");
+        Array.prototype.forEach.call(app.querySelectorAll(".pen"),function(x){x.classList.remove("on");});
+        b.classList.add("on");
+      });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll(".tok"),function(t){
+      t.addEventListener("click",function(){
+        var i=parseInt(t.getAttribute("data-i"),10);
+        marks[i]=(marks[i]===pen)?null:pen;
+        t.className="tok"+(marks[i]?(" mark-"+marks[i]):"");
+        t.classList.remove("hint");
+        document.getElementById("feedback").className="feedback";
+      });
+    });
+    if(isDemo){ document.getElementById("demoBtn").addEventListener("click",demoNext); }
+    document.getElementById("checkBtn").addEventListener("click",checkMarks);
+    document.getElementById("hintBtn").addEventListener("click",giveHint);
+    document.getElementById("readBtn").addEventListener("click",readAloud);
+    document.getElementById("clearBtn").addEventListener("click",function(){
+      marks=new Array(L.tokens.length).fill(null); if(isDemo) demoIdx=0; renderLevel();
+    });
+    document.getElementById("backBtn").addEventListener("click",renderMap);
+    Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(o){
+      o.addEventListener("click",function(){ answerQuestion(parseInt(o.getAttribute("data-opt"),10),o); });
+    });
+  }
+
+  function checkMarks(){
+    var L=LEVELS[cur], bad=0;
+    for(var i=0;i<L.tokens.length;i++){
+      var want=L.tokens[i].k, got=marks[i];
+      if(want==="none"){ if(got) bad++; }
+      else { if(got!==want) bad++; }
+    }
+    var fb=document.getElementById("feedback");
+    if(bad===0){
+      fb.className="feedback show ok";
+      fb.innerHTML="<b>圈得漂亮！</b> 关键词都被你抓住了。现在回答下面的问题吧。";
+      document.getElementById("answerbox").classList.add("show");
+    }else{
+      fb.className="feedback show no";
+      fb.innerHTML="别着急，还有 "+bad+" 处没圈对（或圈多了）。点“给我一点提示”帮你找找——圈错了完全没关系，我们再来一次。";
+      Array.prototype.forEach.call(document.querySelectorAll(".tok.hint"),function(t){t.classList.remove("hint");});
+    }
+  }
+
+  function giveHint(){
+    var L=LEVELS[cur];
+    for(var i=0;i<L.tokens.length;i++){
+      var want=L.tokens[i].k, got=marks[i];
+      var wrong = (want==="none" && got) || (want!=="none" && got!==want);
+      if(wrong){
+        var t=document.querySelector('.tok[data-i="'+i+'"]');
+        if(t){ t.classList.add("hint");
+          setTimeout((function(el){return function(){el.classList.remove("hint");};})(t),3000); }
+        var fb=document.getElementById("feedback");
+        fb.className="feedback show no";
+        if(want==="none") fb.innerHTML="这个小地方不用圈哦，把它再点一下取消掉。";
+        else fb.innerHTML="试试用<b>"+PENS[want].name+"</b>圈住「"+L.tokens[i].t+"」，它很重要！";
+        return;
+      }
+    }
+    var fb2=document.getElementById("feedback");
+    fb2.className="feedback show ok";
+    fb2.innerHTML="全都圈对啦！点“检查圈得对不对”进入答题吧。";
+  }
+
+  function stopReading(){ if(readTimer){ clearTimeout(readTimer); readTimer=null; } }
+  function readAloud(){
+    stopReading();
+    var toks=document.querySelectorAll(".tok");
+    var i=0;
+    function step(){
+      if(i>0) toks[i-1].classList.remove("reading");
+      if(i>=toks.length){ readTimer=null; return; }
+      toks[i].classList.add("reading");
+      i++; readTimer=setTimeout(step,420);
+    }
+    step();
+  }
+
+  function answerQuestion(choice,btn){
+    var L=LEVELS[cur];
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(o){o.classList.remove("right","wrong");});
+    var ex=document.getElementById("explain");
+    var after=document.getElementById("afterAnswer");
+    if(choice===L.answer){
+      btn.classList.add("right");
+      ex.className="explain show";
+      ex.innerHTML="<b>解析：</b>"+L.explain;
+      if(state.stars[cur]===0){
+        state.stars[cur]=3;
+        if(cur>=state.unlocked && cur<LEVELS.length-1) state.unlocked=cur+1;
+        save();
+      }
+      document.getElementById("starBox").textContent="★ "+totalStars()+" / 15";
+      var last = cur===LEVELS.length-1;
+      after.innerHTML='<div class="badge"><div class="big">★★★</div>'+
+        '<p style="font-size:17px">'+L.cheer+'</p>'+
+        (last
+          ? '<p class="muted">五关全部完成！回到地图领取你的审题口诀吧。</p><button class="btn gold" id="toMap">回到地图 · 看口诀</button>'
+          : '<button class="btn gold" id="toNext">进入第 '+(cur+2)+' 关 →</button>')+
+        '</div>';
+      var next=document.getElementById("toNext");
+      if(next) next.addEventListener("click",function(){ openLevel(cur+1); });
+      var tm=document.getElementById("toMap");
+      if(tm) tm.addEventListener("click",renderMap);
+      btn.disabled=true;
+    }else{
+      btn.classList.add("wrong");
+      ex.className="explain show";
+      ex.innerHTML="<b>再想想：</b>"+L.tip;
+    }
+  }
+
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    if(confirm("要清空闯关记录、从第一关重新开始吗？")){
+      state={stars:[0,0,0,0,0],unlocked:0}; save(); renderMap();
+    }
+  });
+
+  load();
+  renderMap();
+})();
+</script>
+</body>
+</html>

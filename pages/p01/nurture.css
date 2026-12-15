@@ -1,0 +1,133 @@
+/* =========================================================
+   小书灵 · 养成系统样式
+   仅新增样式，不改动原有类名，避免影响闯关/听写/描红
+   ========================================================= */
+
+/* 墨滴 */
+.ink-pill{background:linear-gradient(135deg,#3a3f4a,#5b6270);color:#fff}
+.ink-pill svg{width:16px;height:16px}
+
+/* ---------- 首页：书房入口卡 ---------- */
+.study-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#f7f3ea,#fffdf8)}
+.study-card .row{display:flex;align-items:center;gap:12px}
+.study-card .ava{width:64px;height:70px;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.study-card .ava svg{width:64px;height:70px}
+.study-card .info{flex:1;min-width:0}
+.study-card .nm{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
+.study-card .nm em{font-style:normal;font-size:11px;font-weight:700;color:#8a6d3b;background:#f6e7c8;
+  border-radius:999px;padding:2px 8px}
+.study-card .say{font-size:12.5px;color:#7b6a58;margin-top:4px;line-height:1.6}
+.study-card .mini-bar{height:8px;border-radius:999px;background:#efe6d6;overflow:hidden;margin-top:8px}
+.study-card .mini-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a24d,#e6c877);transition:width .5s}
+.study-card .tips{font-size:11.5px;color:#a08f7a;margin-top:5px}
+
+/* ---------- 书房：场景 ---------- */
+.nur-scene{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  background:#fbf6ec;margin-bottom:14px}
+.nur-scene svg{display:block;width:100%;height:auto}
+.nur-bubble{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:#fff;
+  border-radius:999px;padding:6px 14px;font-size:12.5px;color:#5c5145;box-shadow:0 3px 10px rgba(0,0,0,.08);
+  max-width:86%;text-align:center;animation:floatIn .4s both}
+@keyframes floatIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* 书灵：呼吸 / 眨眼 */
+.nur-spirit{animation:breathe 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.012)}}
+.nur-eyes{animation:blink 5.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.12)}}
+.nur-eyes{transform-origin:center}
+
+/* ---------- 书房：状态卡 ---------- */
+.nur-cardm{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.nur-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15.5px;font-weight:800}
+.nur-h .tag{font-size:11px;font-weight:700;color:#fff;background:#c9a24d;border-radius:999px;padding:2px 8px}
+.nur-h .r{margin-left:auto;font-size:12px;color:var(--sub);font-weight:600}
+
+.nur-lv{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--sub);margin-bottom:6px}
+.nur-lv b{font-size:17px;color:var(--ink)}
+.nur-bar{height:10px;border-radius:999px;background:#efe6d6;overflow:hidden;margin-bottom:4px}
+.nur-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a24d,#e6c877);transition:width .5s}
+.nur-bar.mood i{background:linear-gradient(90deg,#e78a7c,#f3b1a4)}
+.nur-bars{margin:10px 0 12px}
+.nur-line{display:flex;justify-content:space-between;font-size:11.5px;color:#a08f7a;margin-bottom:4px}
+
+.nur-btns{display:flex;gap:8px;flex-wrap:wrap}
+.nur-btns .btn{flex:1;min-width:110px;font-size:15px;padding:12px}
+.nur-btns .btn.warm{background:linear-gradient(135deg,#c9a24d,#e0b45e);box-shadow:0 6px 14px rgba(201,162,77,.28)}
+.nur-btns .btn[disabled]{opacity:.45}
+
+/* ---------- 今日任务 ---------- */
+.nur-task{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  background:#faf7f0;margin-bottom:8px;font-size:13.5px}
+.nur-task .ck{width:22px;height:22px;flex:none;border-radius:50%;background:#e9e2d3;color:#a08f7a;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.nur-task.done .ck{background:#6aa87a;color:#fff}
+.nur-task .t{flex:1;min-width:0}
+.nur-task .t b{font-size:13.5px}
+.nur-task .p{font-size:11.5px;color:#a08f7a;margin-top:2px}
+.nur-task.done .t b{text-decoration:line-through;color:#a08f7a}
+
+.nur-sign{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff6e2,#fffdf8);
+  border:1.5px dashed #e6cfa0;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.nur-sign .flow{font-size:20px}
+.nur-sign .tx{flex:1;min-width:0;font-size:13px;color:#7b6a58;line-height:1.6}
+.nur-sign .tx b{display:block;font-size:14.5px;color:#5c4a2e;margin-bottom:2px}
+.nur-sign .btn{flex:none;padding:10px 16px;font-size:14px}
+
+/* ---------- 字灵图鉴 ---------- */
+.nur-atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:10px}
+.nur-ch{position:relative;aspect-ratio:1;border-radius:12px;border:1.5px solid #e8dfcc;background:#fffdf8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:transform .12s}
+.nur-ch:active{transform:scale(.95)}
+.nur-ch .c{font-size:23px;font-family:"KaiTi","STKaiti",serif;line-height:1.05;color:#3a3f4a}
+.nur-ch .p{font-size:9.5px;color:#c08552;font-family:"Times New Roman",Georgia,serif;line-height:1.2;margin-top:1px}
+.nur-ch.lock{background:#f2eee4;border-style:dashed}
+.nur-ch.lock .c{color:#cfc7b6}
+.nur-ch.lock .p{color:transparent}
+.nur-ch.on{border-color:#d9b872;box-shadow:0 0 0 2px #fbf1d9 inset}
+.nur-ch.on::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#d9a84b}
+.nur-unit{margin-top:14px}
+.nur-unit-h{font-size:12.5px;color:#8a7a63;font-weight:700;display:flex;justify-content:space-between;margin-bottom:6px}
+
+/* ---------- 书房陈设 ---------- */
+.nur-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.nur-item{display:flex;align-items:center;gap:9px;background:#faf7f0;border:1.5px solid #ece3d1;
+  border-radius:13px;padding:10px;text-align:left}
+.nur-item.own{background:#f4faf5;border-color:#cfe6d6}
+.nur-item .ic{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center}
+.nur-item .ic svg{width:34px;height:34px}
+.nur-item .tx{flex:1;min-width:0}
+.nur-item .tx b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nur-item .tx span{display:block;font-size:11px;color:#a08f7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nur-item .buy{flex:none;font-size:12px;font-weight:800;color:#a8761c;background:#f8e9c6;
+  border-radius:999px;padding:6px 10px;white-space:nowrap}
+.nur-item.own .buy{color:#3f7a55;background:#e4f2e8}
+.nur-item.off{opacity:.5}
+
+/* ---------- 弹层 ---------- */
+.nur-modal{position:fixed;inset:0;background:rgba(43,58,69,.42);display:none;z-index:80;
+  align-items:center;justify-content:center;padding:18px}
+.nur-modal.on{display:flex}
+.nur-modal-box{background:#fff;border-radius:20px;padding:20px 18px;max-width:460px;width:100%;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);max-height:84vh;overflow:auto;text-align:center;
+  animation:pop .28s both}
+.nur-modal-box h3{margin:0 0 6px;font-size:18px}
+.nur-modal-box p{margin:6px 0;font-size:13.5px;color:#6b7b86;line-height:1.7}
+.nur-modal-box .opts{grid-template-columns:1fr 1fr;display:grid;gap:9px;margin:14px 0 10px}
+.nur-modal-box .opt{justify-content:center;font-size:15px;padding:12px}
+.nur-modal-box textarea{width:100%;height:110px;border:1.5px solid #e8dfcc;border-radius:12px;padding:10px;
+  font-size:12px;font-family:Menlo,Consolas,monospace;word-break:break-all;resize:vertical;margin:8px 0}
+.nur-modal-box .close{font-size:13px;color:#9fb0bb;margin-top:10px}
+
+.nur-toasts{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:90;
+  display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.nur-toast{background:rgba(60,50,38,.93);color:#fff;font-size:13.5px;padding:9px 16px;border-radius:999px;
+  box-shadow:var(--shadow);animation:tin .3s both}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.nur-footnote{font-size:11.5px;color:#a08f7a;line-height:1.8;margin-top:10px;text-align:center}
+
+/* 结算页的墨滴提示 */
+.nur-gain{display:inline-block;background:#f7eeda;color:#8a6d3b;border:1px solid #ecd9b0;
+  border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:800;margin:2px 0 12px;
+  animation:pop .45s both}

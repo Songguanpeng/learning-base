@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分数的初步认识</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#dde5ef;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    color:#17263b;-webkit-font-smoothing:antialiased}
+  #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #canvas{position:absolute;left:50%;top:50%;transform-origin:50% 50%;
+    background:#fff;border-radius:26px;overflow:hidden;
+    box-shadow:0 26px 72px rgba(23,38,59,.20),0 2px 10px rgba(23,38,59,.08);
+    display:flex;flex-direction:column}
+
+  /* 标题行 96 */
+  .titlebar{height:96px;flex:none;display:flex;align-items:center;gap:26px;
+    padding:0 32px;border-bottom:1px solid #e8edf5}
+  .titlebar h1{font-size:40px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+  .hint{font-size:23px;color:#7c8ba1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hint b{color:#3d5470;font-weight:700}
+  .readings{margin-left:auto;display:flex;gap:14px;align-items:center}
+  .reading{display:flex;align-items:baseline;gap:10px;background:#f3f6fb;
+    border:1px solid #e4eaf3;border-radius:14px;padding:9px 18px}
+  .reading .name{font-size:21px;color:#6b7c93}
+  .reading .value{font-size:30px;font-weight:800;color:#1f4f9c;font-variant-numeric:tabular-nums}
+  .reading.emph{background:#fff5ee;border-color:#ffd8bd}
+  .reading.emph .value{color:#e2650f}
+  .iconbtn{width:52px;height:52px;border:1px solid #dbe3ee;background:#fff;border-radius:14px;
+    cursor:pointer;font-size:22px;color:#59697f;line-height:1;display:flex;align-items:center;justify-content:center}
+  .iconbtn:hover{background:#f3f6fb;color:#1f4f9c}
+
+  /* 实验区 872 */
+  .stage{height:872px;flex:none;padding:0 24px;display:flex}
+  .stage svg{width:100%;height:100%;display:block}
+
+  /* 控件行 112 */
+  .controls{height:112px;flex:none;border-top:1px solid #e8edf5;
+    display:flex;align-items:center;gap:54px;padding:0 40px}
+  .slider{display:flex;align-items:center;gap:16px;font-size:24px;color:#33465e}
+  .slider .val{font-size:30px;font-weight:800;color:#1f4f9c;min-width:58px;text-align:center;
+    font-variant-numeric:tabular-nums}
+  .slider input[type=range]{width:330px;height:6px;accent-color:#2f6bd8;cursor:pointer}
+  .spacer{flex:1}
+  .btn{height:56px;padding:0 26px;border-radius:16px;border:1px solid #dbe3ee;background:#fff;
+    font-size:23px;color:#33465e;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#f3f6fb;border-color:#c6d3e6;color:#1f4f9c}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <header class="titlebar">
+      <h1>分数的初步认识</h1>
+      <span class="hint">拖滑块：改<b>平均分成几份</b>，改<b>涂了几份</b></span>
+      <div class="readings">
+        <span class="reading emph"><span class="name">涂色部分</span><span class="value" id="r-frac">1/4</span></span>
+        <span class="reading"><span class="name">每一份</span><span class="value" id="r-one">1/4</span></span>
+        <button class="iconbtn" id="fs" type="button" title="全屏（F）" aria-label="全屏">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <svg id="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1656 872"></svg>
+    </main>
+
+    <footer class="controls">
+      <label class="slider">平均分成
+        <input id="sn" type="range" min="2" max="12" step="1" value="4">
+        <span class="val" id="vn">4</span>份
+      </label>
+      <label class="slider">涂色
+        <input id="sk" type="range" min="1" max="4" step="1" value="1">
+        <span class="val" id="vk">1</span>份
+      </label>
+      <span class="spacer"></span>
+      <button class="btn" id="reset" type="button">重置</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('fig');
+  var canvas = document.getElementById('canvas');
+  var $vn = document.getElementById('vn'), $vk = document.getElementById('vk');
+  var $rFrac = document.getElementById('r-frac'), $rOne = document.getElementById('r-one');
+  var sn = document.getElementById('sn'), sk = document.getElementById('sk');
+
+  var INIT = { n: 4, k: 1 };
+  var S = { n: INIT.n, k: INIT.k };
+  var CW = 1656; // 画布设计宽度，1440–1920 随视口变化
+
+  var C_FILL = '#ff8a3d';      // 涂色（焦点）
+  var C_EMPTY = '#e9eef6';
+  var C_RING = '#c9d4e5';
+  var C_INK = '#17263b';
+  var C_SUB = '#6b7c93';
+  var C_ACCENT = '#e2650f';
+
+  var CN = ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var key in attrs) e.setAttribute(key, attrs[key]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function sectorPath(cx, cy, r, a0, a1) {
+    var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+    var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    var large = (a1 - a0) > Math.PI ? 1 : 0;
+    return 'M' + cx.toFixed(2) + ',' + cy.toFixed(2) +
+           ' L' + x0.toFixed(2) + ',' + y0.toFixed(2) +
+           ' A' + r.toFixed(2) + ',' + r.toFixed(2) + ' 0 ' + large + ',1 ' +
+           x1.toFixed(2) + ',' + y1.toFixed(2) + ' Z';
+  }
+
+  var BARS = [2, 3, 4, 6, 8, 12];
+
+  function draw() {
+    var Ws = CW - 48;
+    svg.setAttribute('viewBox', '0 0 ' + Ws + ' 872');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    /* ---------- 左：整块饼，平均分成 n 份 ---------- */
+    var leftW = Math.round(Ws * 0.55);
+    var r = Math.min(leftW * 0.40, 320);
+    var cx = leftW / 2, cy = 372;
+
+    var pie = el('g');
+    var step = Math.PI * 2 / S.n;
+    for (var i = 0; i < S.n; i++) {
+      var a0 = -Math.PI / 2 + i * step;
+      var filled = i < S.k;
+      pie.appendChild(el('path', {
+        d: sectorPath(cx, cy, r, a0, a0 + step),
+        fill: filled ? C_FILL : C_EMPTY,
+        stroke: '#ffffff',
+        'stroke-width': 5,
+        'stroke-linejoin': 'round'
+      }));
+    }
+    pie.appendChild(el('circle', {
+      cx: cx, cy: cy, r: r, fill: 'none', stroke: C_RING, 'stroke-width': 4
+    }));
+    svg.appendChild(pie);
+
+    svg.appendChild(el('text', {
+      x: cx, y: cy + r + 66, 'text-anchor': 'middle',
+      'font-size': 34, 'font-weight': 700, fill: '#46586f'
+    }, '平均分成 ' + S.n + ' 份，涂色 ' + S.k + ' 份'));
+
+    /* ---------- 右：分数与每份大小 ---------- */
+    var x0 = leftW + 56;
+    var rw = Ws - x0 - 16;
+    var fx = x0 + rw / 2;
+
+    svg.appendChild(el('text', {
+      x: fx, y: 66, 'text-anchor': 'middle', 'font-size': 24, fill: C_SUB
+    }, '涂色部分表示的分数'));
+
+    svg.appendChild(el('text', {
+      x: fx, y: 182, 'text-anchor': 'middle', 'font-size': 120,
+      'font-weight': 800, fill: C_ACCENT
+    }, String(S.k)));
+
+    svg.appendChild(el('line', {
+      x1: fx - 92, y1: 206, x2: fx + 92, y2: 206,
+      stroke: C_INK, 'stroke-width': 6, 'stroke-linecap': 'round'
+    }));
+
+    svg.appendChild(el('text', {
+      x: fx, y: 322, 'text-anchor': 'middle', 'font-size': 120,
+      'font-weight': 800, fill: C_INK
+    }, String(S.n)));
+
+    svg.appendChild(el('text', {
+      x: fx, y: 392, 'text-anchor': 'middle', 'font-size': 42,
+      'font-weight': 700, fill: '#33465e'
+    }, CN[S.n] + '分之' + CN[S.k]));
+
+    svg.appendChild(el('line', {
+      x1: x0, y1: 432, x2: x0 + rw, y2: 432, stroke: '#e8edf5', 'stroke-width': 2
+    }));
+
+    svg.appendChild(el('text', {
+      x: x0, y: 480, 'font-size': 28, 'font-weight': 800, fill: '#33465e'
+    }, '每一份有多大'));
+
+    var barW = rw - 96, top = 512, pitch = 54, bh = 30;
+    for (var j = 0; j < BARS.length; j++) {
+      var d = BARS[j], y = top + j * pitch;
+      var on = d === S.n;
+      svg.appendChild(el('rect', {
+        x: x0, y: y, width: barW, height: bh, rx: bh / 2, fill: '#eef2f8'
+      }));
+      svg.appendChild(el('rect', {
+        x: x0, y: y, width: Math.max(barW / d, bh), height: bh, rx: bh / 2,
+        fill: on ? C_FILL : '#ffc9a6'
+      }));
+      if (on) {
+        svg.appendChild(el('rect', {
+          x: x0 - 4, y: y - 4, width: barW + 8, height: bh + 8, rx: (bh + 8) / 2,
+          fill: 'none', stroke: C_ACCENT, 'stroke-width': 3
+        }));
+      }
+      svg.appendChild(el('text', {
+        x: x0 + barW + 18, y: y + 24, 'font-size': 28,
+        'font-weight': on ? 800 : 600, fill: on ? C_ACCENT : C_SUB,
+        'dominant-baseline': 'auto'
+      }, '1/' + d));
+    }
+
+    svg.appendChild(el('text', {
+      x: x0, y: 852, 'font-size': 23, fill: '#8a99ad'
+    }, '同样大的一块，分的份数越多，每一份越小'));
+
+    /* ---------- 读数与控件 ---------- */
+    $rFrac.textContent = S.k + '/' + S.n;
+    $rOne.textContent = '1/' + S.n;
+    $vn.textContent = S.n;
+    $vk.textContent = S.k;
+    sk.max = String(S.n);
+    sk.value = String(S.k);
+  }
+
+  function fitCanvas() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.round(1080 * vw / vh);
+    CW = Math.max(1440, Math.min(1920, w));
+    var scale = Math.min(vw / CW, vh / 1080);
+    canvas.style.width = CW + 'px';
+    canvas.style.height = '1080px';
+    canvas.style.transform = 'translate(-50%,-50%) scale(' + scale + ')';
+    draw();
+  }
+
+  sn.addEventListener('input', function () {
+    S.n = Number(sn.value);
+    if (S.k > S.n) S.k = S.n;
+    draw();
+  });
+  sk.addEventListener('input', function () {
+    S.k = Math.min(Number(sk.value), S.n);
+    draw();
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    S.n = INIT.n; S.k = INIT.k;
+    sn.value = String(INIT.n);
+    sk.max = String(INIT.n);
+    sk.value = String(INIT.k);
+    draw();
+  });
+
+  var fsBtn = document.getElementById('fs');
+  function toggleFS() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+  fsBtn.addEventListener('click', toggleFS);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFS(); }
+  });
+  document.addEventListener('fullscreenchange', function () { setTimeout(fitCanvas, 60); });
+  window.addEventListener('resize', fitCanvas);
+
+  fitCanvas();
+})();
+</script>
+</body>
+</html>

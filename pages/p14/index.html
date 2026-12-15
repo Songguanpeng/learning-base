@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线和角 · 五步审题闯关</title>
+<style>
+  :root{
+    --bg:#eef4ff; --card:#ffffff; --ink:#1f2a44; --ink2:#5b6680;
+    --blue:#3b82f6; --blue-soft:#dbeafe; --green:#10b981; --green-soft:#d1fae5;
+    --orange:#f59e0b; --orange-soft:#fef3c7; --red:#ef4444; --red-soft:#fee2e2;
+    --purple:#8b5cf6; --line:#e2e8f0; --shadow:0 8px 24px rgba(31,42,68,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:linear-gradient(160deg,#eaf2ff 0%,#f6f0ff 100%);
+    color:var(--ink); min-height:100vh; padding-bottom:60px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* 顶栏 */
+  header.top{
+    background:var(--card); box-shadow:var(--shadow); border-radius:0 0 26px 26px;
+    padding:18px 0; margin-bottom:24px;
+  }
+  .top-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));
+    display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+  .title-block h1{font-size:24px;letter-spacing:1px}
+  .title-block p{color:var(--ink2);font-size:14px;margin-top:2px}
+  .top-stats{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .stat{background:var(--bg);border-radius:14px;padding:8px 14px;text-align:center}
+  .stat b{font-size:20px;color:var(--orange)}
+  .stat span{display:block;font-size:12px;color:var(--ink2)}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-size:15px;border-radius:14px;
+    padding:10px 16px;background:var(--blue-soft);color:var(--blue);font-weight:600;transition:.15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:var(--bg);color:var(--ink2)}
+  .btn.green{background:var(--green-soft);color:var(--green)}
+  .btn.orange{background:var(--orange-soft);color:var(--orange)}
+
+  /* 进度条 */
+  .progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:.3s}
+
+  /* 首页分组 */
+  .group{margin-bottom:26px}
+  .group-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .group-head .dot{width:12px;height:12px;border-radius:50%}
+  .group-head h2{font-size:19px}
+  .group-head .count{color:var(--ink2);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .qcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;
+    cursor:pointer;transition:.18s;border:2px solid transparent;position:relative}
+  .qcard:hover{transform:translateY(-4px);border-color:var(--blue-soft)}
+  .qcard .qtag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+  .qcard .stem{font-size:15px;line-height:1.55;color:var(--ink);min-height:46px}
+  .qcard .meta{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+  .stars{color:var(--orange);letter-spacing:2px}
+  .state-pill{margin-left:auto;font-size:12px;padding:3px 10px;border-radius:99px}
+  .st-todo{background:var(--bg);color:var(--ink2)}
+  .st-doing{background:var(--orange-soft);color:var(--orange)}
+  .st-right{background:var(--green-soft);color:var(--green)}
+  .st-wrong{background:var(--red-soft);color:var(--red)}
+  .qcard.locked{opacity:.55}
+
+  /* 闯关页 */
+  .quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .stepbar{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .step{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);
+    background:var(--card);border-radius:12px;padding:8px 12px}
+  .step .num{width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink2);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .step.active{background:var(--blue-soft);color:var(--blue)}
+  .step.active .num{background:var(--blue);color:#fff}
+  .step.done{background:var(--green-soft);color:var(--green)}
+  .step.done .num{background:var(--green);color:#fff}
+
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+  .stem-card{border-left:6px solid var(--blue)}
+  .stem-card .qtype{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:8px}
+  .stem-text{font-size:20px;line-height:1.7}
+  .read-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .speak-btn{display:inline-flex;align-items:center;gap:8px}
+  .hint-line{color:var(--ink2);font-size:14px;margin-top:10px}
+
+  .step-title{font-size:18px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .step-title .badge{font-size:12px;background:var(--purple);color:#fff;border-radius:99px;padding:3px 10px;font-weight:600}
+  .step-desc{color:var(--ink2);font-size:14px;margin-bottom:16px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;font-size:16px;
+    cursor:pointer;transition:.15s;color:var(--ink);font-family:inherit}
+  .chip:hover{border-color:var(--blue)}
+  .chip.picked{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700}
+  .chip.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .chip.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+
+  .cond-list{display:flex;flex-direction:column;gap:12px}
+  .cond{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+  .cond:hover{border-color:var(--blue)}
+  .cond.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .cond .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:#fff;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+  .cond.picked .box{background:var(--blue);border-color:var(--blue)}
+  .cond span.txt{font-size:16px;line-height:1.5}
+
+  textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;
+    font-family:inherit;line-height:1.6;resize:vertical;color:var(--ink)}
+  textarea:focus{outline:none;border-color:var(--blue)}
+  .talk-tools{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+  /* 作答区 */
+  .answer-area{border:2px dashed var(--orange);background:var(--orange-soft);border-radius:var(--radius);padding:22px}
+  .answer-area.locked{opacity:.55}
+  .blank-row{margin-bottom:16px}
+  .blank-row .lab{font-size:15px;margin-bottom:8px;color:var(--ink2)}
+  .options{display:flex;flex-wrap:wrap;gap:12px}
+  .option{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;font-size:16px;cursor:pointer;transition:.15s}
+  .option:hover{border-color:var(--blue)}
+  .option.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700}
+  .option.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .option.bad{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+
+  .feedback{margin-top:16px;border-radius:14px;padding:16px;font-size:15px;line-height:1.6}
+  .feedback.good{background:var(--green-soft);color:var(--green)}
+  .feedback.bad{background:var(--red-soft);color:var(--red)}
+  .feedback .expl{margin-top:6px;color:var(--ink2)}
+
+  .nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+  .big-btn{font-size:17px;padding:13px 26px;border-radius:16px;border:none;cursor:pointer;font-weight:700;font-family:inherit}
+  .big-btn.primary{background:var(--blue);color:#fff}
+  .big-btn.primary:disabled{background:var(--line);color:var(--ink2);cursor:not-allowed}
+  .big-btn.secondary{background:var(--bg);color:var(--ink2)}
+
+  /* 痕迹本 */
+  .trace-table{width:100%;border-collapse:separate;border-spacing:0 12px}
+  .trace-table th{font-size:13px;color:var(--ink2);text-align:left;padding:0 12px}
+  .trace-table td{background:var(--card);padding:14px 12px;font-size:14px;line-height:1.55;vertical-align:top}
+  .trace-table tr td:first-child{border-radius:14px 0 0 14px;font-weight:700}
+  .trace-table tr td:last-child{border-radius:0 14px 14px 0}
+  .paper-list{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .paper-list li{margin:8px 0 8px 20px;line-height:1.6;color:var(--ink2)}
+
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:12px 22px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-inner">
+      <div class="logo">📐</div>
+      <div class="title-block">
+        <h1>线和角 · 五步审题闯关</h1>
+        <p>指读 → 圈关键词 → 找已知条件 → 理解题意 → 讲题，一步一步把题做明白</p>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><b id="starTotal">0</b><span>星星</span></div>
+        <div class="stat"><b id="doneTotal">0/13</b><span>已闯关</span></div>
+        <button class="btn ghost" id="btnTrace">📒 我的痕迹</button>
+        <button class="btn ghost" id="btnSound">🔊 音效 开</button>
+        <button class="btn orange" id="btnReset">↺ 清空进度</button>
+      </div>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 首页 -->
+  <section id="homeView"></section>
+
+  <!-- 闯关页 -->
+  <section id="quizView" class="hidden"></section>
+
+  <!-- 痕迹本 -->
+  <section id="traceView" class="hidden"></section>
+
+  <!-- 纸面清单 -->
+  <section class="paper-list" style="margin-top:26px">
+    <h2 style="font-size:18px;margin-bottom:6px">✏️ 这些题需要看图 / 动手画，请在卷子上完成</h2>
+    <ul>
+      <li>填空第 4、5、6、9 题：看图数线段和角、把线分类、认识量角器并标出各部分名称。</li>
+      <li>选择第 1、3、4、5 题：看图选射线、选路线长度、选图案、判断剪去一个角后还剩几个角。</li>
+      <li>第四大题「动手操作」：画直线 / 射线 / 线段；在点子图上画锐角、直角、钝角；添线段增加直角；钟面画时针分针；用圆规比较两条路线长短。</li>
+      <li>解决问题第 1、2 题：判断小树该向哪个方向拉正；用直尺和圆规比较线段 AB、AC 的长短。</li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 题库 ============ */
+const QUIZ = [
+  {
+    id:"q1", group:"概念填空", type:"blank",
+    stem:"直线、射线、线段各有什么特点？直线（　）端点，可以向两端（　）延伸；射线有（　）个端点，可以向一端无限延伸；线段有（　）个端点，可以量出（　）。",
+    blanks:[
+      {label:"直线的端点", options:["没有","1个","2个"], ans:0},
+      {label:"直线向两端", options:["无限","有限"], ans:0},
+      {label:"射线的端点个数", options:["0","1","2"], ans:1},
+      {label:"线段的端点个数", options:["1","2","0"], ans:1},
+      {label:"线段可以量出", options:["长度","角度","高度"], ans:0}
+    ],
+    keywords:[{w:"直线",ok:true},{w:"射线",ok:true},{w:"线段",ok:true},{w:"端点",ok:true},{w:"无限延伸",ok:true},{w:"长度",ok:true},{w:"颜色",ok:false},{w:"高度",ok:false}],
+    conditions:[{t:"直线可以向两端延伸",ok:true},{t:"射线可以向一端无限延伸",ok:true},{t:"线段有两个端点",ok:true},{t:"探照灯射出的光",ok:false},{t:"古筝的弦",ok:false}],
+    intents:[{t:"比较直线、射线、线段的端点个数，以及能不能量出长度",ok:true},{t:"计算两条线段一共多长",ok:false},{t:"判断两个角谁大谁小",ok:false}],
+    talkHint:"直线没有端点，两边都能无限延伸；射线只有一个端点；线段有两个端点，两头固定，所以能量出长度。",
+    explain:"直线没有端点、无限长；射线有 1 个端点；线段有 2 个端点，可以量出长度。"
+  },
+  {
+    id:"q2", group:"概念填空", type:"blank",
+    stem:"生活中的现象可以看成什么线？古筝的弦可以看作（　）；探照灯射出来的光可以看作（　）。",
+    blanks:[
+      {label:"古筝的弦", options:["线段","射线","直线"], ans:0},
+      {label:"探照灯射出的光", options:["线段","射线","直线"], ans:1}
+    ],
+    keywords:[{w:"弦",ok:true},{w:"两端固定",ok:true},{w:"光",ok:true},{w:"一端射出",ok:true},{w:"温度",ok:false}],
+    conditions:[{t:"古筝的弦两头都固定在琴上",ok:true},{t:"探照灯的光从灯射出，只向一端延伸",ok:true},{t:"光在路上可以拐弯",ok:false}],
+    intents:[{t:"把生活现象对应成线段或射线",ok:true},{t:"比较两个角的大小",ok:false}],
+    talkHint:"弦两头都固定、有两个端点，像线段；灯光从一个点射出、向一端延伸，像射线。",
+    explain:"两端固定、有端点 → 线段；从一点向一端射出 → 射线。"
+  },
+  {
+    id:"q3", group:"概念填空", type:"blank",
+    stem:"过一点可以画（　）条直线；过两点只能画（　）条直线。",
+    blanks:[
+      {label:"经过一个点", options:["无数","1","2"], ans:0},
+      {label:"经过两个点", options:["无数","1","2"], ans:1}
+    ],
+    keywords:[{w:"一点",ok:true},{w:"两点",ok:true},{w:"直线",ok:true},{w:"无数",ok:true}],
+    conditions:[{t:"经过一个点",ok:true},{t:"经过两个点",ok:true}],
+    intents:[{t:"体会经过一点和经过两点，分别能画多少条直线",ok:true},{t:"量出一条线段有多长",ok:false}],
+    talkHint:"经过一个点，朝各个方向都能画直线，所以有无数条；经过两个点，方向被两点确定下来，只能画一条。",
+    explain:"过一点可以画无数条直线；过两点只能画一条直线（两点确定一条直线）。"
+  },
+  {
+    id:"q7", group:"概念填空", type:"choice",
+    stem:"两个锐角合成的角，（　）是钝角。（填“可能”“一定”“不可能”）",
+    options:["可能","一定","不可能"], ans:0,
+    keywords:[{w:"两个锐角",ok:true},{w:"合成",ok:true},{w:"钝角",ok:true},{w:"一定",ok:false}],
+    conditions:[{t:"两个角都是锐角",ok:true},{t:"要把它们拼成一个角",ok:true},{t:"两个角都是直角",ok:false}],
+    intents:[{t:"判断两个锐角拼成的角是不是一定是钝角",ok:true},{t:"比较两条线段的长短",ok:false}],
+    talkHint:"两个锐角拼起来可能还是锐角，可能拼成直角，也可能拼成钝角，所以只能说“可能”是钝角。",
+    explain:"两个锐角之和可能是锐角、直角或钝角，因此是“可能”。"
+  },
+  {
+    id:"q8", group:"概念填空", type:"choice",
+    stem:"点 C、D 在线段上，且 AC = BD，那么 AD ○ BC。（填“＞”“＜”或“＝”）",
+    options:["＝","＞","＜"], ans:0,
+    keywords:[{w:"AC = BD",ok:true},{w:"AD",ok:true},{w:"BC",ok:true},{w:"比较长短",ok:true}],
+    conditions:[{t:"AC 和 BD 两段相等",ok:true},{t:"C、D 都在同一条线段上",ok:true}],
+    intents:[{t:"比较线段 AD 和 BC 的长短",ok:true},{t:"量出钟面上的角",ok:false}],
+    talkHint:"AD = AC + CD，BC = BD + CD；因为 AC = BD，再加上同一段 CD，所以 AD 和 BC 相等。",
+    explain:"等式两边同时加上 CD，仍然相等，故 AD ＝ BC。"
+  },
+  {
+    id:"c2", group:"我会选", type:"choice",
+    stem:"直线上两点间的一段叫（　）。",
+    options:["直线","射线","线段"], ans:2,
+    keywords:[{w:"两点间",ok:true},{w:"一段",ok:true},{w:"端点",ok:true}],
+    conditions:[{t:"直线上有两个点",ok:true},{t:"取两点之间的那一段",ok:true}],
+    intents:[{t:"辨认线段的概念",ok:true},{t:"辨认射线的概念",ok:false}],
+    talkHint:"直线上两个点和它们之间的部分，有两个端点，就是线段。",
+    explain:"直线上两点间的一段是线段。"
+  },
+  {
+    id:"j1", group:"我会判断", type:"judge",
+    stem:"一条直线长 5 厘米。", ans:false,
+    keywords:[{w:"直线",ok:true},{w:"长 5 厘米",ok:true},{w:"量出长度",ok:true}],
+    conditions:[{t:"说的是一条直线",ok:true},{t:"给了具体长度 5 厘米",ok:true}],
+    intents:[{t:"判断直线能不能量出长度",ok:true},{t:"判断线段有多长",ok:false}],
+    talkHint:"直线两端都能无限延伸，没有尽头，量不出长度，所以不能说直线长 5 厘米。",
+    explain:"直线无限长，不能度量，说法错误。"
+  },
+  {
+    id:"j2", group:"我会判断", type:"judge",
+    stem:"数学书封面的直角比三角尺上的直角大。", ans:false,
+    keywords:[{w:"直角",ok:true},{w:"比……大",ok:true}],
+    conditions:[{t:"比较两个直角",ok:true}],
+    intents:[{t:"判断所有直角是不是一样大",ok:true},{t:"比较锐角和钝角",ok:false}],
+    talkHint:"不管在哪里，直角都是 90°，所有直角都一样大。",
+    explain:"所有直角都相等，都是 90°，说法错误。"
+  },
+  {
+    id:"j3", group:"我会判断", type:"judge",
+    stem:"一个角的大小与两条边的长度有关。", ans:false,
+    keywords:[{w:"角的大小",ok:true},{w:"边的长度",ok:true},{w:"张开大小",ok:true}],
+    conditions:[{t:"说的是角的大小",ok:true},{t:"提到两条边的长短",ok:true}],
+    intents:[{t:"判断角的大小由什么决定",ok:true},{t:"判断线段的长短",ok:false}],
+    talkHint:"角的大小只看两条边张开得大不大，跟边画得长还是短没有关系。",
+    explain:"角的大小与两边张开的程度有关，与边的长短无关，说法错误。"
+  },
+  {
+    id:"j4", group:"我会判断", type:"judge",
+    stem:"两个锐角拼起来一定大于一个直角。", ans:false,
+    keywords:[{w:"两个锐角",ok:true},{w:"一定",ok:true},{w:"直角",ok:true}],
+    conditions:[{t:"两个都是锐角",ok:true},{t:"拼成一个角",ok:true}],
+    intents:[{t:"判断两个锐角的和是不是一定比直角大",ok:true},{t:"比较两条直线",ok:false}],
+    talkHint:"比如 30° 和 30° 拼起来是 60°，还是锐角，比直角小，所以不能说“一定”。",
+    explain:"两个锐角之和不一定大于直角，说法错误。"
+  },
+  {
+    id:"j5", group:"我会判断", type:"judge",
+    stem:"直线可以向两端无限延长，所以一条直线的长度可达 500 米。", ans:false,
+    keywords:[{w:"无限延长",ok:true},{w:"长度 500 米",ok:true}],
+    conditions:[{t:"直线向两端无限延长",ok:true},{t:"给了具体长度 500 米",ok:true}],
+    intents:[{t:"判断直线能不能度量出长度",ok:true},{t:"量木条有多长",ok:false}],
+    talkHint:"直线无限延长就没有尽头，不能量出长度，更谈不上 500 米。",
+    explain:"直线无限长、不可度量，说法错误。"
+  },
+  {
+    id:"s3", group:"解决问题", type:"essay",
+    stem:"张叔叔家装修，要把一根长木条钉在墙上，至少需要几颗钉子才能把这根木条固定住？为什么？",
+    conclusion:["2 颗","1 颗","3 颗"], ans:0, reasonPlaceholder:"我用 ____ 颗钉子，因为……",
+    keywords:[{w:"固定木条",ok:true},{w:"至少几颗钉子",ok:true}],
+    conditions:[{t:"要把木条固定在墙上",ok:true},{t:"问至少需要几颗钉子",ok:true}],
+    intents:[{t:"用“两点确定一条直线”解释要钉几颗钉子",ok:true},{t:"比较两个角的大小",ok:false}],
+    talkHint:"一颗钉子木条还能转动；两颗钉子就能把木条的方向定住。因为两点确定一条直线，所以至少需要 2 颗钉子。",
+    explain:"两点确定一条直线，至少需要 2 颗钉子才能固定木条。"
+  },
+  {
+    id:"s4", group:"解决问题", type:"essay",
+    stem:"渤海湾把山东半岛和辽东半岛分隔开。如果建一座跨海大桥，两地通行路程将由 1400 多千米缩短到大约 170 千米。请你说一说理由。",
+    conclusion:["两点之间线段最短","直线最长","射线最近"], ans:0, reasonPlaceholder:"我的理由是……",
+    keywords:[{w:"路程缩短",ok:true},{w:"两地之间",ok:true},{w:"直路最近",ok:true}],
+    conditions:[{t:"原来绕海走 1400 多千米",ok:true},{t:"大桥直连两地约 170 千米",ok:true}],
+    intents:[{t:"用“两点之间线段最短”解释路程变短",ok:true},{t:"比较两个角",ok:false}],
+    talkHint:"两地可以看成两个点，沿着两点之间的线段（直路）走最近，所以跨海大桥通车后路程大大缩短。",
+    explain:"两点之间线段最短，直线路程最近。"
+  }
+];
+
+/* ============ 状态与本地保存 ============ */
+const KEY = "math_line_angle_quiz_v1";
+let soundOn = true;
+let state = load();
+let currentId = null;
+let currentStep = 0; // 0指读 1关键词 2已知 3题意 4讲题 5作答
+
+function blankRec(){
+  return { read:false, kw:[], cond:[], intent:null, talk:"", answer:null, correct:null, done:false, stars:0 };
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const o = JSON.parse(raw); if(o && o.rec) return o; }
+  }catch(e){}
+  return { rec:{} };
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function rec(id){ if(!state.rec[id]) state.rec[id] = blankRec(); return state.rec[id]; }
+
+/* ============ 音效（合成，离线可用） ============ */
+let actx=null;
+function tone(freq, dur, type, gain, when=0){
+  if(!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(gain||0.15, actx.currentTime+when);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+when+dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(actx.currentTime+when); o.stop(actx.currentTime+when+dur);
+  }catch(e){}
+}
+const sfx = {
+  click(){ tone(600,.08,"sine",.12); },
+  pick(){ tone(760,.09,"sine",.14); },
+  right(){ tone(660,.12,"sine",.16); tone(880,.18,"sine",.16,.1); },
+  wrong(){ tone(220,.18,"sawtooth",.10); },
+  star(){ tone(523,.12,"triangle",.16); tone(659,.12,"triangle",.16,.1); tone(784,.22,"triangle",.16,.2); },
+  finish(){ [523,659,784,1047].forEach((f,i)=>tone(f,.16,"triangle",.16,i*.12)); }
+};
+
+/* ============ 朗读 ============ */
+function speak(text){
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读"); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang="zh-CN"; u.rate=.92; u.pitch=1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============ 工具 ============ */
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1600); }
+function byId(id){ return QUIZ.find(q=>q.id===id); }
+
+/* ============ 首页 ============ */
+function renderHome(){
+  const home=$("homeView"); home.classList.remove("hidden");
+  $("quizView").classList.add("hidden"); $("traceView").classList.add("hidden");
+  const groups=[...new Set(QUIZ.map(q=>q.group))];
+  let html="";
+  groups.forEach(g=>{
+    const list=QUIZ.filter(q=>q.group===g);
+    html+=`<div class="group"><div class="group-head">
+      <span class="dot" style="background:${g==='概念填空'?'var(--blue)':g==='我会选'?'var(--purple)':g==='我会判断'?'var(--orange)':'var(--green)'}"></span>
+      <h2>${g}</h2><span class="count">${list.length} 题</span></div><div class="grid">`;
+    list.forEach(q=>{
+      const r=rec(q.id);
+      let pill, cls="";
+      if(!r.done && !r.read){ pill='<span class="state-pill st-todo">待闯关</span>'; }
+      else if(r.done && r.correct){ pill='<span class="state-pill st-right">已答对</span>'; }
+      else if(r.done && !r.correct){ pill='<span class="state-pill st-wrong">需再练</span>'; }
+      else { pill='<span class="state-pill st-doing">进行中</span>'; cls="locked"; }
+      const stars="★".repeat(r.stars)+"☆".repeat(3-r.stars);
+      html+=`<div class="qcard ${cls}" onclick="openQuiz('${q.id}')">
+        <span class="qtag" style="background:var(--blue-soft);color:var(--blue)">${typeName(q)}</span>
+        <div class="stem">${q.stem}</div>
+        <div class="meta"><span class="stars">${stars}</span>${pill}</div>
+      </div>`;
+    });
+    html+="</div></div>";
+  });
+  home.innerHTML=html;
+  refreshStats();
+}
+function typeName(q){
+  return {blank:"填空",choice:"选择",judge:"判断",essay:"说理"}[q.type];
+}
+function refreshStats(){
+  let stars=0, done=0;
+  QUIZ.forEach(q=>{ const r=rec(q.id); stars+=r.stars; if(r.done) done++; });
+  $("starTotal").textContent=stars;
+  $("doneTotal").textContent=done+"/"+QUIZ.length;
+  $("progBar").style.width=(done/QUIZ.length*100)+"%";
+}
+
+/* ============ 闯关页 ============ */
+function openQuiz(id){
+  currentId=id; const r=rec(id);
+  // 恢复到当前应处步骤
+  currentStep = r.done ? 5 : (r.talk?4:r.intent!=null?3:r.cond.length?2:r.kw.length?1:r.read?1:0);
+  if(currentStep===0 && r.read) currentStep=1;
+  $("homeView").classList.add("hidden"); $("traceView").classList.add("hidden");
+  $("quizView").classList.remove("hidden");
+  renderQuiz();
+}
+
+const STEPS=[
+  {name:"指读", icon:"👆"},
+  {name:"圈关键词", icon:"⭕"},
+  {name:"找已知条件", icon:"🔎"},
+  {name:"理解题意", icon:"💡"},
+  {name:"讲题", icon:"🗣️"},
+  {name:"作答", icon:"✍️"}
+];
+
+function renderQuiz(){
+  const q=byId(currentId), r=rec(currentId);
+  const view=$("quizView");
+  // 步骤条
+  let bar="";
+  STEPS.forEach((s,i)=>{
+    const cls=i<currentStep?"done":i===currentStep?"active":"";
+    bar+=`<div class="step ${cls}"><span class="num">${i<currentStep?"✓":i+1}</span>${s.icon} ${s.name}</div>`;
+  });
+
+  view.innerHTML=`
+    <div class="quiz-top">
+      <button class="btn ghost" onclick="renderHome()">← 返回地图</button>
+      <span class="qtag" style="background:var(--blue-soft);color:var(--blue)">${q.group} · ${typeName(q)}</span>
+      <div class="stepbar">${bar}</div>
+    </div>
+
+    <div class="panel stem-card">
+      <div class="qtype">题目 ${q.id.toUpperCase()}</div>
+      <div class="stem-text">${q.stem}</div>
+      <div class="read-row">
+        <button class="btn blue speak-btn" onclick="speakQuiz()">🔊 听我读题</button>
+        <span class="hint-line">跟着声音，用手指逐字指着题目读一遍。</span>
+      </div>
+    </div>
+
+    <div id="stepPanel"></div>
+    <div id="answerPanel"></div>
+    <div class="nav-row" id="navRow"></div>
+  `;
+  renderStepPanel();
+  renderAnswer();
+  renderNav();
+}
+
+function speakQuiz(){ const q=byId(currentId); speak(q.stem); }
+
+/* ---- 各步骤面板 ---- */
+function renderStepPanel(){
+  const q=byId(currentId), r=rec(currentId), panel=$("stepPanel");
+  if(currentStep===5){ panel.classList.add("hidden"); return; }
+  panel.classList.remove("hidden");
+
+  if(currentStep===0){
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 1 步</span>👆 指读题目</div>
+      <div class="step-desc">点喇叭听一遍，再自己小声读一遍，手指跟着字走。读完后点下面的按钮。</div>
+      <div class="chips"><button class="chip ${r.read?"picked":""}" onclick="markRead()">${r.read?"✓ 我已经读完啦":"我读完啦，下一步"}</button></div>
+    </div>`;
+  }
+  else if(currentStep===1){
+    const chips=q.keywords.map((k,i)=>{
+      const picked=r.kw.includes(i);
+      return `<button class="chip ${picked?"picked":""}" onclick="toggleKw(${i})">${k.w}</button>`;
+    }).join("");
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 2 步</span>⭕ 圈出关键词</div>
+      <div class="step-desc">点一点：题目里哪些词最关键？（点过的词会被圈起来）</div>
+      <div class="chips">${chips}</div>
+    </div>`;
+  }
+  else if(currentStep===2){
+    const list=q.conditions.map((c,i)=>{
+      const picked=r.cond.includes(i);
+      return `<div class="cond ${picked?"picked":""}" onclick="toggleCond(${i})">
+        <div class="box">${picked?"✓":""}</div><span class="txt">${c.t}</span></div>`;
+    }).join("");
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 3 步</span>🔎 找已知条件</div>
+      <div class="step-desc">下面哪些是这道题已经告诉我们的条件？把它们挑出来。</div>
+      <div class="cond-list">${list}</div>
+    </div>`;
+  }
+  else if(currentStep===3){
+    const list=q.intents.map((c,i)=>{
+      const sel=r.intent===i;
+      return `<div class="cond ${sel?"picked":""}" onclick="chooseIntent(${i})">
+        <div class="box">${sel?"✓":""}</div><span class="txt">${c.t}</span></div>`;
+    }).join("");
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 4 步</span>💡 理解题意</div>
+      <div class="step-desc">这道题到底要我们做什么？选一句最符合的话。</div>
+      <div class="cond-list">${list}</div>
+    </div>`;
+  }
+  else if(currentStep===4){
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 5 步</span>🗣️ 讲给别人听</div>
+      <div class="step-desc">先想一想：这道题要怎么想、怎么做？把你的思路写下来（或对着家长说一遍，再记下来）。</div>
+      <textarea id="talkInput" oninput="rec(currentId).talk=this.value; save(); renderNav();" placeholder="${q.reasonPlaceholder||"我是这样想的……"}">${r.talk}</textarea>
+      <div class="talk-tools">
+        <button class="btn green" onclick="showTalkHint()">💡 看示范思路</button>
+        <button class="btn ghost" onclick="speakTalkHint()">🔊 听示范思路</button>
+      </div>
+      <div id="talkHintBox" class="feedback good hidden" style="margin-top:14px"></div>
+    </div>`;
+  }
+}
+
+function markRead(){ const r=rec(currentId); r.read=true; sfx.right(); save(); renderStepPanel(); renderNav(); }
+
+function toggleKw(i){
+  const q=byId(currentId), r=rec(currentId);
+  const idx=r.kw.indexOf(i);
+  if(idx>=0){ r.kw.splice(idx,1); sfx.click(); }
+  else{
+    r.kw.push(i);
+    if(q.keywords[i].ok) sfx.pick(); else sfx.wrong();
+  }
+  save(); renderStepPanel(); renderNav();
+}
+function toggleCond(i){
+  const q=byId(currentId), r=rec(currentId);
+  const idx=r.cond.indexOf(i);
+  if(idx>=0){ r.cond.splice(idx,1); sfx.click(); }
+  else{ r.cond.push(i); if(q.conditions[i].ok) sfx.pick(); else sfx.wrong(); }
+  save(); renderStepPanel(); renderNav();
+}
+function chooseIntent(i){
+  const r=rec(currentId); r.intent=i; sfx.pick(); save(); renderStepPanel(); renderNav();
+}
+function showTalkHint(){
+  const q=byId(currentId), box=$("talkHintBox");
+  box.textContent="示范："+q.talkHint; box.classList.remove("hidden");
+}
+function speakTalkHint(){ speak(byId(currentId).talkHint); }
+
+/* ---- 步骤完成校验 ---- */
+function stepOk(step){
+  const q=byId(currentId), r=rec(currentId);
+  if(step===0) return r.read;
+  if(step===1){
+    const rightIdx=q.keywords.map((k,i)=>k.ok?i:-1).filter(i=>i>=0);
+    const bad=q.keywords.map((k,i)=>!k.ok?i:-1).filter(i=>i>=0);
+    return rightIdx.every(i=>r.kw.includes(i)) && bad.every(i=>!r.kw.includes(i));
+  }
+  if(step===2){
+    const right=q.conditions.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);
+    const bad=q.conditions.map((c,i)=>!c.ok?i:-1).filter(i=>i>=0);
+    return right.every(i=>r.cond.includes(i)) && bad.every(i=>!r.cond.includes(i));
+  }
+  if(step===3){ const it=q.intents.findIndex(c=>c.ok); return r.intent===it; }
+  if(step===4) return r.talk.trim().length>0;
+  return true;
+}
+
+function renderNav(){
+  const nav=$("navRow");
+  if(currentStep===5){
+    nav.innerHTML=`<button class="big-btn secondary" onclick="renderHome()">← 返回地图</button>
+      <button class="big-btn primary" onclick="retryQuiz()">🔄 再练一次</button>`;
+    return;
+  }
+  const ok=stepOk(currentStep);
+  const prev = currentStep>0 ? `<button class="big-btn secondary" onclick="goStep(${currentStep-1})">← 上一步</button>` : `<span></span>`;
+  const nextLabel = currentStep===4 ? "✓ 讲完了，去作答" : "下一步 →";
+  nav.innerHTML=`${prev}<button class="big-btn primary" id="nextBtn" ${ok?"":"disabled"} onclick="goStep(${currentStep+1})">${nextLabel}</button>`;
+}
+function goStep(s){
+  if(s>currentStep && !stepOk(currentStep)){ toast("先把这一步完成哦"); return; }
+  if(currentStep===4){ const ta=$("talkInput"); if(ta) rec(currentId).talk=ta.value; }
+  currentStep=s; sfx.click(); renderQuiz();
+}
+
+/* ---- 作答区 ---- */
+function renderAnswer(){
+  const q=byId(currentId), r=rec(currentId), panel=$("answerPanel");
+  const locked = currentStep!==5;
+  if(currentStep<5){
+    panel.innerHTML=`<div class="answer-area locked"><b>🔒 完成前面五步，才能开始作答。</b></div>`;
+    return;
+  }
+  let inner="";
+  if(q.type==="blank"){
+    inner=q.blanks.map((b,bi)=>{
+      const sel=r.answer && r.answer[bi]!=null ? r.answer[bi] : null;
+      const opts=b.options.map((o,oi)=>{
+        let cls="option";
+        if(r.done){ if(oi===b.ans) cls+=" ok"; else if(oi===sel) cls+=" bad"; }
+        else if(sel===oi) cls+=" sel";
+        return `<div class="option ${cls}" onclick="pickBlank(${bi},${oi})">${o}</div>`;
+      }).join("");
+      return `<div class="blank-row"><div class="lab">空 ${bi+1}：${b.label}</div><div class="options">${opts}</div></div>`;
+    }).join("");
+  }
+  else if(q.type==="choice"){
+    const sel=r.answer;
+    inner=`<div class="options">`+q.options.map((o,oi)=>{
+      let cls="option";
+      if(r.done){ if(oi===q.ans) cls+=" ok"; else if(oi===sel) cls+=" bad"; }
+      else if(sel===oi) cls+=" sel";
+      return `<div class="option ${cls}" onclick="pickChoice(${oi})">${o}</div>`;
+    }).join("")+`</div>`;
+  }
+  else if(q.type==="judge"){
+    const sel=r.answer;
+    inner=`<div class="options">
+      <div class="option ${r.done?(sel===true?"ok":"bad"):sel===true?"sel":""}" onclick="pickJudge(true)">✓ 对</div>
+      <div class="option ${r.done?(sel===false?"ok":"bad"):sel===false?"sel":""}" onclick="pickJudge(false)">✗ 错</div></div>`;
+  }
+  else if(q.type==="essay"){
+    const sel=r.answer && r.answer.conclusion!=null ? r.answer.conclusion : null;
+    inner=`<div class="blank-row"><div class="lab">结论选择</div><div class="options">`+q.conclusion.map((o,oi)=>{
+      let cls="option";
+      if(r.done){ if(oi===q.ans) cls+=" ok"; else if(oi===sel) cls+=" bad"; }
+      else if(sel===oi) cls+=" sel";
+      return `<div class="option ${cls}" onclick="pickEssayCon(${oi})">${o}</div>`;
+    }).join("")+`</div></div>
+    <div class="blank-row"><div class="lab">我的理由（留痕）</div>
+      <textarea id="essayReason" oninput="if(!rec(currentId).answer)rec(currentId).answer={};rec(currentId).answer.reason=this.value;save();" placeholder="${q.reasonPlaceholder}">${r.answer&&r.answer.reason?r.answer.reason:""}</textarea></div>`;
+  }
+
+  let fb="";
+  if(r.done){
+    fb=`<div class="feedback ${r.correct?"good":"bad"}">
+      ${r.correct?"🎉 回答正确！":"💪 再想一想，下面是解析。"}
+      <div class="expl">📖 ${q.explain}</div></div>`;
+  }
+  panel.innerHTML=`<div class="answer-area">
+    <div class="step-title">✍️ 开始作答</div>
+    <div class="step-desc">根据刚才的审题，选出你的答案。</div>
+    ${inner}
+    <div class="talk-tools">
+      <button class="big-btn primary" id="submitBtn" ${r.done?"disabled":""} onclick="submitAnswer()">提交答案</button>
+    </div>${fb}
+  </div>`;
+}
+
+function pickBlank(bi,oi){ const r=rec(currentId); if(!r.answer) r.answer=[]; r.answer[bi]=oi; save(); renderAnswer(); }
+function pickChoice(oi){ const r=rec(currentId); r.answer=oi; save(); renderAnswer(); }
+function pickJudge(v){ const r=rec(currentId); r.answer=v; save(); renderAnswer(); }
+function pickEssayCon(oi){ const r=rec(currentId); if(!r.answer) r.answer={}; r.answer.conclusion=oi; save(); renderAnswer(); }
+
+function submitAnswer(){
+  const q=byId(currentId), r=rec(currentId);
+  if(q.type==="essay"){
+    const ta=$("essayReason"); if(ta) r.answer.reason=ta.value;
+  }
+  const correct=judge(q,r);
+  r.correct=correct; r.done=true;
+  // 星星：五步全完成且答对 3 星；答对 2 星；答错 1 星鼓励
+  const fiveDone = r.read && stepOk(1) && stepOk(2) && stepOk(3) && r.talk.trim();
+  r.stars = correct ? (fiveDone?3:2) : 1;
+  save();
+  if(correct){ sfx.right(); if(r.stars===3) sfx.star(); } else sfx.wrong();
+  renderAnswer(); renderNav(); refreshStats();
+  if(correct) setTimeout(()=>toast("太棒了，得到 "+r.stars+" 颗星！"),300);
+}
+
+function judge(q,r){
+  if(q.type==="blank"){ return q.blanks.every((b,bi)=>r.answer && r.answer[bi]===b.ans); }
+  if(q.type==="choice"){ return r.answer===q.ans; }
+  if(q.type==="judge"){ return r.answer===q.ans; }
+  if(q.type==="essay"){ return r.answer && r.answer.conclusion===q.ans; }
+  return false;
+}
+
+function retryQuiz(){
+  const r=rec(currentId);
+  // 保留讲题与痕迹，只清空作答与对错，便于再练
+  r.answer=null; r.correct=null; r.done=false; r.stars=0;
+  save(); currentStep=4; renderQuiz();
+}
+
+/* ============ 痕迹本 ============ */
+function renderTrace(){
+  $("homeView").classList.add("hidden"); $("quizView").classList.add("hidden");
+  $("traceView").classList.remove("hidden");
+  const t=$("traceView");
+  let rows=QUIZ.map(q=>{
+    const r=rec(q.id);
+    const kw=r.kw.map(i=>q.keywords[i].w).join("、")||"—";
+    const cond=r.cond.map(i=>q.conditions[i].t).join("；")||"—";
+    const intent=r.intent!=null?q.intents[r.intent].t:"—";
+    let ans="—";
+    if(q.type==="blank"&&r.answer) ans=r.answer.map((a,bi)=>q.blanks[bi].options[a]).join(" / ");
+    else if(q.type==="choice"&&r.answer!=null) ans=q.options[r.answer];
+    else if(q.type==="judge"&&r.answer!=null) ans=r.answer?"✓ 对":"✗ 错";
+    else if(q.type==="essay"&&r.answer) ans="结论："+q.conclusion[r.answer.conclusion]+"；理由："+(r.answer.reason||"—");
+    const st=r.done?(r.correct?"<span style='color:var(--green)'>答对</span>":"<span style='color:var(--red)'>需再练</span>"):"未完成";
+    return `<tr>
+      <td>${q.id.toUpperCase()}</td>
+      <td>关键词：${kw}<br>已知：${cond}</td>
+      <td>${intent}</td>
+      <td>${r.talk||"—"}</td>
+      <td>${ans}</td>
+      <td>${st}<br>★ ${r.stars}</td>
+    </tr>`;
+  }).join("");
+  t.innerHTML=`<div class="panel">
+    <div class="step-title">📒 我的做题痕迹</div>
+    <div class="step-desc">这里保存了每道题你圈的关键词、找的条件、题意理解、讲题思路和最后答案，可以回看复习。</div>
+    <table class="trace-table">
+      <thead><tr><th>题号</th><th>关键词 / 已知条件</th><th>题意理解</th><th>讲题思路</th><th>我的答案</th><th>状态</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="nav-row" style="margin-top:16px"><button class="big-btn secondary" onclick="renderHome()">← 返回地图</button></div>
+  </div>`;
+}
+
+/* ============ 顶栏按钮 ============ */
+$("btnTrace").onclick=renderTrace;
+$("btnSound").onclick=()=>{ soundOn=!soundOn; $("btnSound").textContent=soundOn?"🔊 音效 开":"🔇 音效 关"; if(soundOn) sfx.click(); };
+$("btnReset").onclick=()=>{
+  if(confirm("确定要清空所有做题进度和痕迹吗？此操作不能恢复。")){
+    state={rec:{}}; save(); renderHome(); toast("进度已清空");
+  }
+};
+
+/* 启动 */
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,8677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九年级必背古诗文 · 背诵闯关</title>
+<style>
+  :root{
+    --pink:#ff3cac; --cyan:#00e5ff; --yellow:#ffd166; --green:#4ade80;
+    --bg:#0a0913; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+    --txt:#f3f0ff; --sub:#a9a4c4;
+    --bg1:#0a0913; --bg2:#0a0913; --glow1:rgba(255,60,172,.22); --glow2:rgba(0,229,255,.16);
+    --particle:#ffd166; --glowOp:1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--txt);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    overflow-x:hidden;line-height:1.6;transition:background .6s ease;
+  }
+  body::before,body::after{
+    content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:var(--glowOp);transition:opacity .6s ease,background .6s ease;
+  }
+  body::before{width:520px;height:520px;background:var(--glow1);top:-180px;left:-120px}
+  body::after{width:560px;height:560px;background:var(--glow2);bottom:-220px;right:-140px}
+  .app{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:28px 18px 60px}
+
+  header{text-align:center;margin-bottom:22px}
+  .kicker{font-size:12px;letter-spacing:.32em;color:var(--cyan);text-transform:uppercase;margin-bottom:8px}
+  h1{
+    font-size:clamp(26px,5.2vw,46px);font-weight:900;letter-spacing:1px;line-height:1.2;
+    background:linear-gradient(92deg,var(--pink),var(--yellow) 50%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .desc{color:var(--sub);font-size:14px;margin-top:10px}
+  .desc b{color:var(--txt);font-weight:600}
+  .order-hint{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;font-size:clamp(12px,2.4vw,14px)}
+  .order-hint b{color:var(--cyan);font-weight:800;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.28);border-radius:999px;padding:3px 11px;white-space:nowrap}
+  .order-hint i{font-style:normal;color:rgba(255,255,255,.3)}
+  @media(max-width:560px){
+    .order-hint{display:grid;grid-template-columns:repeat(2,auto);gap:7px 10px;justify-content:center}
+    .order-hint i{display:none}
+  }
+
+  .equalizer{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:30px;margin:18px 0 4px;opacity:.85}
+  .equalizer i{width:5px;border-radius:3px;background:linear-gradient(var(--pink),var(--cyan));height:8px}
+  body.playing .equalizer i{animation:bounce .7s ease-in-out infinite alternate}
+  .equalizer i:nth-child(2){animation-delay:.1s}.equalizer i:nth-child(3){animation-delay:.22s}
+  .equalizer i:nth-child(4){animation-delay:.05s}.equalizer i:nth-child(5){animation-delay:.3s}
+  .equalizer i:nth-child(6){animation-delay:.16s}.equalizer i:nth-child(7){animation-delay:.26s}
+  @keyframes bounce{from{height:6px}to{height:28px}}
+
+  .stage{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:22px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);
+    color:var(--sub);border:1px solid var(--line);transition:.25s;
+  }
+  .badge.reading{background:rgba(0,229,255,.14);color:var(--cyan);border-color:rgba(0,229,255,.4)}
+  .badge.turn{
+    background:rgba(255,209,102,.16);color:var(--yellow);border-color:rgba(255,209,102,.55);
+    animation:pulse .8s ease-in-out infinite alternate;
+  }
+  @keyframes pulse{from{box-shadow:0 0 0 0 rgba(255,209,102,.35)}to{box-shadow:0 0 0 12px rgba(255,209,102,0)}}
+
+  .lyrics{
+    position:relative;max-height:min(46vh,430px);overflow-y:auto;margin-top:18px;padding:4px 10px 4px 2px;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
+  }
+  .line{
+    padding:13px 16px;margin:6px 0;border-radius:14px;cursor:pointer;
+    font-size:clamp(16px,2.6vw,22px);color:#a49fc4;transition:.28s;
+    border:1px solid transparent;line-height:1.5;
+  }
+  .line:hover{background:rgba(255,255,255,.05)}
+  .line.dim{opacity:.5;filter:none}
+  .line.active{
+    color:#fff;font-size:clamp(26px,4.9vw,45px);font-weight:900;line-height:1.45;
+    background:linear-gradient(90deg,rgba(255,60,172,.24),rgba(0,229,255,.14));
+    border-color:rgba(255,60,172,.55);
+    box-shadow:0 0 34px rgba(255,60,172,.24),inset 3px 0 0 var(--pink);
+    transform:translateX(4px);
+    text-shadow:0 2px 12px rgba(0,0,0,.65);
+    animation:lineIn .32s cubic-bezier(.2,1.2,.4,1);
+  }
+  .line.yourturn{
+    color:var(--yellow);font-size:clamp(23px,4.4vw,39px);font-weight:900;
+    background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.55);
+    box-shadow:inset 3px 0 0 var(--yellow);
+    text-shadow:0 2px 12px rgba(0,0,0,.6);
+  }
+  .line.active .num,.line.yourturn .num{color:inherit;opacity:.7}
+
+  .progress-wrap{margin-top:16px}
+  .progress{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .progress>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .3s}
+  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:7px}
+
+  .controls{
+    margin-top:18px;display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  }
+  .field{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+  .field label{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:6px}
+  .field label b{color:var(--cyan);font-variant-numeric:tabular-nums}
+  select,input[type=range]{width:100%}
+  select{
+    appearance:none;background:rgba(255,255,255,.07);color:var(--txt);border:1px solid var(--line);
+    border-radius:9px;padding:8px 30px 8px 10px;font-size:14px;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;
+  }
+  select option{background:#191530;color:#fff}
+  input[type=range]{accent-color:var(--pink);height:18px;cursor:pointer}
+  .check{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--sub);cursor:pointer;padding:8px 2px}
+  .check input{accent-color:var(--pink);width:17px;height:17px}
+
+  /* 自定义背景音乐 */
+  .music-box{display:none;margin-top:9px}
+  .music-pick{
+    display:flex;align-items:center;justify-content:center;gap:6px;height:38px;
+    border:1px dashed rgba(0,229,255,.45);border-radius:10px;background:rgba(0,229,255,.07);
+    color:var(--cyan);font-size:13px;font-weight:700;cursor:pointer;transition:.2s;
+  }
+  .music-pick:hover{background:rgba(0,229,255,.14);border-color:rgba(0,229,255,.7)}
+  .music-pick input{display:none}
+  .music-name{margin-top:7px;font-size:12px;line-height:1.55;color:var(--sub);word-break:break-all}
+  .music-name b{color:var(--yellow);font-weight:700}
+  .music-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .music-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;font-size:12.5px;transition:background .15s,border-color .15s}
+  .music-item:hover{background:rgba(255,255,255,.08)}
+  .music-item.on{background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.55)}
+  .mi-idx{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sub)}
+  .music-item.on .mi-idx{background:var(--cyan);color:#04121a;font-weight:700}
+  .mi-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+  .music-item.on .mi-name{color:#9ff6ff}
+  .mi-del{flex:0 0 auto;padding:0 3px;color:rgba(255,255,255,.4);font-size:15px;line-height:1;cursor:pointer}
+  .mi-del:hover{color:#ff7ab8}
+
+
+  /* 篇目标题区 */
+  .piece-title{font-size:17px;margin-top:6px;color:#e8e4ff}
+  .piece-title b{font-weight:800}
+  .piece-unit{color:var(--sub);font-size:13px;margin-left:6px}
+  .field-wide{grid-column:1/-1}
+  .field-wide select{max-width:100%}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  button{
+    font-family:inherit;font-size:15px;font-weight:700;color:var(--txt);cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:12px;padding:11px 18px;transition:.2s;
+  }
+  button:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+  button.main{
+    font-size:18px;padding:14px 34px;border:none;color:#1a0b1f;
+    background:linear-gradient(92deg,var(--yellow),var(--pink));box-shadow:0 8px 26px rgba(255,60,172,.35);
+  }
+  button.main:hover{box-shadow:0 10px 34px rgba(255,60,172,.5)}
+
+  .tips{
+    margin-top:22px;border:1px solid rgba(255,209,102,.3);border-radius:16px;
+    background:linear-gradient(135deg,rgba(255,209,102,.08),rgba(255,60,172,.06));overflow:hidden;
+  }
+  .tips summary{padding:15px 20px;cursor:pointer;font-weight:800;color:var(--yellow);font-size:15px;list-style:none}
+  .tips summary::-webkit-details-marker{display:none}
+  .tips summary::before{content:"💡 ";margin-right:6px}
+  .tips[open] summary{border-bottom:1px solid rgba(255,209,102,.2)}
+  .tips-body{padding:16px 20px 20px;color:#e8e3f5;font-size:14px}
+  .tips-body ol{margin-left:20px}
+  .tips-body li{margin:9px 0}
+  .tips-body li b{color:var(--yellow)}
+  .note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--cyan);background:rgba(0,229,255,.07);border-radius:0 10px 10px 0;color:#cfeff5}
+
+  /* ---------- 教材目录面板 ---------- */
+  .toc{
+    grid-column:1/-1;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+  }
+  .toc summary{padding:13px 18px;cursor:pointer;font-weight:800;color:var(--cyan);font-size:14px;list-style:none;user-select:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::before{content:"▸ ";transition:transform .2s;display:inline-block}
+  .toc[open] summary::before{content:"▾ "}
+  .toc[open] summary{border-bottom:1px solid rgba(0,229,255,.2)}
+  .toc-body{padding:14px 16px 16px;font-size:13px;max-height:460px;overflow:auto}
+  .toc-unit{margin-bottom:16px}
+  .toc-unit:last-child{margin-bottom:0}
+  .toc-uh{display:flex;align-items:baseline;gap:9px;margin-bottom:7px;padding-bottom:5px;border-bottom:1px dashed rgba(255,255,255,.14)}
+  .toc-uh b{color:var(--yellow);font-size:14px;font-weight:900;letter-spacing:.5px}
+  .toc-uh span{color:var(--sub);font-size:12px}
+  .toc-uh .toc-cnt{margin-left:auto;font-style:normal;font-size:11px;color:var(--green);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);border-radius:99px;padding:1px 8px;white-space:nowrap}
+  .toc-list{list-style:none;margin:0;padding:0}
+  .toc-list li{display:flex;align-items:flex-start;gap:9px;padding:5px 8px;border-radius:8px;line-height:1.5}
+  .toc-list li:nth-child(even){background:rgba(255,255,255,.025)}
+  .toc-no{flex:0 0 auto;min-width:62px;font-size:11px;color:var(--sub);background:rgba(255,255,255,.07);border-radius:6px;padding:2px 6px;text-align:center;margin-top:1px}
+  .toc-t{flex:1 1 auto;color:#dcd7ee}
+  .toc-none .toc-t{color:#6f6a85}
+  .toc-none{opacity:.62}
+  .toc-has .toc-no{color:var(--cyan);background:rgba(0,229,255,.13)}
+  .toc-btns{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:46%}
+  .toc-btn{
+    font:inherit;font-size:12px;font-weight:700;color:var(--cyan);cursor:pointer;
+    background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.35);
+    border-radius:99px;padding:3px 11px;white-space:nowrap;transition:all .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .toc-btn:hover{background:rgba(0,229,255,.24);color:#fff}
+  .toc-btn.on{background:linear-gradient(92deg,var(--pink),var(--yellow));color:#16091f;border-color:transparent;font-weight:900}
+  @media(max-width:560px){
+    .toc-body{padding:12px 11px;max-height:380px}
+    .toc-list li{flex-wrap:wrap}
+    .toc-btns{max-width:100%;justify-content:flex-start;width:100%;padding-left:71px}
+    .toc-no{min-width:58px}
+  }
+
+  .micbox{margin-top:16px;display:none;align-items:center;gap:12px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.25);border-radius:12px;padding:11px 15px;font-size:13px;color:var(--cyan)}
+  .micbox .meter{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .micbox .meter>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--yellow));transition:width .08s linear}
+  .micbox #micstat{white-space:nowrap;color:var(--yellow);font-weight:700}
+  .stage-overlay{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 40%,#2a0b3f 0%,#0a0913 70%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .stage-fontbar{position:absolute;right:110px;top:22px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,209,102,.35);border-radius:999px;padding:4px 8px}
+  .stage-fontbar button{background:transparent;border:none;color:var(--yellow);font-size:18px;font-weight:900;line-height:1;padding:2px 8px;cursor:pointer}
+  .stage-fontbar span{color:#fff;font-size:12px;font-weight:700;min-width:52px;text-align:center}
+  .stage-top{font-size:clamp(20px,4vw,36px);font-weight:900;color:var(--yellow);text-shadow:0 0 20px rgba(255,209,102,.6);margin-bottom:8px;text-align:center}
+  .stage-bigtext{width:min(94%,920px);margin:4px auto 6px;padding:14px 24px;border-radius:16px;background:rgba(0,0,0,.42);border:2px solid rgba(255,209,102,.4);color:#fff;font-size:clamp(32px,7vw,88px);font-weight:900;line-height:1.35;text-align:center;letter-spacing:.02em;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.5);word-break:break-all;display:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .stage-bigtext.speaking{animation:beatBreath 1.1s ease-in-out infinite}
+  @keyframes beatBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .stage-bigtext.hint-outline{letter-spacing:.06em}
+  .stage-bigtext .fill{color:#ffd166;background:rgba(255,209,102,.16);border-radius:8px;padding:0 3px;text-shadow:0 0 16px rgba(255,209,102,.8),0 2px 10px rgba(0,0,0,.85)}
+  .stage-bigtext .blank{display:inline;white-space:pre-wrap;line-height:1.2;color:rgba(255,209,102,.55);background:transparent;border-bottom:3px solid rgba(255,209,102,.9);border-radius:3px;padding:0 1px;margin:0 1px;cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .stage-bigtext.hint-outline .blank{display:inline-block;width:1.15em;text-align:center;padding:0;margin:0 .06em}
+  .stage-bigtext .blank:hover{background:rgba(255,209,102,.22)}
+  .stage-bigtext .blank.on{color:#ffd166;background:rgba(255,209,102,.24);border-bottom-color:transparent;text-shadow:0 0 14px rgba(255,209,102,.85),0 2px 8px rgba(0,0,0,.8)}
+  .stage-bigtext.revealed{letter-spacing:1px}
+  #waveCanvas{width:100%;height:40vh;max-height:380px;flex-shrink:1}
+  .stage-context{width:min(94%,920px);text-align:center;font-size:clamp(13px,2.2vw,18px);color:rgba(255,255,255,.55);line-height:1.5;min-height:1.5em;padding:2px 10px;word-break:break-all}
+  .stage-context em{font-style:normal;opacity:.6;margin-right:8px;font-size:.85em}
+  .stage-score-badge{position:absolute;left:50%;top:auto;bottom:26%;transform:translate(-50%,8px);padding:8px 18px;border-radius:999px;font-size:clamp(15px,2.4vw,22px);font-weight:900;letter-spacing:1px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:3}
+  .stage-score-badge.show{opacity:1;transform:translate(-50%,0)}
+  .stage-score-badge.g-perfect{background:rgba(255,209,102,.2);color:#ffd166;border:1px solid rgba(255,209,102,.5)}
+  .stage-score-badge.g-great{background:rgba(125,255,196,.18);color:#7dffc4;border:1px solid rgba(125,255,196,.5)}
+  .stage-score-badge.g-good{background:rgba(0,229,255,.18);color:#00e5ff;border:1px solid rgba(0,229,255,.5)}
+  .stage-score-badge.g-miss{background:rgba(255,93,143,.18);color:#ff5d8f;border:1px solid rgba(255,93,143,.5)}
+  .stage-bottom{width:min(90%,700px);margin-top:8px;text-align:center}
+  .stage-energy{height:16px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .stage-energy>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--yellow),var(--pink));transition:width .1s}
+  .stage-msg{margin-top:12px;font-size:clamp(15px,2.5vw,22px);color:var(--cyan);font-weight:800;min-height:1.5em}
+  .stage-recog{width:min(92%,760px);margin:10px auto 2px;text-align:center;font-size:clamp(14px,2.2vw,19px)}
+  .stage-recog .heard{color:#fff;opacity:.9;min-height:1.4em;word-break:break-all;line-height:1.5}
+  .stage-recog .cmp{margin-top:8px}
+  .stage-recog .cmp span{display:inline-block;padding:2px 4px;margin:2px;border-radius:6px;font-weight:800}
+  .stage-recog .ok{background:rgba(0,229,160,.22);color:#7dffc4}
+  .stage-recog .bad{background:rgba(255,60,172,.22);color:#ff9ccf;text-decoration:line-through}
+  .stage-recog .score{color:var(--yellow);font-weight:800;margin-top:8px}
+  .stage-recog .hint{color:var(--sub);font-size:13px}
+  .recog-status{width:min(92%,760px);margin:6px auto 0;text-align:center;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--cyan)}
+  .recog-status.ok{background:rgba(0,229,160,.18);color:#7dffc4}
+  .recog-status.err{background:rgba(255,60,172,.18);color:#ff9ccf}
+  .recog-status.warn{background:rgba(255,209,102,.16);color:var(--yellow)}
+  .srtest-box{width:min(92%,720px);margin-top:20px}
+  .srtest-heard{margin-top:16px;min-height:80px;padding:20px;border-radius:14px;background:rgba(0,0,0,.25);color:#fff;font-size:clamp(18px,3vw,26px);line-height:1.6;text-align:center;word-break:break-all}
+  .srtest-count{margin-top:12px;text-align:center;color:var(--yellow);font-weight:700}
+  .score-pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:95;pointer-events:none;text-align:center;opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+  .score-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .score-pop .grade{font-size:clamp(48px,12vw,110px);font-weight:900;letter-spacing:3px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+  .score-pop .pts{font-size:clamp(22px,5vw,40px);font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+  .score-pop .cmt{font-size:clamp(14px,2.5vw,20px);color:var(--cyan);font-weight:700;margin-top:6px}
+  .score-pop.g-perfect .grade{color:#ffd166;text-shadow:0 0 34px rgba(255,209,102,.85),0 6px 30px rgba(0,0,0,.6)}
+  .score-pop.g-great .grade{color:#7dffc4;text-shadow:0 0 30px rgba(0,229,160,.8),0 6px 30px rgba(0,0,0,.6)}
+  .score-pop.g-good .grade{color:#00e5ff;text-shadow:0 0 30px rgba(0,229,255,.8),0 6px 30px rgba(0,0,0,.6)}
+  .score-pop.g-miss .grade{color:#ff5d8f;text-shadow:0 0 30px rgba(255,60,172,.7),0 6px 30px rgba(0,0,0,.6)}
+  .score-bar{width:min(90%,520px);height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:12px auto 0}
+  .score-bar>div{height:100%;width:0;border-radius:99px;transition:width .4s}
+  .score-log{width:min(92%,700px);margin:14px auto 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .stage-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+  /* 自由练习舞台：更干净，字更大 */
+  .stage-overlay.fs #recogStatus,.stage-overlay.fs #stageRecog{display:none}
+  .stage-overlay.fs .stage-top{font-size:clamp(18px,3.4vw,30px);margin-bottom:4px}
+  .stage-overlay.fs .stage-bigtext{max-height:54vh;overflow-y:auto;scrollbar-width:thin}
+  body.fs-mode .score-pop{top:76%}
+  body.fs-mode .score-pop .grade{font-size:clamp(32px,7vw,60px)}
+  body.fs-mode .score-pop .pts{font-size:clamp(18px,3.4vw,26px)}
+  .diag{margin-top:16px;display:none;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13px;line-height:1.9}
+  .diag h4{color:var(--yellow);font-size:15px;margin-bottom:8px}
+  .diag .ok{color:var(--green)} .diag .bad{color:#ff7b8a} .diag .tip{color:var(--cyan)}
+  .diag code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px;font-size:12px}
+  footer{text-align:center;color:#6f6a8a;font-size:12px;margin-top:24px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:99;
+    background:#241b3d;border:1px solid var(--line);color:var(--txt);padding:11px 20px;
+    border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.5)
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:560px){
+    .app{padding:20px 12px 40px}.stage{padding:16px}
+    .buttons button{padding:10px 12px;font-size:13px}
+    button.main{font-size:16px;padding:13px 24px}
+  }
+
+  /* ---------- 朗读反馈与动效增强 ---------- */
+  @keyframes lineIn{from{opacity:0;transform:translateY(10px) translateX(4px)}to{opacity:1;transform:translateY(0) translateX(4px)}}
+  @keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+  .stage-overlay.shake{animation:shakeX .45s ease}
+
+  .stage-energy{height:18px;box-shadow:0 0 14px rgba(0,229,255,.18) inset}
+  .stage-energy>div{box-shadow:0 0 12px rgba(255,209,102,.55)}
+  .stage-energy.hot>div{box-shadow:0 0 18px rgba(255,60,172,.7)}
+
+  .score-pop.show{animation:popIn .4s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes popIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .score-pop.g-perfect .grade{animation:gradeGlow 1s ease-in-out infinite alternate}
+  @keyframes gradeGlow{from{text-shadow:0 0 24px rgba(255,209,102,.7),0 6px 30px rgba(0,0,0,.6)}to{text-shadow:0 0 46px rgba(255,209,102,1),0 6px 30px rgba(0,0,0,.6)}}
+
+  .fx-layer{position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden}
+  .fx-particle{position:absolute;left:50%;top:38%;width:12px;height:12px;border-radius:50%;opacity:0;will-change:transform,opacity}
+  .fx-particle.star{width:9px;height:9px;border-radius:2px;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+  @keyframes particleFly{
+    0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0deg)}
+    12%{opacity:1}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--rot))}
+  }
+  .fx-particle{animation:particleFly 1.25s ease-out forwards}
+
+  /* ============ 主题背景换肤 ============ */
+  body[data-theme="campus"]{--bg1:#0c1410;--bg2:#080f0a;--glow1:rgba(74,222,128,.20);--glow2:rgba(255,209,102,.12);--particle:#86efac}
+  body[data-theme="autumn"]{--bg1:#170f07;--bg2:#0e0a05;--glow1:rgba(255,159,67,.24);--glow2:rgba(255,209,102,.15);--particle:#fbbf24}
+  body[data-theme="fairy"]{--bg1:#130e1d;--bg2:#0b0a14;--glow1:rgba(167,139,250,.25);--glow2:rgba(244,114,182,.16);--particle:#d8b4fe}
+  body[data-theme="predict"]{--bg1:#0a121c;--bg2:#070d13;--glow1:rgba(56,189,248,.21);--glow2:rgba(96,165,250,.14);--particle:#7dd3fc}
+  body[data-theme="landscape"]{--bg1:#0a1518;--bg2:#070f10;--glow1:rgba(45,212,191,.21);--glow2:rgba(59,130,246,.14);--particle:#5eead4}
+  body[data-theme="nature"]{--bg1:#0b140f;--bg2:#070f0b;--glow1:rgba(34,197,94,.21);--glow2:rgba(20,184,166,.12);--particle:#4ade80}
+  body[data-theme="ink"]{--bg1:#101116;--bg2:#0a0b0f;--glow1:rgba(148,163,184,.15);--glow2:rgba(255,255,255,.05);--particle:#cbd5e1}
+  body[data-theme="scroll"]{--bg1:#16110a;--bg2:#0e0c06;--glow1:rgba(217,167,90,.19);--glow2:rgba(180,140,90,.12);--particle:#d9a75a}
+
+  /* 模式氛围：先听最静 / 跟读明亮 / 静音压暗 / 自由背诵极简 */
+  body[data-mode="continuous"]{--glowOp:.55}
+  body[data-mode="follow"]{--glowOp:1}
+  body[data-mode="silent"]{--glowOp:.4}
+  body[data-mode="freestyle"]{--glowOp:.3}
+  body[data-mode="silent"] .stage{backdrop-filter:blur(6px);background:rgba(0,0,0,.5)}
+  body[data-mode="freestyle"] .stage{background:rgba(0,0,0,.42)}
+
+  /* Canvas 动态背景层 */
+  #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;width:100vw;height:100vh}
+  body.light #bgCanvas{opacity:.55}
+
+  /* 状态高光层：PERFECT 暖光 / MISS 压暗 */
+  #stateGlow{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s ease}
+  #stateGlow.warm{background:radial-gradient(circle at 50% 38%,rgba(255,209,102,.22),transparent 60%)}
+  #stateGlow.dim{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.34),transparent 70%)}
+
+  /* 护眼浅色模式 */
+  body.light{--bg1:#f6f2e9;--bg2:#ece4d3;--card:rgba(255,255,255,.7);--line:rgba(60,50,30,.12);--txt:#26221a;--sub:#61584a;--glowOp:.7}
+  body.light::before{background:var(--glow1);filter:blur(80px)}
+  body.light .stage{background:var(--card);border-color:var(--line);box-shadow:0 12px 34px rgba(90,70,30,.12)}
+  /* 护眼浅色模式 · 覆盖互动舞台（.stage-overlay 与 .stage 是两套，之前只改了 .stage 导致舞台失效） */
+  body.light .stage-overlay{background:radial-gradient(ellipse at 50% 40%,#fffdf7 0%,#efe7d6 100%)}
+  body.light .stage-top{color:#8c3b2e;text-shadow:none}
+  body.light .stage-bigtext{background:rgba(255,255,255,.86);border-color:rgba(140,59,46,.35);color:#26221a;text-shadow:none}
+  body.light .stage-bigtext .fill{color:#8c3b2e;background:rgba(140,59,46,.12);text-shadow:none}
+  body.light .stage-bigtext .blank{color:rgba(140,59,46,.5);border-bottom-color:#8c3b2e}
+  body.light .stage-bigtext .blank.on{color:#8c3b2e;background:rgba(140,59,46,.16);text-shadow:none}
+  body.light .stage-context{color:rgba(38,34,26,.6)}
+  body.light .stage-fontbar{background:rgba(255,255,255,.8);border-color:rgba(140,59,46,.3)}
+  body.light .stage-fontbar button{color:#8c3b2e}
+  body.light .stage-fontbar span{color:#26221a}
+  body.light .recog-status{background:rgba(140,59,46,.08);color:#8c3b2e}
+  body.light .stage-recog .heard{color:#26221a}
+  body.light .stage-msg{color:#8c3b2e}
+  body.light .stage-score-badge.g-perfect{background:rgba(176,138,62,.16);color:#8a6a1f;border-color:rgba(176,138,62,.5)}
+  body.light .stage-score-badge.g-great{background:rgba(43,140,90,.14);color:#247a4f;border-color:rgba(43,140,90,.45)}
+  body.light .stage-score-badge.g-good{background:rgba(40,110,150,.14);color:#216a90;border-color:rgba(40,110,150,.45)}
+  body.light .stage-score-badge.g-miss{background:rgba(180,60,90,.14);color:#a33552;border-color:rgba(180,60,90,.45)}
+
+  body.light .line.dim{opacity:.55}
+  body.light .stage-bigtext{background:rgba(255,255,255,.6);border-color:rgba(150,120,60,.35);color:#26221a}
+  body.light .lyrics{scrollbar-color:rgba(90,70,30,.25) transparent}
+  body.light h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#26221a}
+  body.light .kicker{color:#7a6a3a}
+  body.light .order-hint b{color:#5a6b3a;background:rgba(90,110,50,.10);border-color:rgba(90,110,50,.3)}
+  body.light .badge{background:rgba(0,0,0,.05);color:#5c564a;border-color:rgba(60,50,30,.15)}
+</style>
+</head>
+<body>
+<div id="stateGlow"></div>
+<canvas id="bgCanvas"></canvas>
+
+<div class="app">
+  <header>
+    <div class="kicker">MC 语文 · 领读 · 跟读 · 挖空背诵</div>
+    <h1>九年级必背古诗文 · 背诵闯关</h1>
+    <div class="desc">部编版九年级上、下册 · 全部背诵篇目（40 篇） <span class="piece-unit" id="pieceUnit"></span></div>
+    <div class="desc piece-title" id="pieceTitle"></div>
+    <div class="order-hint" id="orderHint"><b>① 先听一遍</b><i>→</i><b>② 领读跟读</b><i>→</i><b>③ 静音跟读</b><i>→</i><b>④ 自由背诵</b></div>
+    <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="controls">
+    <div class="field">
+      <label>练习模式（按 ① → ④ 的顺序来）</label>
+      <select id="mode">
+        <option value="continuous">① 第一步 · 先听一遍</option>
+        <option value="follow" selected>② 第二步 · 领读跟读</option>
+        <option value="silent">③ 第三步 · 静音跟读</option>
+        <option value="freestyle">④ 第四步 · 自由背诵</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>跟读粒度（一次读多少）</label>
+      <select id="granularity">
+        <option value="short">① 短句 · 一次一小句</option>
+        <option value="sentence">② 整句 · 一次一整句</option>
+        <option value="pair">③ 两句 · 一次读两句</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>舞台提词（由易到难）</label>
+      <select id="hintMode">
+        <option value="full">① 全部显示</option>
+        <option value="trunk">② 挖主干</option>
+        <option value="blank">③ 挖主干+修饰</option>
+        <option value="outline">④ 只留横线</option>
+      </select>
+    </div>
+    <div class="field field-wide">
+      <label>背诵内容（篇目）</label>
+      <select id="scope"></select>
+    </div>
+    <details class="toc" id="tocPanel">
+      <summary>📖 按教材目录查看 · 部编版九年级上下册</summary>
+      <div class="toc-body" id="tocBody"></div>
+    </details>
+    <div class="field">
+      <label>朗读声音</label>
+      <select id="voice">
+        <option value="1">晓晓 · 明亮女声</option>
+        <option value="2">云健 · 浑厚男声</option>
+        <option value="4" selected>云扬 · 沉稳男声（默认）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>领读语速 <b id="rateVal">1.00×</b></label>
+      <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="1">
+    </div>
+    <div class="field">
+      <label>跟读留白 <b id="gapVal">自动 · 按字数</b></label>
+      <input type="range" id="gap" min="0" max="20000" step="500" value="3000" disabled>
+      <label class="check" style="margin-top:6px"><input type="checkbox" id="gapAuto" checked> 自动：字多留久一点，字少留短一点</label>
+    </div>
+    <div class="field">
+      <label>伴奏音量 <b id="volVal">60%</b></label>
+      <input type="range" id="vol" min="0" max="100" step="1" value="60">
+    </div>
+    <div class="field">
+      <label>伴奏风格</label>
+      <select id="style">
+        <option value="0">燃爆喊麦</option>
+        <option value="1">轻快弹跳</option>
+        <option value="2">中国风</option>
+        <option value="3">电子轰趴</option>
+        <option value="4">慵懒 Lo-fi</option>
+        <option value="5">开智小曲 · 温柔钢琴（背诵专用）</option>
+        <option value="7">音乐一 · 土豆未响应</option>
+        <option value="8" selected>音乐二 · 无他遐想（默认）</option>
+        <option value="6">自己上传音乐</option>
+      </select>
+      <div class="music-box" id="musicBox">
+        <div class="music-list" id="musicList"></div>
+        <label class="music-pick"><input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" multiple>🎵 添加音乐（可一次选几首）</label>
+        <div class="music-name" id="musicName">还没有音乐。支持 mp3 / m4a / wav，最多 5 首，点一下就能切换。音乐只存在你这台设备上，不会上传。</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>句内停顿 <b id="gap2Val">0.28 秒</b></label>
+      <input type="range" id="gap2" min="120" max="700" step="20" value="280">
+    </div>
+    <label class="check"><input type="checkbox" id="loop" checked> 读完自动循环（适合反复磨耳朵）</label>
+    <label class="check"><input type="checkbox" id="micWave" checked> 互动舞台 · 音浪：声音变成彩色波浪</label>
+    <label class="check"><input type="checkbox" id="micText" checked> 互动舞台 · 认字：实时显示我读出来的字</label>
+    <input type="checkbox" id="micfb" checked style="display:none">
+    <label class="check"><input type="checkbox" id="stageText" checked> 舞台显示大字提示：把要读的这句放大（怕忘词就看一眼）</label>
+    <label class="check"><input type="checkbox" id="hintEnd" checked> 最后 1 秒揭晓整句：跟读快结束时显示完整答案</label>
+    <label class="check"><input type="checkbox" id="score" checked> K歌打分：每句读完给 PERFECT / MISS 和分数</label>
+    <label class="check"><input type="checkbox" id="playback"> 读完后回放我的声音（想听再勾，默认不回放）</label>
+    <label class="check"><input type="checkbox" id="fxToggle" checked> 背景动效：按篇目飘少量落叶 / 星光 / 雨雾（怕分心可关掉）</label>
+    <label class="check"><input type="checkbox" id="lightMode"> 护眼浅色模式（米白底 · 长时间背诵更柔和）</label>
+  </div>
+
+  <div class="stage">
+    <div class="badge" id="badge">准备就绪 · 点“开始喊麦”</div>
+    <div class="lyrics" id="lyrics"></div>
+    <div class="progress-wrap">
+      <div class="progress"><div id="bar"></div></div>
+      <div class="progress-label"><span id="ptext">第 0 / 11 句</span><span>跟着节奏，一句一句来</span></div>
+    </div>
+  </div>
+
+
+
+  <div class="micbox" id="micbox">
+    <span>🎤 你的音量</span>
+    <div class="meter"><div id="meterbar"></div></div>
+    <span id="micstat">等待跟读</span>
+  </div>
+
+  <div class="stage-overlay" id="stageOverlay">
+    <button class="stage-close" id="stagePause" style="left:22px;right:auto">⏸ 暂停</button>
+    <div class="stage-fontbar" id="stageFontBar">
+      <button type="button" id="fontMinus" title="字小一点">A−</button>
+      <span id="fontLabel">字号 100%</span>
+      <button type="button" id="fontPlus" title="字大一点">A＋</button>
+    </div>
+    <button class="stage-close" id="stageClose">跳过</button>
+    <div class="stage-top" id="stageTop">🎤 你的主场 · 现在轮到你！</div>
+    <div class="stage-context" id="stageCtxPrev"></div>
+    <div class="stage-bigtext" id="stageBigText"></div>
+    <div class="stage-context" id="stageCtxNext"></div>
+    <canvas id="waveCanvas"></canvas>
+    <div class="stage-score-badge" id="stageScoreBadge"></div>
+    <div class="recog-status" id="recogStatus">识别状态：等待开始</div>
+    <div class="stage-recog" id="stageRecog">
+      <div class="heard" id="recogHeard">（你一开口，这里就显示你读的字）</div>
+      <div class="cmp" id="recogCmp"></div>
+      <div class="score" id="recogScore"></div>
+    </div>
+    <div class="stage-bottom">
+      <div class="stage-energy"><div id="stageEnergyBar"></div></div>
+      <div class="stage-msg" id="stageMsg">喊出来！让波浪跟着你动～</div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button id="prev">⏮ 上一句</button>
+    <button class="main" id="play">▶ 开始喊麦</button>
+    <button id="next">⏭ 下一句</button>
+    <button id="replay">🔁 重播本句</button>
+    <button id="micTest">🎤 检测麦克风</button>
+    <button id="srTest">🗣 测试语音转字</button>
+    <button id="scoreTest">⭐ 测试打分</button>
+  </div>
+
+  <div class="diag" id="diag">
+    <h4>🎤 麦克风自检结果</h4>
+    <div id="diagBody">检测中…</div>
+  </div>
+
+  <div class="stage-overlay" id="srTestOverlay">
+    <button class="stage-close" id="srTestClose">关闭</button>
+    <div class="stage-top">🗣 语音转字测试</div>
+    <div class="srtest-box">
+      <div class="recog-status" id="srTestStatus">识别状态：等待开始</div>
+      <div class="srtest-heard" id="srTestHeard">（说一句话，比如「风是大自然的音乐家」）</div>
+      <div class="srtest-count" id="srTestCount"></div>
+    </div>
+  </div>
+
+  <details class="tips">
+    <summary>读书不想张嘴？试试这个五步法（点开看）</summary>
+    <div class="tips-body">
+      <ol>
+        <li><b>第1遍 · 只听</b>：点“开始”，什么都不用做，先用耳朵记住节奏和句子。</li>
+        <li><b>第2遍 · 心里跟</b>：把模式切到“静音跟读”，嘴不动，脑子里跟着念，眼睛盯字。</li>
+        <li><b>第3遍 · 唇读</b>：只动嘴唇、不出声，像悄悄话。嘴巴偷偷练熟了，一点都不累。</li>
+        <li><b>第4遍 · 小声跟</b>：用“蚊子哼”的音量跟着喊麦，反正有伴奏盖着，不用怕被听见。</li>
+        <li><b>第5遍 · 大声喊</b>：这时候你已经会了，自然就张嘴了——喊麦本来就是玩着读。</li>
+        <li><b>第6遍 · 自由背诵</b>：模式切到“自由练习”，不领读了，句子只剩挖空的空格。自己背，想不起来就点一下空格偷看；背完点“背完了”，马上给你看整句答案。</li>
+        <li><b>想按教材目录找？</b>点上面的「📖 按教材目录查看」，8 个单元、26 课全部列出来，页码都对得上课本：<b>灰色的</b>是教材里没有背诵要求的课文，<b>彩色圆角按钮</b>点一下就直接切过去开始背。</li>
+        <li><b>古诗怎么挖空？</b>和课文一个逻辑：<b>②挖主干</b>只挖掉诗里的意象词（“石径斜”“枫林”这些），<b>③挖主干+修饰</b>再多挖一些修饰词，<b>④只留横线</b>就是全空只剩格子。每句留几个字当提示，孩子才背得动。</li>
+      </ol>
+      <div class="note">
+        为什么建议最后一定要出声？因为出声读会同时用到<b>眼睛、嘴巴、耳朵</b>三个通道，比只看不读记得牢得多。前几步不出声是给自己“热身”，不是偷懒，慢慢来就行。
+      </div>
+      <div class="note" style="border-left-color:var(--pink);background:rgba(255,60,172,.07)">
+        <b>戴耳机听不到自己的声音？</b>这很正常，耳机把空气传导的声音挡住了。摘下一只耳朵，或者用手捂住没戴耳机的那只耳朵，马上就能听见自己。也可以勾选上面的“读完后回放我的声音”，读完自动放给你听。记住：自己听自己总是偏小的，别人听到的比你以为的响亮得多。
+      </div>
+      <div class="note" style="border-left-color:var(--yellow);background:rgba(255,209,102,.07)">
+        <b>🎵 关于“开智小曲”：</b>原曲《We Never》(Hi Noise) 有版权，网页里不能直接内置原版录音。这里做的是<b>同款节奏的现场合成版</b>——111 BPM、温柔钢琴分解和弦 + 弦乐铺底 + 轻鼓点，气质接近，可以一直循环，也不占流量。<br><br><b>音乐 1 / 音乐 2 是从哪来的：</b>这两首是家长上传的音频，已压缩成 80kbps 放进网页，小朋友打开链接就能听，不用自己传。版权归原作者，仅供孩子背课文当背景用，请不要外传或商用。<br><br><b>想换自己的歌？</b>在“伴奏风格”里选 <b>自己上传音乐</b>，可以一次选好几首（最多 5 首），点歌名就能切换，点 × 删除。音乐只存在你这台设备上（浏览器本地），不会上传到任何服务器，下次打开还会自动记住。
+      </div>
+    </div>
+  </details>
+
+  <footer>40 篇必背古诗文 · 四步背诵法 · 三级挖空 · 音浪跟读 · K歌打分 · 8 种伴奏 · 3 种精选朗读音色 · 朗读已统一响度归一化（声音更稳更响）</footer>
+</div>
+<div class="score-pop" id="scorePop">
+  <div class="grade" id="scoreGrade">PERFECT</div>
+  <div class="pts" id="scorePts">100</div>
+  <div class="cmt" id="scoreCmt"></div>
+  <div class="score-bar"><div id="scoreBarFill"></div></div>
+</div>
+<div class="score-log" id="scoreLog"></div>
+<audio id="tts" preload="auto"></audio>
+<audio id="bgm" loop preload="auto"></audio>
+<div class="toast" id="toast"></div>
+
+
+<script>
+/* -*- coding: utf-8 -*- 九年级必背古诗文 40 篇（数据由生成脚本产出）
+   九年级必背古诗文 · 背诵内容数据（由 pieces.py 自动生成，请勿手改）
+   每篇：id/group/unit/title/author/kind/lines/g2/g3/b2/b3/gran/adir/aoff/intro/segs/prelude
+   b2 = ②档「挖主干」挖掉的词组；b3 = ③档「挖主干+修饰」挖掉的词组
+   prelude = 开篇领读的标题句（对应音频第 0 行）
+   TOC = 部编版九年级上下册背诵篇目（供按目录导览）
+*/
+const PIECES = [
+ {
+  "id": "j9_01",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 沁园春·雪",
+  "title": "《沁园春·雪》",
+  "author": "[现代 毛泽东]",
+  "kind": "poem",
+  "adir": "j9_01",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "北国风光，千里冰封，万里雪飘。",
+   "望长城内外，惟余莽莽；大河上下，顿失滔滔。",
+   "山舞银蛇，原驰蜡象，欲与天公试比高。",
+   "须晴日，看红装素裹，分外妖娆。",
+   "江山如此多娇，引无数英雄竞折腰。",
+   "惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。",
+   "一代天骄，成吉思汗，只识弯弓射大雕。",
+   "俱往矣，数风流人物，还看今朝。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "b2": [
+   [
+    "国风光",
+    "冰封",
+    "雪飘"
+   ],
+   [
+    "城",
+    "余莽莽",
+    "河",
+    "失滔滔"
+   ],
+   [
+    "舞银蛇",
+    "驰蜡象",
+    "天公试"
+   ],
+   [
+    "晴",
+    "红装素裹",
+    "妖娆"
+   ],
+   [
+    "山如",
+    "娇",
+    "无",
+    "英雄竞折腰"
+   ],
+   [
+    "秦皇汉武",
+    "输文采",
+    "宗宋祖",
+    "逊风骚"
+   ],
+   [
+    "代天骄",
+    "吉思汗",
+    "识弯弓射",
+    "雕"
+   ],
+   [
+    "往",
+    "风流人物",
+    "看"
+   ]
+  ],
+  "b3": [
+   [
+    "国风光",
+    "里冰封",
+    "里雪飘"
+   ],
+   [
+    "长城内外",
+    "余莽莽",
+    "河上下",
+    "失滔滔"
+   ],
+   [
+    "舞银蛇",
+    "驰蜡象",
+    "天公试",
+    "高"
+   ],
+   [
+    "晴日",
+    "红装素裹",
+    "外妖娆"
+   ],
+   [
+    "山如",
+    "多娇",
+    "无数英雄竞折腰"
+   ],
+   [
+    "秦皇汉武",
+    "输文采",
+    "宗宋祖",
+    "逊风骚"
+   ],
+   [
+    "代天骄",
+    "吉思汗",
+    "识弯弓射大雕"
+   ],
+   [
+    "往",
+    "风流人物",
+    "看今朝"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《沁园春·雪》。现代毛泽东。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_02",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 我爱这土地",
+  "title": "《我爱这土地》",
+  "author": "[现代 艾青]",
+  "kind": "prose",
+  "adir": "j9_02",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "假如我是一只鸟，",
+   "我也应该用嘶哑的喉咙歌唱：",
+   "这被暴风雨所打击着的土地，",
+   "这永远汹涌着我们的悲愤的河流，",
+   "这无止息地吹刮着的激怒的风，",
+   "和那来自林间的无比温柔的黎明……",
+   "然后我死了，",
+   "连羽毛也腐烂在土地里面。",
+   "为什么我的眼里常含泪水？",
+   "因为我对这土地爱得深沉……"
+  ],
+  "g2": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  ],
+  "b2": [
+   [
+    "如",
+    "鸟"
+   ],
+   [
+    "应该用嘶哑的喉咙歌唱"
+   ],
+   [
+    "暴风雨",
+    "打击着的土地"
+   ],
+   [
+    "永",
+    "汹涌着",
+    "们的悲愤的河流"
+   ],
+   [
+    "无止息地吹刮着的激怒的风"
+   ],
+   [
+    "那来",
+    "林",
+    "的无",
+    "温柔的黎明"
+   ],
+   [
+    "死了"
+   ],
+   [
+    "羽毛",
+    "腐烂",
+    "土地",
+    "面"
+   ],
+   [
+    "什么",
+    "的眼",
+    "常含泪水"
+   ],
+   [
+    "这土地爱得",
+    "沉"
+   ]
+  ],
+  "b3": [
+   [
+    "如",
+    "一只鸟"
+   ],
+   [
+    "应该用嘶哑的喉咙歌唱"
+   ],
+   [
+    "暴风雨",
+    "打击着的土地"
+   ],
+   [
+    "永远汹涌着",
+    "们的悲愤的河流"
+   ],
+   [
+    "无止息地吹刮着的激怒的风"
+   ],
+   [
+    "那来",
+    "林间的无",
+    "温柔的黎明"
+   ],
+   [
+    "后",
+    "死了"
+   ],
+   [
+    "羽毛",
+    "腐烂",
+    "土地里面"
+   ],
+   [
+    "什么",
+    "的眼里常含泪水"
+   ],
+   [
+    "这土地爱得深沉"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《我爱这土地》。现代艾青。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_03",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 乡愁",
+  "title": "《乡愁》",
+  "author": "[现代 余光中]",
+  "kind": "prose",
+  "adir": "j9_03",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "小时候，",
+   "乡愁是一枚小小的邮票，",
+   "我在这头，",
+   "母亲在那头。",
+   "长大后，",
+   "乡愁是一张窄窄的船票，",
+   "我在这头，",
+   "新娘在那头。",
+   "后来啊，",
+   "乡愁是一方矮矮的坟墓，",
+   "我在外头，",
+   "母亲在里头。",
+   "而现在，",
+   "乡愁是一湾浅浅的海峡，",
+   "我在这头，",
+   "大陆在那头。"
+  ],
+  "g2": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11
+   ],
+   [
+    12,
+    13,
+    14
+   ],
+   [
+    15
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "b2": [
+   [
+    "候"
+   ],
+   [
+    "愁",
+    "的邮票"
+   ],
+   [
+    "这"
+   ],
+   [
+    "亲",
+    "那"
+   ],
+   [],
+   [
+    "愁",
+    "窄窄的船票"
+   ],
+   [
+    "这"
+   ],
+   [
+    "娘",
+    "那"
+   ],
+   [
+    "来啊"
+   ],
+   [
+    "愁",
+    "矮矮的坟墓"
+   ],
+   [],
+   [
+    "亲"
+   ],
+   [
+    "现"
+   ],
+   [
+    "愁",
+    "湾",
+    "的海峡"
+   ],
+   [
+    "这"
+   ],
+   [
+    "陆",
+    "那"
+   ]
+  ],
+  "b3": [
+   [
+    "时候"
+   ],
+   [
+    "愁",
+    "一枚小小的邮票"
+   ],
+   [
+    "这头"
+   ],
+   [
+    "亲",
+    "那头"
+   ],
+   [
+    "大后"
+   ],
+   [
+    "愁",
+    "一张窄窄的船票"
+   ],
+   [
+    "这头"
+   ],
+   [
+    "娘",
+    "那头"
+   ],
+   [
+    "来啊"
+   ],
+   [
+    "愁",
+    "一",
+    "矮矮的坟墓"
+   ],
+   [
+    "外头"
+   ],
+   [
+    "亲",
+    "里头"
+   ],
+   [
+    "现"
+   ],
+   [
+    "愁",
+    "一湾浅浅的海峡"
+   ],
+   [
+    "这头"
+   ],
+   [
+    "陆",
+    "那头"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《乡愁》。现代余光中。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_04",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 岳阳楼记",
+  "title": "《岳阳楼记》",
+  "author": "[宋 范仲淹]",
+  "kind": "wenyan",
+  "adir": "j9_04",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "庆历四年春，滕子京谪守巴陵郡。越明年，政通人和，百废具兴，乃重修岳阳楼，增其旧制，刻唐贤今人诗赋于其上，属予作文以记之。",
+   "予观夫巴陵胜状，在洞庭一湖。衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千，此则岳阳楼之大观也，前人之述备矣。然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？",
+   "若夫淫雨霏霏，连月不开，阴风怒号，浊浪排空，日星隐曜，山岳潜形，商旅不行，樯倾楫摧，薄暮冥冥，虎啸猿啼。登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。",
+   "至若春和景明，波澜不惊，上下天光，一碧万顷，沙鸥翔集，锦鳞游泳，岸芷汀兰，郁郁青青。而或长烟一空，皓月千里，浮光跃金，静影沉璧，渔歌互答，此乐何极！登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。",
+   "嗟夫！予尝求古仁人之心，或异二者之为，何哉？不以物喜，不以己悲，居庙堂之高则忧其民，处江湖之远则忧其君。是进亦忧，退亦忧。然则何时而乐耶？其必曰“先天下之忧而忧，后天下之乐而乐”乎！噫！微斯人，吾谁与归？时六年九月十五日。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "b2": [
+   [
+    "历",
+    "子京谪守巴陵郡",
+    "明",
+    "通人和",
+    "废具兴",
+    "修岳阳楼",
+    "制",
+    "唐贤",
+    "人诗赋",
+    "予作文",
+    "记"
+   ],
+   [
+    "观",
+    "巴陵胜状",
+    "洞庭",
+    "湖",
+    "山",
+    "江",
+    "浩汤汤",
+    "无",
+    "涯",
+    "晖",
+    "阴",
+    "象",
+    "岳阳楼",
+    "观",
+    "人",
+    "述备",
+    "通巫峡",
+    "潇湘",
+    "客骚人",
+    "会",
+    "物",
+    "情",
+    "无异"
+   ],
+   [
+    "淫雨霏霏",
+    "开",
+    "风怒号",
+    "浪排",
+    "星隐曜",
+    "岳潜形",
+    "旅",
+    "行",
+    "倾楫摧",
+    "冥冥",
+    "啸猿啼",
+    "楼",
+    "有去国怀乡",
+    "谗畏讥",
+    "目萧然",
+    "悲"
+   ],
+   [
+    "和景明",
+    "澜",
+    "惊",
+    "天光",
+    "碧",
+    "鸥翔集",
+    "鳞游泳",
+    "芷汀兰",
+    "郁青青",
+    "烟",
+    "光跃金",
+    "影沉璧",
+    "歌",
+    "答",
+    "乐",
+    "楼",
+    "有心旷神怡",
+    "辱偕忘",
+    "酒临风",
+    "喜洋洋"
+   ],
+   [
+    "尝求",
+    "仁人",
+    "心",
+    "异",
+    "物喜",
+    "己悲",
+    "庙堂",
+    "忧",
+    "民",
+    "江湖",
+    "忧",
+    "君",
+    "进",
+    "忧",
+    "忧",
+    "乐",
+    "必曰",
+    "天",
+    "忧",
+    "忧",
+    "天",
+    "乐",
+    "乐",
+    "人",
+    "归"
+   ]
+  ],
+  "b3": [
+   [
+    "历四年春",
+    "子京谪守巴陵郡",
+    "明年",
+    "通人和",
+    "废具兴",
+    "重修岳阳楼",
+    "旧制",
+    "唐贤今人诗赋",
+    "上",
+    "予作文",
+    "记"
+   ],
+   [
+    "观",
+    "巴陵胜状",
+    "洞庭一湖",
+    "远山",
+    "长江",
+    "浩汤汤",
+    "无际涯",
+    "晖夕阴",
+    "象万千",
+    "岳阳楼",
+    "大观",
+    "人",
+    "述备",
+    "北通巫峡",
+    "极潇湘",
+    "客骚人",
+    "会",
+    "物",
+    "情",
+    "无异"
+   ],
+   [
+    "淫雨霏霏",
+    "月",
+    "开",
+    "风怒号",
+    "浪排",
+    "星隐曜",
+    "岳潜形",
+    "旅",
+    "行",
+    "倾楫摧",
+    "暮冥冥",
+    "啸猿啼",
+    "楼",
+    "有去国怀乡",
+    "谗畏讥",
+    "目萧然",
+    "极",
+    "悲"
+   ],
+   [
+    "春和景明",
+    "澜",
+    "惊",
+    "下天光",
+    "碧万顷",
+    "鸥翔集",
+    "鳞游泳",
+    "芷汀兰",
+    "郁青青",
+    "长烟一",
+    "月千里",
+    "光跃金",
+    "影沉璧",
+    "歌互答",
+    "乐",
+    "极",
+    "楼",
+    "有心旷神怡",
+    "辱偕忘",
+    "酒临风",
+    "喜洋洋"
+   ],
+   [
+    "尝求古仁人",
+    "心",
+    "异二",
+    "物喜",
+    "己悲",
+    "庙堂",
+    "高",
+    "忧",
+    "民",
+    "江湖",
+    "远",
+    "忧",
+    "君",
+    "进",
+    "忧",
+    "忧",
+    "时",
+    "乐",
+    "必曰",
+    "天下",
+    "忧",
+    "忧",
+    "天下",
+    "乐",
+    "乐",
+    "人",
+    "归",
+    "六年九月十五日"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《岳阳楼记》。宋范仲淹。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_05",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 醉翁亭记",
+  "title": "《醉翁亭记》",
+  "author": "[宋 欧阳修]",
+  "kind": "wenyan",
+  "adir": "j9_05",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "环滁皆山也。其西南诸峰，林壑尤美，望之蔚然而深秀者，琅琊也。山行六七里，渐闻水声潺潺，而泻出于两峰之间者，酿泉也。峰回路转，有亭翼然临于泉上者，醉翁亭也。作亭者谁？山之僧智仙也。名之者谁？太守自谓也。太守与客来饮于此，饮少辄醉，而年又最高，故自号曰醉翁也。醉翁之意不在酒，在乎山水之间也。山水之乐，得之心而寓之酒也。",
+   "若夫日出而林霏开，云归而岩穴暝，晦明变化者，山间之朝暮也。野芳发而幽香，佳木秀而繁阴，风霜高洁，水落而石出者，山间之四时也。朝而往，暮而归，四时之景不同，而乐亦无穷也。",
+   "至于负者歌于途，行者休于树，前者呼，后者应，伛偻提携，往来而不绝者，滁人游也。临溪而渔，溪深而鱼肥，酿泉为酒，泉香而酒洌，山肴野蔌，杂然而前陈者，太守宴也。宴酣之乐，非丝非竹，射者中，弈者胜，觥筹交错，起坐而喧哗者，众宾欢也。苍颜白发，颓然乎其间者，太守醉也。",
+   "已而夕阳在山，人影散乱，太守归而宾客从也。树林阴翳，鸣声上下，游人去而禽鸟乐也。然而禽鸟知山林之乐，而不知人之乐；人知从太守游而乐，而不知太守之乐其乐也。醉能同其乐，醒能述以文者，太守也。太守谓谁？庐陵欧阳修也。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "滁",
+    "山",
+    "峰",
+    "壑",
+    "美",
+    "蔚然",
+    "秀",
+    "琊",
+    "行",
+    "闻水声潺潺",
+    "泻出",
+    "峰",
+    "泉",
+    "回路转",
+    "亭翼然临",
+    "泉",
+    "翁亭",
+    "亭",
+    "僧智仙",
+    "守",
+    "谓",
+    "守",
+    "客来饮",
+    "辄醉",
+    "号曰醉翁",
+    "翁",
+    "意",
+    "酒",
+    "山水",
+    "水",
+    "乐",
+    "心",
+    "寓",
+    "酒"
+   ],
+   [
+    "出",
+    "林霏开",
+    "归",
+    "岩穴暝",
+    "明变化",
+    "芳发",
+    "幽香",
+    "木秀",
+    "繁阴",
+    "霜",
+    "洁",
+    "落",
+    "出",
+    "往",
+    "归",
+    "景",
+    "同",
+    "乐",
+    "无穷"
+   ],
+   [
+    "负",
+    "歌",
+    "途",
+    "休",
+    "树",
+    "呼",
+    "应",
+    "偻提携",
+    "来",
+    "绝",
+    "人游",
+    "溪",
+    "渔",
+    "鱼肥",
+    "泉",
+    "酒",
+    "香",
+    "酒洌",
+    "肴野蔌",
+    "然",
+    "陈",
+    "守宴",
+    "酣",
+    "乐",
+    "丝非竹",
+    "胜",
+    "筹交错",
+    "坐",
+    "喧哗",
+    "宾欢",
+    "颜白发",
+    "然",
+    "守醉"
+   ],
+   [
+    "阳",
+    "山",
+    "影散乱",
+    "守归",
+    "宾客",
+    "林阴翳",
+    "声",
+    "人去",
+    "禽鸟乐",
+    "禽鸟知山林",
+    "乐",
+    "知人",
+    "乐",
+    "知",
+    "守游",
+    "乐",
+    "知",
+    "守",
+    "乐",
+    "乐",
+    "能同",
+    "乐",
+    "能述",
+    "文",
+    "守",
+    "守谓",
+    "陵欧阳修"
+   ]
+  ],
+  "b3": [
+   [
+    "滁皆山",
+    "西南",
+    "峰",
+    "壑尤美",
+    "蔚然",
+    "深秀",
+    "琊",
+    "行六七里",
+    "闻水声潺潺",
+    "泻出",
+    "两峰",
+    "间",
+    "泉",
+    "回路转",
+    "亭翼然临",
+    "泉上",
+    "翁亭",
+    "亭",
+    "僧智仙",
+    "守",
+    "谓",
+    "守",
+    "客来饮",
+    "少辄醉",
+    "年",
+    "最高",
+    "号曰醉翁",
+    "翁",
+    "意",
+    "酒",
+    "山水",
+    "间",
+    "水",
+    "乐",
+    "心",
+    "寓",
+    "酒"
+   ],
+   [
+    "日出",
+    "林霏开",
+    "归",
+    "岩穴暝",
+    "明变化",
+    "间",
+    "朝暮",
+    "芳发",
+    "幽香",
+    "木秀",
+    "繁阴",
+    "霜高洁",
+    "落",
+    "石出",
+    "间",
+    "四时",
+    "往",
+    "归",
+    "时",
+    "景",
+    "同",
+    "乐",
+    "无穷"
+   ],
+   [
+    "负",
+    "歌",
+    "途",
+    "休",
+    "树",
+    "呼",
+    "应",
+    "偻提携",
+    "来",
+    "绝",
+    "人游",
+    "溪",
+    "渔",
+    "深",
+    "鱼肥",
+    "泉",
+    "酒",
+    "香",
+    "酒洌",
+    "肴野蔌",
+    "然",
+    "前陈",
+    "守宴",
+    "酣",
+    "乐",
+    "丝非竹",
+    "中",
+    "胜",
+    "筹交错",
+    "坐",
+    "喧哗",
+    "宾欢",
+    "颜白发",
+    "然",
+    "间",
+    "守醉"
+   ],
+   [
+    "夕阳",
+    "山",
+    "影散乱",
+    "守归",
+    "宾客",
+    "林阴翳",
+    "声上下",
+    "人去",
+    "禽鸟乐",
+    "禽鸟知山林",
+    "乐",
+    "知人",
+    "乐",
+    "知",
+    "太守游",
+    "乐",
+    "知太守",
+    "乐",
+    "乐",
+    "能同",
+    "乐",
+    "能述",
+    "文",
+    "守",
+    "守谓",
+    "陵欧阳修"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《醉翁亭记》。宋欧阳修。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_06",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 湖心亭看雪",
+  "title": "《湖心亭看雪》",
+  "author": "[明 张岱]",
+  "kind": "wenyan",
+  "adir": "j9_06",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "崇祯五年十二月，余住西湖。大雪三日，湖中人鸟声俱绝。是日更定矣，余拏一小舟，拥毳衣炉火，独往湖心亭看雪。雾凇沆砀，天与云与山与水，上下一白，湖上影子，惟长堤一痕、湖心亭一点、与余舟一芥、舟中人两三粒而已。",
+   "到亭上，有两人铺毡对坐，一童子烧酒炉正沸。见余大喜曰：“湖中焉得更有此人！”拉余同饮。余强饮三大白而别。问其姓氏，是金陵人，客此。及下船，舟子喃喃曰：“莫说相公痴，更有痴似相公者。”"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "祯",
+    "住",
+    "湖",
+    "雪",
+    "人鸟声",
+    "绝",
+    "定",
+    "拏",
+    "舟",
+    "毳衣炉火",
+    "往湖心亭看雪",
+    "凇沆砀",
+    "云",
+    "山",
+    "水",
+    "白",
+    "影子",
+    "堤",
+    "痕",
+    "心亭",
+    "点",
+    "余舟",
+    "芥",
+    "人",
+    "粒"
+   ],
+   [
+    "亭",
+    "人铺毡",
+    "坐",
+    "童子烧酒炉正沸",
+    "余",
+    "喜曰",
+    "得",
+    "有",
+    "人",
+    "余同饮",
+    "强饮",
+    "白",
+    "别",
+    "姓氏",
+    "金陵人",
+    "船",
+    "子喃喃曰",
+    "说",
+    "公痴",
+    "有痴似",
+    "公"
+   ]
+  ],
+  "b3": [
+   [
+    "祯五年十二月",
+    "住西湖",
+    "雪三日",
+    "中人鸟声俱绝",
+    "日更定",
+    "拏一小舟",
+    "毳衣炉火",
+    "往湖心亭看雪",
+    "凇沆砀",
+    "云",
+    "山",
+    "水",
+    "下一白",
+    "上影子",
+    "长堤一痕",
+    "心亭一点",
+    "余舟一芥",
+    "中人两三粒"
+   ],
+   [
+    "亭上",
+    "两人铺毡",
+    "坐",
+    "童子烧酒炉正沸",
+    "余大喜曰",
+    "中",
+    "得更有",
+    "人",
+    "余同饮",
+    "强饮三大白",
+    "别",
+    "姓氏",
+    "金陵人",
+    "下船",
+    "子喃喃曰",
+    "说相公痴",
+    "有痴似相公"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《湖心亭看雪》。明张岱。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_07",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 行路难（其一）",
+  "title": "《行路难（其一）》",
+  "author": "[唐 李白]",
+  "kind": "poem",
+  "adir": "j9_07",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "金樽清酒斗十千，玉盘珍羞直万钱。",
+   "停杯投箸不能食，拔剑四顾心茫然。",
+   "欲渡黄河冰塞川，将登太行雪满山。",
+   "闲来垂钓碧溪上，忽复乘舟梦日边。",
+   "行路难，行路难，多歧路，今安在？",
+   "长风破浪会有时，直挂云帆济沧海。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "b2": [
+   [
+    "清酒",
+    "盘珍羞直",
+    "钱"
+   ],
+   [
+    "投箸",
+    "能食",
+    "剑",
+    "顾心",
+    "然"
+   ],
+   [
+    "渡黄河冰塞川",
+    "登",
+    "行雪",
+    "山"
+   ],
+   [
+    "来垂钓碧溪",
+    "复乘舟梦"
+   ],
+   [
+    "路难",
+    "路难",
+    "歧路"
+   ],
+   [
+    "风破浪会有",
+    "挂云帆济沧海"
+   ]
+  ],
+  "b3": [
+   [
+    "樽清酒斗十千",
+    "盘珍羞直万钱"
+   ],
+   [
+    "杯投箸",
+    "能食",
+    "剑四顾心茫然"
+   ],
+   [
+    "渡黄河冰塞川",
+    "登太行雪满山"
+   ],
+   [
+    "来垂钓碧溪上",
+    "复乘舟梦日边"
+   ],
+   [
+    "路难",
+    "路难",
+    "歧路"
+   ],
+   [
+    "风破浪会有时",
+    "挂云帆济沧海"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《行路难（其一）》。唐李白。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_08",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 酬乐天扬州初逢席上见赠",
+  "title": "《酬乐天扬州初逢席上见赠》",
+  "author": "[唐 刘禹锡]",
+  "kind": "poem",
+  "adir": "j9_08",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "巴山楚水凄凉地，二十三年弃置身。",
+   "怀旧空吟闻笛赋，到乡翻似烂柯人。",
+   "沉舟侧畔千帆过，病树前头万木春。",
+   "今日听君歌一曲，暂凭杯酒长精神。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "山楚水凄凉地",
+    "弃置身"
+   ],
+   [
+    "吟闻笛赋",
+    "乡翻似烂柯人"
+   ],
+   [
+    "舟",
+    "帆过",
+    "树",
+    "木"
+   ],
+   [
+    "听君歌",
+    "凭",
+    "酒",
+    "精神"
+   ]
+  ],
+  "b3": [
+   [
+    "山楚水凄凉地",
+    "十三年弃置身"
+   ],
+   [
+    "旧",
+    "吟闻笛赋",
+    "乡翻似烂柯人"
+   ],
+   [
+    "舟侧畔千帆过",
+    "树前头万木春"
+   ],
+   [
+    "日听君歌一曲",
+    "凭杯酒长精神"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《酬乐天扬州初逢席上见赠》。唐刘禹锡。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_09",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 水调歌头",
+  "title": "《水调歌头》",
+  "author": "[宋 苏轼]",
+  "kind": "poem",
+  "adir": "j9_09",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。",
+   "明月几时有？把酒问青天。不知天上宫阙，今夕是何年。我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，何似在人间。",
+   "转朱阁，低绮户，照无眠。不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "b2": [
+   [
+    "辰",
+    "饮达",
+    "醉",
+    "篇",
+    "怀子"
+   ],
+   [
+    "有",
+    "酒问青天",
+    "知天",
+    "宫阙",
+    "欲乘风归去",
+    "恐琼楼玉宇",
+    "处",
+    "胜寒",
+    "舞弄清影",
+    "似",
+    "人"
+   ],
+   [
+    "朱阁",
+    "绮户",
+    "无眠",
+    "应有恨",
+    "事",
+    "别",
+    "圆",
+    "有悲欢离合",
+    "有阴晴圆缺",
+    "事",
+    "难",
+    "愿人",
+    "久",
+    "婵娟"
+   ]
+  ],
+  "b3": [
+   [
+    "辰中秋",
+    "饮达旦",
+    "醉",
+    "篇",
+    "怀子"
+   ],
+   [
+    "月几时有",
+    "酒问青天",
+    "知天上宫阙",
+    "夕",
+    "年",
+    "欲乘风归去",
+    "恐琼楼玉宇",
+    "处",
+    "胜寒",
+    "舞弄清影",
+    "似",
+    "人间"
+   ],
+   [
+    "朱阁",
+    "绮户",
+    "无眠",
+    "应有恨",
+    "事长",
+    "别时圆",
+    "有悲欢离合",
+    "有阴晴圆缺",
+    "事古难全",
+    "愿人长久",
+    "里共婵娟"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1
+  ],
+  "prelude": "《水调歌头》。宋苏轼。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_10",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 月夜忆舍弟",
+  "title": "《月夜忆舍弟》",
+  "author": "[唐 杜甫]",
+  "kind": "poem",
+  "adir": "j9_10",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "戍鼓断人行，边秋一雁声。",
+   "露从今夜白，月是故乡明。",
+   "有弟皆分散，无家问死生。",
+   "寄书长不达，况乃未休兵。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "鼓断人行",
+    "雁声"
+   ],
+   [
+    "白",
+    "乡明"
+   ],
+   [
+    "弟",
+    "分散",
+    "家问死生"
+   ],
+   [
+    "书",
+    "达",
+    "休兵"
+   ]
+  ],
+  "b3": [
+   [
+    "鼓断人行",
+    "秋一雁声"
+   ],
+   [
+    "今夜白",
+    "乡明"
+   ],
+   [
+    "弟皆分散",
+    "家问死生"
+   ],
+   [
+    "书长",
+    "达",
+    "休兵"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《月夜忆舍弟》。唐杜甫。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_11",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 长沙过贾谊宅",
+  "title": "《长沙过贾谊宅》",
+  "author": "[唐 刘长卿]",
+  "kind": "poem",
+  "adir": "j9_11",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "三年谪宦此栖迟，万古惟留楚客悲。",
+   "秋草独寻人去后，寒林空见日斜时。",
+   "汉文有道恩犹薄，湘水无情吊岂知？",
+   "寂寂江山摇落处，怜君何事到天涯！"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "谪宦",
+    "栖迟",
+    "留楚客悲"
+   ],
+   [
+    "草",
+    "寻人去",
+    "林",
+    "见",
+    "斜"
+   ],
+   [
+    "文有道恩",
+    "薄",
+    "水无情吊",
+    "知"
+   ],
+   [
+    "寂江山摇落处",
+    "君",
+    "事到天涯"
+   ]
+  ],
+  "b3": [
+   [
+    "年谪宦",
+    "栖迟",
+    "古",
+    "留楚客悲"
+   ],
+   [
+    "草独寻人去后",
+    "林",
+    "见日斜时"
+   ],
+   [
+    "文有道恩",
+    "薄",
+    "水无情吊",
+    "知"
+   ],
+   [
+    "寂江山摇落处",
+    "君",
+    "事到天涯"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《长沙过贾谊宅》。唐刘长卿。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_12",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 左迁至蓝关示侄孙湘",
+  "title": "《左迁至蓝关示侄孙湘》",
+  "author": "[唐 韩愈]",
+  "kind": "poem",
+  "adir": "j9_12",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "一封朝奏九重天，夕贬潮州路八千。",
+   "欲为圣明除弊事，肯将衰朽惜残年！",
+   "云横秦岭家何在？雪拥蓝关马不前。",
+   "知汝远来应有意，好收吾骨瘴江边。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "封",
+    "奏",
+    "天",
+    "贬潮州路"
+   ],
+   [
+    "圣明除弊事",
+    "衰朽惜残"
+   ],
+   [
+    "横秦岭家",
+    "拥蓝关马"
+   ],
+   [
+    "来应有意",
+    "收",
+    "骨瘴江"
+   ]
+  ],
+  "b3": [
+   [
+    "封朝奏九重天",
+    "贬潮州路八千"
+   ],
+   [
+    "圣明除弊事",
+    "衰朽惜残年"
+   ],
+   [
+    "横秦岭家",
+    "拥蓝关马",
+    "前"
+   ],
+   [
+    "远来应有意",
+    "收",
+    "骨瘴江边"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《左迁至蓝关示侄孙湘》。唐韩愈。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_13",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 商山早行",
+  "title": "《商山早行》",
+  "author": "[唐 温庭筠]",
+  "kind": "poem",
+  "adir": "j9_13",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "晨起动征铎，客行悲故乡。",
+   "鸡声茅店月，人迹板桥霜。",
+   "槲叶落山路，枳花明驿墙。",
+   "因思杜陵梦，凫雁满回塘。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "起动征铎",
+    "行悲",
+    "乡"
+   ],
+   [
+    "声茅店",
+    "迹板桥霜"
+   ],
+   [
+    "叶落山路",
+    "花明驿墙"
+   ],
+   [
+    "思杜陵梦",
+    "雁",
+    "回塘"
+   ]
+  ],
+  "b3": [
+   [
+    "起动征铎",
+    "行悲",
+    "乡"
+   ],
+   [
+    "声茅店月",
+    "迹板桥霜"
+   ],
+   [
+    "叶落山路",
+    "花明驿墙"
+   ],
+   [
+    "思杜陵梦",
+    "雁满回塘"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《商山早行》。唐温庭筠。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_14",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 咸阳城东楼",
+  "title": "《咸阳城东楼》",
+  "author": "[唐 许浑]",
+  "kind": "poem",
+  "adir": "j9_14",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "一上高城万里愁，蒹葭杨柳似汀洲。",
+   "溪云初起日沉阁，山雨欲来风满楼。",
+   "鸟下绿芜秦苑夕，蝉鸣黄叶汉宫秋。",
+   "行人莫问当年事，故国东来渭水流。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "城",
+    "愁",
+    "葭杨柳似汀洲"
+   ],
+   [
+    "云初起",
+    "沉阁",
+    "雨欲来风",
+    "楼"
+   ],
+   [
+    "绿芜秦苑",
+    "鸣黄叶汉宫"
+   ],
+   [
+    "人",
+    "问当",
+    "事",
+    "国",
+    "来渭水流"
+   ]
+  ],
+  "b3": [
+   [
+    "上高城万里愁",
+    "葭杨柳似汀洲"
+   ],
+   [
+    "云初起日沉阁",
+    "雨欲来风满楼"
+   ],
+   [
+    "下绿芜秦苑夕",
+    "鸣黄叶汉宫秋"
+   ],
+   [
+    "人",
+    "问当年事",
+    "国东来渭水流"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《咸阳城东楼》。唐许浑。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_15",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 无题",
+  "title": "《无题》",
+  "author": "[唐 李商隐]",
+  "kind": "poem",
+  "adir": "j9_15",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "相见时难别亦难，东风无力百花残。",
+   "春蚕到死丝方尽，蜡炬成灰泪始干。",
+   "晓镜但愁云鬓改，夜吟应觉月光寒。",
+   "蓬山此去无多路，青鸟殷勤为探看。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "见",
+    "难别",
+    "难",
+    "风无力",
+    "花残"
+   ],
+   [
+    "蚕到死丝",
+    "炬成灰泪",
+    "干"
+   ],
+   [
+    "镜",
+    "愁云鬓改",
+    "吟应觉",
+    "光寒"
+   ],
+   [
+    "山",
+    "去无",
+    "路",
+    "鸟殷勤",
+    "探看"
+   ]
+  ],
+  "b3": [
+   [
+    "见时难别",
+    "难",
+    "风无力百花残"
+   ],
+   [
+    "蚕到死丝",
+    "尽",
+    "炬成灰泪始干"
+   ],
+   [
+    "镜",
+    "愁云鬓改",
+    "吟应觉月光寒"
+   ],
+   [
+    "山",
+    "去无多路",
+    "鸟殷勤",
+    "探看"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《无题》。唐李商隐。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_16",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 行香子",
+  "title": "《行香子》",
+  "author": "[宋 秦观]",
+  "kind": "poem",
+  "adir": "j9_16",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "树绕村庄，水满陂塘。倚东风、豪兴徜徉。小园几许，收尽春光。有桃花红，李花白，菜花黄。",
+   "远远围墙，隐隐茅堂。飏青旗、流水桥旁。偶然乘兴，步过东冈。正莺儿啼，燕儿舞，蝶儿忙。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "绕村庄",
+    "陂塘",
+    "风",
+    "兴徜徉",
+    "园",
+    "许",
+    "光",
+    "桃花红",
+    "花白",
+    "花黄"
+   ],
+   [
+    "围墙",
+    "隐茅堂",
+    "青旗",
+    "水桥",
+    "然乘兴",
+    "过",
+    "冈",
+    "莺儿啼",
+    "儿舞",
+    "儿忙"
+   ]
+  ],
+  "b3": [
+   [
+    "绕村庄",
+    "满陂塘",
+    "东风",
+    "兴徜徉",
+    "园几许",
+    "尽春光",
+    "桃花红",
+    "花白",
+    "花黄"
+   ],
+   [
+    "远围墙",
+    "隐茅堂",
+    "青旗",
+    "水桥旁",
+    "然乘兴",
+    "过东冈",
+    "莺儿啼",
+    "儿舞",
+    "儿忙"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《行香子》。宋秦观。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_17",
+  "group": "九年级上册",
+  "unit": "九年级上册 · 丑奴儿·书博山道中壁",
+  "title": "《丑奴儿·书博山道中壁》",
+  "author": "[宋 辛弃疾]",
+  "kind": "poem",
+  "adir": "j9_17",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "少年不识愁滋味，爱上层楼。爱上层楼，为赋新词强说愁。",
+   "而今识尽愁滋味，欲说还休。欲说还休，却道天凉好个秋！"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "识愁滋味",
+    "楼",
+    "楼",
+    "赋",
+    "词强说愁"
+   ],
+   [
+    "识",
+    "愁滋味",
+    "说还休",
+    "说还休",
+    "道天凉好"
+   ]
+  ],
+  "b3": [
+   [
+    "年",
+    "识愁滋味",
+    "上层楼",
+    "上层楼",
+    "赋新词强说愁"
+   ],
+   [
+    "今识尽愁滋味",
+    "说还休",
+    "说还休",
+    "道天凉好个秋"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《丑奴儿·书博山道中壁》。宋辛弃疾。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_18",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 鱼我所欲也",
+  "title": "《鱼我所欲也》",
+  "author": "[先秦 《孟子》]",
+  "kind": "wenyan",
+  "adir": "j9_18",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "鱼，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍鱼而取熊掌者也。生，亦我所欲也；义，亦我所欲也。二者不可得兼，舍生而取义者也。生亦我所欲，所欲有甚于生者，故不为苟得也；死亦我所恶，所恶有甚于死者，故患有所不辟也。如使人之所欲莫甚于生，则凡可以得生者何不用也？使人之所恶莫甚于死者，则凡可以辟患者何不为也？由是则生而有不用也，由是则可以辟患而有不为也。是故所欲有甚于生者，所恶有甚于死者。非独贤者有是心也，人皆有之，贤者能勿丧耳。",
+   "一箪食，一豆羹，得之则生，弗得则死。呼尔而与之，行道之人弗受；蹴尔而与之，乞人不屑也。万钟则不辩礼义而受之，万钟于我何加焉！为宫室之美、妻妾之奉、所识穷乏者得我与？乡为身死而不受，今为宫室之美为之；乡为身死而不受，今为妻妾之奉为之；乡为身死而不受，今为所识穷乏者得我而为之：是亦不可以已乎？此之谓失其本心。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "欲",
+    "掌",
+    "欲",
+    "可得兼",
+    "鱼",
+    "取熊掌",
+    "欲",
+    "欲",
+    "可得兼",
+    "生",
+    "取义",
+    "欲",
+    "欲有",
+    "生",
+    "得",
+    "恶",
+    "恶有",
+    "死",
+    "患有",
+    "辟",
+    "人",
+    "欲",
+    "生",
+    "凡可",
+    "得生",
+    "用",
+    "人",
+    "恶",
+    "死",
+    "凡可",
+    "辟患",
+    "生",
+    "有",
+    "用",
+    "可",
+    "辟患",
+    "有",
+    "欲有",
+    "生",
+    "恶有",
+    "死",
+    "贤",
+    "有",
+    "心",
+    "有",
+    "能勿丧"
+   ],
+   [
+    "箪食",
+    "豆羹",
+    "生",
+    "得",
+    "死",
+    "道",
+    "人",
+    "受",
+    "人",
+    "屑",
+    "钟",
+    "辩礼义",
+    "受",
+    "钟",
+    "加",
+    "宫室",
+    "美",
+    "妾",
+    "奉",
+    "识穷乏",
+    "得",
+    "身死",
+    "受",
+    "宫室",
+    "美",
+    "身死",
+    "受",
+    "妻妾",
+    "奉",
+    "身死",
+    "受",
+    "识穷乏",
+    "得",
+    "可",
+    "谓失",
+    "本心"
+   ]
+  ],
+  "b3": [
+   [
+    "欲",
+    "掌",
+    "欲",
+    "可得兼",
+    "鱼",
+    "取熊掌",
+    "欲",
+    "欲",
+    "可得兼",
+    "生",
+    "取义",
+    "欲",
+    "欲有甚",
+    "生",
+    "得",
+    "恶",
+    "恶有甚",
+    "死",
+    "患有",
+    "辟",
+    "人",
+    "欲",
+    "甚",
+    "生",
+    "凡可",
+    "得生",
+    "用",
+    "人",
+    "恶",
+    "甚",
+    "死",
+    "凡可",
+    "辟患",
+    "生",
+    "有",
+    "用",
+    "可",
+    "辟患",
+    "有",
+    "欲有甚",
+    "生",
+    "恶有甚",
+    "死",
+    "独贤",
+    "有",
+    "心",
+    "皆有",
+    "能勿丧"
+   ],
+   [
+    "箪食",
+    "豆羹",
+    "生",
+    "得",
+    "死",
+    "道",
+    "人",
+    "受",
+    "人",
+    "屑",
+    "钟",
+    "辩礼义",
+    "受",
+    "钟",
+    "加",
+    "宫室",
+    "美",
+    "妾",
+    "奉",
+    "识穷乏",
+    "得",
+    "身死",
+    "受",
+    "宫室",
+    "美",
+    "身死",
+    "受",
+    "妻妾",
+    "奉",
+    "身死",
+    "受",
+    "识穷乏",
+    "得",
+    "可",
+    "谓失",
+    "本心"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《鱼我所欲也》。先秦《孟子》。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_19",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 唐雎不辱使命",
+  "title": "《唐雎不辱使命》",
+  "author": "[西汉 《战国策》]",
+  "kind": "wenyan",
+  "adir": "j9_19",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "秦王使人谓安陵君曰：“寡人欲以五百里之地易安陵，安陵君其许寡人！”安陵君曰：“大王加惠，以大易小，甚善；虽然，受地于先王，愿终守之，弗敢易！”秦王不说。安陵君因使唐雎使于秦。",
+   "秦王谓唐雎曰：“寡人以五百里之地易安陵，安陵君不听寡人，何也？且秦灭韩亡魏，而君以五十里之地存者，以君为长者，故不错意也。今吾以十倍之地，请广于君，而君逆寡人者，轻寡人与？”唐雎对曰：“否，非若是也。安陵君受地于先王而守之，虽千里不敢易也，岂直五百里哉？”",
+   "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”秦王曰：“天子之怒，伏尸百万，流血千里。”唐雎曰：“大王尝闻布衣之怒乎？”秦王曰：“布衣之怒，亦免冠徒跣，以头抢地尔。”唐雎曰：“此庸夫之怒也，非士之怒也。夫专诸之刺王僚也，彗星袭月；聂政之刺韩傀也，白虹贯日；要离之刺庆忌也，仓鹰击于殿上。此三子者，皆布衣之士也，怀怒未发，休祲降于天，与臣而将四矣。若士必怒，伏尸二人，流血五步，天下缟素，今日是也。”挺剑而起。",
+   "秦王色挠，长跪而谢之曰：“先生坐！何至于此！寡人谕矣：夫韩、魏灭亡，而安陵以五十里之地存者，徒以有先生也。”"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "王",
+    "人谓",
+    "陵君曰",
+    "人欲",
+    "地易",
+    "陵",
+    "陵君",
+    "许寡人",
+    "陵君曰",
+    "王加惠",
+    "易",
+    "善",
+    "然",
+    "地",
+    "先王",
+    "守",
+    "敢易",
+    "王",
+    "说",
+    "陵君",
+    "唐雎",
+    "秦"
+   ],
+   [
+    "王谓唐雎曰",
+    "人",
+    "地易",
+    "陵",
+    "陵君",
+    "听寡人",
+    "秦灭韩亡魏",
+    "君",
+    "地存",
+    "君",
+    "错意",
+    "倍",
+    "地",
+    "广",
+    "君",
+    "君逆寡人",
+    "寡人",
+    "雎",
+    "曰",
+    "陵君受地",
+    "先王",
+    "守",
+    "敢易",
+    "直"
+   ],
+   [
+    "王怫然怒",
+    "唐雎曰",
+    "尝闻天子",
+    "怒",
+    "雎",
+    "曰",
+    "尝闻",
+    "王曰",
+    "子",
+    "怒",
+    "尸",
+    "血",
+    "雎曰",
+    "王尝闻布衣",
+    "怒",
+    "王曰",
+    "衣",
+    "怒",
+    "免冠",
+    "跣",
+    "抢地",
+    "雎曰",
+    "庸",
+    "怒",
+    "士",
+    "怒",
+    "专",
+    "刺王僚",
+    "星袭",
+    "政",
+    "刺韩傀",
+    "虹贯",
+    "离",
+    "刺庆忌",
+    "鹰击",
+    "殿",
+    "子",
+    "布衣",
+    "士",
+    "怒",
+    "发",
+    "祲降",
+    "天",
+    "臣",
+    "士必怒",
+    "尸",
+    "人",
+    "血",
+    "步",
+    "缟素",
+    "剑",
+    "起"
+   ],
+   [
+    "王色挠",
+    "跪",
+    "谢",
+    "曰",
+    "生坐",
+    "人谕",
+    "韩",
+    "灭亡",
+    "陵",
+    "地存",
+    "有先生"
+   ]
+  ],
+  "b3": [
+   [
+    "王",
+    "人谓",
+    "陵君曰",
+    "人欲",
+    "五百里",
+    "地易",
+    "陵",
+    "陵君",
+    "许寡人",
+    "陵君曰",
+    "王加惠",
+    "大易小",
+    "善",
+    "然",
+    "地",
+    "先王",
+    "终守",
+    "敢易",
+    "王",
+    "说",
+    "陵君",
+    "唐雎",
+    "秦"
+   ],
+   [
+    "王谓唐雎曰",
+    "人",
+    "五百里",
+    "地易",
+    "陵",
+    "陵君",
+    "听寡人",
+    "秦灭韩亡魏",
+    "君",
+    "五十里",
+    "地存",
+    "君",
+    "长",
+    "错意",
+    "十倍",
+    "地",
+    "广",
+    "君",
+    "君逆寡人",
+    "寡人",
+    "雎",
+    "曰",
+    "陵君受地",
+    "先王",
+    "守",
+    "千里",
+    "敢易",
+    "直五百里"
+   ],
+   [
+    "王怫然怒",
+    "唐雎曰",
+    "尝闻天子",
+    "怒",
+    "雎",
+    "曰",
+    "尝闻",
+    "王曰",
+    "子",
+    "怒",
+    "尸百万",
+    "血千里",
+    "雎曰",
+    "王尝闻布衣",
+    "怒",
+    "王曰",
+    "衣",
+    "怒",
+    "免冠",
+    "跣",
+    "头抢地",
+    "雎曰",
+    "庸",
+    "怒",
+    "士",
+    "怒",
+    "专",
+    "刺王僚",
+    "星袭月",
+    "政",
+    "刺韩傀",
+    "虹贯日",
+    "离",
+    "刺庆忌",
+    "鹰击",
+    "殿上",
+    "三子",
+    "布衣",
+    "士",
+    "怒",
+    "发",
+    "祲降",
+    "天",
+    "臣",
+    "四",
+    "士必怒",
+    "尸二人",
+    "血五步",
+    "下缟素",
+    "日",
+    "剑",
+    "起"
+   ],
+   [
+    "王色挠",
+    "跪",
+    "谢",
+    "曰",
+    "生坐",
+    "人谕",
+    "韩",
+    "灭亡",
+    "陵",
+    "五十里",
+    "地存",
+    "有先生"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《唐雎不辱使命》。西汉《战国策》。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_20",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 送东阳马生序（节选）",
+  "title": "《送东阳马生序（节选）》",
+  "author": "[明 宋濂]",
+  "kind": "wenyan",
+  "adir": "j9_20",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "余幼时即嗜学。家贫，无从致书以观，每假借于藏书之家，手自笔录，计日以还。天大寒，砚冰坚，手指不可屈伸，弗之怠。录毕，走送之，不敢稍逾约。以是人多以书假余，余因得遍观群书。既加冠，益慕圣贤之道。又患无硕师名人与游，尝趋百里外，从乡之先达执经叩问。先达德隆望尊，门人弟子填其室，未尝稍降辞色。余立侍左右，援疑质理，俯身倾耳以请；或遇其叱咄，色愈恭，礼愈至，不敢出一言以复；俟其欣悦，则又请焉。故余虽愚，卒获有所闻。",
+   "当余之从师也，负箧曳屣行深山巨谷中。穷冬烈风，大雪深数尺，足肤皲裂而不知。至舍，四支僵劲不能动，媵人持汤沃灌，以衾拥覆，久而乃和。寓逆旅，主人日再食，无鲜肥滋味之享。同舍生皆被绮绣，戴朱缨宝饰之帽，腰白玉之环，左佩刀，右备容臭，烨然若神人；余则缊袍敝衣处其间，略无慕艳意，以中有足乐者，不知口体之奉不若人也。盖余之勤且艰若此。",
+   "今虽耄老，未有所成，犹幸预君子之列，而承天子之宠光，缀公卿之后，日侍坐备顾问，四海亦谬称其氏名，况才之过于余者乎？",
+   "今诸生学于太学，县官日有廪稍之供，父母岁有裘葛之遗，无冻馁之患矣；坐大厦之下而诵诗书，无奔走之劳矣；有司业、博士为之师，未有问而不告、求而不得者也；凡所宜有之书，皆集于此，不必若余之手录，假诸人而后见也。其业有不精、德有不成者，非天质之卑，则心不若余之专耳，岂他人之过哉？",
+   "东阳马生君则，在太学已二年，流辈甚称其贤。余朝京师，生以乡人子谒余，撰长书以为贽，辞甚畅达。与之论辨，言和而色夷。自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "b2": [
+   [
+    "幼",
+    "嗜学",
+    "贫",
+    "致书",
+    "观",
+    "借",
+    "藏书",
+    "家",
+    "笔录",
+    "还",
+    "寒",
+    "冰坚",
+    "指",
+    "可屈伸",
+    "怠",
+    "毕",
+    "送",
+    "敢",
+    "逾约",
+    "人",
+    "书",
+    "余",
+    "得",
+    "观",
+    "书",
+    "加冠",
+    "慕圣贤",
+    "道",
+    "患无硕师名人",
+    "游",
+    "趋",
+    "乡",
+    "先达执经叩问",
+    "达德隆望尊",
+    "人弟子填",
+    "室",
+    "尝",
+    "降辞色",
+    "立侍",
+    "疑质理",
+    "身倾",
+    "请",
+    "遇",
+    "叱咄",
+    "愈恭",
+    "愈",
+    "敢出",
+    "言",
+    "复",
+    "欣悦",
+    "请",
+    "余",
+    "愚",
+    "获有",
+    "闻"
+   ],
+   [
+    "余",
+    "师",
+    "箧曳屣行",
+    "山巨谷",
+    "烈风",
+    "雪",
+    "肤皲裂",
+    "知",
+    "舍",
+    "支僵劲",
+    "能动",
+    "人持汤沃灌",
+    "衾拥覆",
+    "和",
+    "逆旅",
+    "人",
+    "食",
+    "鲜肥滋味",
+    "享",
+    "舍生",
+    "绮绣",
+    "朱缨宝饰",
+    "帽",
+    "白玉",
+    "环",
+    "佩刀",
+    "备容臭",
+    "然",
+    "神人",
+    "缊袍敝衣处",
+    "无慕艳意",
+    "有足乐",
+    "知口体",
+    "奉",
+    "人",
+    "余",
+    "勤",
+    "艰"
+   ],
+   [
+    "耄老",
+    "有",
+    "成",
+    "幸预君子",
+    "列",
+    "承天子",
+    "宠光",
+    "公卿",
+    "侍坐备顾问",
+    "海",
+    "谬称",
+    "氏名",
+    "过",
+    "余"
+   ],
+   [
+    "生学",
+    "学",
+    "官",
+    "有廪",
+    "供",
+    "母",
+    "有裘葛",
+    "遗",
+    "冻馁",
+    "患",
+    "厦",
+    "诵诗书",
+    "奔走",
+    "劳",
+    "司业",
+    "士",
+    "师",
+    "有问",
+    "告",
+    "得",
+    "宜有",
+    "书",
+    "集",
+    "必",
+    "余",
+    "手录",
+    "人",
+    "见",
+    "业有",
+    "精",
+    "有",
+    "成",
+    "天质",
+    "卑",
+    "心",
+    "余",
+    "专",
+    "他人",
+    "过"
+   ],
+   [
+    "阳马生君",
+    "学",
+    "辈",
+    "称",
+    "贤",
+    "京师",
+    "乡人子谒余",
+    "书",
+    "贽",
+    "畅达",
+    "论辨",
+    "和",
+    "色夷",
+    "谓",
+    "用心",
+    "学",
+    "劳",
+    "可谓善学",
+    "归见",
+    "亲",
+    "道",
+    "学",
+    "难",
+    "告"
+   ]
+  ],
+  "b3": [
+   [
+    "幼时",
+    "嗜学",
+    "贫",
+    "致书",
+    "观",
+    "借",
+    "藏书",
+    "家",
+    "笔录",
+    "日",
+    "还",
+    "大寒",
+    "冰坚",
+    "指",
+    "可屈伸",
+    "怠",
+    "毕",
+    "送",
+    "敢稍逾约",
+    "人多",
+    "书",
+    "余",
+    "得遍观群书",
+    "加冠",
+    "慕圣贤",
+    "道",
+    "患无硕师名人",
+    "游",
+    "趋百里外",
+    "乡",
+    "先达执经叩问",
+    "达德隆望尊",
+    "人弟子填",
+    "室",
+    "尝稍降辞色",
+    "立侍左右",
+    "疑质理",
+    "身倾",
+    "请",
+    "遇",
+    "叱咄",
+    "愈恭",
+    "愈",
+    "敢出一言",
+    "复",
+    "欣悦",
+    "请",
+    "余",
+    "愚",
+    "获有",
+    "闻"
+   ],
+   [
+    "余",
+    "师",
+    "箧曳屣行深山巨谷中",
+    "冬烈风",
+    "雪深数尺",
+    "肤皲裂",
+    "知",
+    "舍",
+    "支僵劲",
+    "能动",
+    "人持汤沃灌",
+    "衾拥覆",
+    "和",
+    "逆旅",
+    "人日",
+    "食",
+    "鲜肥滋味",
+    "享",
+    "舍生皆",
+    "绮绣",
+    "朱缨宝饰",
+    "帽",
+    "白玉",
+    "环",
+    "佩刀",
+    "备容臭",
+    "然",
+    "神人",
+    "缊袍敝衣处",
+    "间",
+    "无慕艳意",
+    "中有足乐",
+    "知口体",
+    "奉",
+    "人",
+    "余",
+    "勤",
+    "艰"
+   ],
+   [
+    "耄老",
+    "有",
+    "成",
+    "幸预君子",
+    "列",
+    "承天子",
+    "宠光",
+    "公卿",
+    "后",
+    "侍坐备顾问",
+    "海",
+    "谬称",
+    "氏名",
+    "才",
+    "过",
+    "余"
+   ],
+   [
+    "生学",
+    "太学",
+    "官日有廪稍",
+    "供",
+    "母岁有裘葛",
+    "遗",
+    "冻馁",
+    "患",
+    "大厦",
+    "下",
+    "诵诗书",
+    "奔走",
+    "劳",
+    "司业",
+    "士",
+    "师",
+    "有问",
+    "告",
+    "得",
+    "宜有",
+    "书",
+    "集",
+    "必",
+    "余",
+    "手录",
+    "人",
+    "后见",
+    "业有",
+    "精",
+    "有",
+    "成",
+    "天质",
+    "卑",
+    "心",
+    "余",
+    "专",
+    "他人",
+    "过"
+   ],
+   [
+    "阳马生君",
+    "太学",
+    "二年",
+    "辈甚称",
+    "贤",
+    "朝京师",
+    "乡人子谒余",
+    "长书",
+    "贽",
+    "甚畅达",
+    "论辨",
+    "和",
+    "色夷",
+    "谓少时用心",
+    "学甚劳",
+    "可谓善学",
+    "归见",
+    "亲",
+    "道",
+    "学",
+    "难",
+    "告"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《送东阳马生序（节选）》。明宋濂。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_21",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 渔家傲·秋思",
+  "title": "《渔家傲·秋思》",
+  "author": "[宋 范仲淹]",
+  "kind": "poem",
+  "adir": "j9_21",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "塞下秋来风景异，衡阳雁去无留意。四面边声连角起，千嶂里，长烟落日孤城闭。",
+   "浊酒一杯家万里，燕然未勒归无计。羌管悠悠霜满地，人不寐，将军白发征夫泪。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "来风景异",
+    "阳雁去无留意",
+    "面",
+    "声连角起",
+    "嶂",
+    "烟落",
+    "城闭"
+   ],
+   [
+    "酒",
+    "家",
+    "然",
+    "勒归无计",
+    "管悠悠霜",
+    "地",
+    "寐",
+    "军白发征",
+    "泪"
+   ]
+  ],
+  "b3": [
+   [
+    "下秋来风景异",
+    "阳雁去无留意",
+    "面边声连角起",
+    "嶂里",
+    "烟落日孤城闭"
+   ],
+   [
+    "酒一杯家万里",
+    "然",
+    "勒归无计",
+    "管悠悠霜满地",
+    "寐",
+    "军白发征",
+    "泪"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《渔家傲·秋思》。宋范仲淹。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_22",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 江城子·密州出猎",
+  "title": "《江城子·密州出猎》",
+  "author": "[宋 苏轼]",
+  "kind": "poem",
+  "adir": "j9_22",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "老夫聊发少年狂，左牵黄，右擎苍，锦帽貂裘，千骑卷平冈。为报倾城随太守，亲射虎，看孙郎。",
+   "酒酣胸胆尚开张。鬓微霜，又何妨！持节云中，何日遣冯唐？会挽雕弓如满月，西北望，射天狼。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "聊发",
+    "狂",
+    "牵黄",
+    "擎",
+    "帽貂裘",
+    "骑卷平冈",
+    "报倾城随",
+    "守",
+    "射虎",
+    "孙郎"
+   ],
+   [
+    "酣胸胆",
+    "开",
+    "霜",
+    "妨",
+    "节云",
+    "遣冯唐",
+    "挽雕弓如",
+    "望",
+    "天狼"
+   ]
+  ],
+  "b3": [
+   [
+    "聊发少年狂",
+    "牵黄",
+    "擎苍",
+    "帽貂裘",
+    "骑卷平冈",
+    "报倾城随太守",
+    "射虎",
+    "孙郎"
+   ],
+   [
+    "酣胸胆",
+    "开张",
+    "微霜",
+    "妨",
+    "节云中",
+    "日遣冯唐",
+    "挽雕弓如满月",
+    "北望",
+    "天狼"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《江城子·密州出猎》。宋苏轼。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_23",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 破阵子·为陈同甫赋壮词以寄之",
+  "title": "《破阵子·为陈同甫赋壮词以寄之》",
+  "author": "[宋 辛弃疾]",
+  "kind": "poem",
+  "adir": "j9_23",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "醉里挑灯看剑，梦回吹角连营。八百里分麾下炙，五十弦翻塞外声，沙场秋点兵。",
+   "马作的卢飞快，弓如霹雳弦惊。了却君王天下事，赢得生前身后名。可怜白发生！"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "挑灯看剑",
+    "回吹角连营",
+    "分麾",
+    "炙",
+    "弦翻塞",
+    "声",
+    "场",
+    "点兵"
+   ],
+   [
+    "作的卢飞快",
+    "如霹雳弦惊",
+    "君王天",
+    "事",
+    "得生",
+    "身",
+    "名",
+    "怜白发生"
+   ]
+  ],
+  "b3": [
+   [
+    "里挑灯看剑",
+    "回吹角连营",
+    "百里分麾下炙",
+    "十弦翻塞外声",
+    "场秋点兵"
+   ],
+   [
+    "作的卢飞快",
+    "如霹雳弦惊",
+    "君王天下事",
+    "得生前身后名",
+    "怜白发生"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《破阵子·为陈同甫赋壮词以寄之》。宋辛弃疾。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_24",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 满江红",
+  "title": "《满江红》",
+  "author": "[清 秋瑾]",
+  "kind": "poem",
+  "adir": "j9_24",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "小住京华，早又是中秋佳节。为篱下黄花开遍，秋容如拭。四面歌残终破楚，八年风味徒思浙。苦将侬强派作蛾眉，殊未屑！",
+   "身不得，男儿列，心却比，男儿烈。算平生肝胆，因人常热。俗子胸襟谁识我？英雄末路当磨折。莽红尘何处觅知音？青衫湿！"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "住京华",
+    "佳节",
+    "篱",
+    "黄花开",
+    "容如拭",
+    "面歌残",
+    "破楚",
+    "风味",
+    "思浙",
+    "侬强派作蛾眉",
+    "屑"
+   ],
+   [
+    "得",
+    "儿列",
+    "儿烈",
+    "平生肝胆",
+    "人常热",
+    "子胸襟",
+    "识",
+    "雄末路当磨折",
+    "红尘",
+    "处觅知音",
+    "衫湿"
+   ]
+  ],
+  "b3": [
+   [
+    "住京华",
+    "中秋佳节",
+    "篱下黄花开遍",
+    "容如拭",
+    "面歌残终破楚",
+    "年风味",
+    "思浙",
+    "侬强派作蛾眉",
+    "屑"
+   ],
+   [
+    "得",
+    "儿列",
+    "儿烈",
+    "平生肝胆",
+    "人常热",
+    "子胸襟",
+    "识",
+    "雄末路当磨折",
+    "红尘",
+    "处觅知音",
+    "衫湿"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《满江红》。清秋瑾。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_25",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 定风波",
+  "title": "《定风波》",
+  "author": "[宋 苏轼]",
+  "kind": "poem",
+  "adir": "j9_25",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "三月七日，沙湖道中遇雨。雨具先去，同行皆狼狈，余独不觉。已而遂晴，故作此词。",
+   "莫听穿林打叶声，何妨吟啸且徐行。竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
+   "料峭春风吹酒醒，微冷，山头斜照却相迎。回首向来萧瑟处，归去，也无风雨也无晴。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "b2": [
+   [
+    "湖道",
+    "遇雨",
+    "具先去",
+    "行",
+    "狼狈",
+    "觉",
+    "晴",
+    "作",
+    "词"
+   ],
+   [
+    "听穿林打叶声",
+    "妨吟啸",
+    "徐行",
+    "杖芒鞋轻胜马",
+    "怕",
+    "蓑烟雨任平生"
+   ],
+   [
+    "峭",
+    "风吹酒醒",
+    "冷",
+    "斜照",
+    "迎",
+    "来萧瑟处",
+    "去",
+    "无风雨",
+    "无晴"
+   ]
+  ],
+  "b3": [
+   [
+    "月七日",
+    "湖道中遇雨",
+    "具先去",
+    "行皆狼狈",
+    "独",
+    "觉",
+    "晴",
+    "作",
+    "词"
+   ],
+   [
+    "听穿林打叶声",
+    "妨吟啸",
+    "徐行",
+    "杖芒鞋轻胜马",
+    "怕",
+    "蓑烟雨任平生"
+   ],
+   [
+    "峭春风吹酒醒",
+    "冷",
+    "头斜照",
+    "相迎",
+    "首",
+    "来萧瑟处",
+    "去",
+    "无风雨",
+    "无晴"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1
+  ],
+  "prelude": "《定风波》。宋苏轼。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_26",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 临江仙·夜登小阁，忆洛中旧游",
+  "title": "《临江仙·夜登小阁，忆洛中旧游》",
+  "author": "[宋 陈与义]",
+  "kind": "poem",
+  "adir": "j9_26",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "忆昔午桥桥上饮，坐中多是豪英。长沟流月去无声。杏花疏影里，吹笛到天明。",
+   "二十余年如一梦，此身虽在堪惊。闲登小阁看新晴。古今多少事，渔唱起三更。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "桥桥",
+    "饮",
+    "豪英",
+    "沟流",
+    "去无声",
+    "花疏影",
+    "笛到天明"
+   ],
+   [
+    "余",
+    "如",
+    "梦",
+    "身",
+    "堪惊",
+    "登",
+    "阁看",
+    "晴",
+    "事",
+    "唱起"
+   ]
+  ],
+  "b3": [
+   [
+    "昔午桥桥上饮",
+    "中多",
+    "豪英",
+    "沟流月去无声",
+    "花疏影里",
+    "笛到天明"
+   ],
+   [
+    "十余年如一梦",
+    "身",
+    "堪惊",
+    "登小阁看新晴",
+    "今多少事",
+    "唱起三更"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《临江仙·夜登小阁，忆洛中旧游》。宋陈与义。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_27",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 太常引·建康中秋夜为吕叔潜赋",
+  "title": "《太常引·建康中秋夜为吕叔潜赋》",
+  "author": "[宋 辛弃疾]",
+  "kind": "poem",
+  "adir": "j9_27",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "一轮秋影转金波，飞镜又重磨。把酒问姮娥：被白发、欺人奈何？",
+   "乘风好去，长空万里，直下看山河。斫去桂婆娑，人道是、清光更多。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "轮",
+    "影转金",
+    "镜",
+    "磨",
+    "酒问姮娥",
+    "白发",
+    "人奈"
+   ],
+   [
+    "风好去",
+    "看山河",
+    "去桂婆娑",
+    "道",
+    "光"
+   ]
+  ],
+  "b3": [
+   [
+    "轮秋影转金波",
+    "镜",
+    "重磨",
+    "酒问姮娥",
+    "白发",
+    "人奈"
+   ],
+   [
+    "风好去",
+    "万里",
+    "下看山河",
+    "去桂婆娑",
+    "道",
+    "光更多"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《太常引·建康中秋夜为吕叔潜赋》。宋辛弃疾。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_28",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 浣溪沙",
+  "title": "《浣溪沙》",
+  "author": "[清 纳兰性德]",
+  "kind": "poem",
+  "adir": "j9_28",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "身向云山那畔行，北风吹断马嘶声，深秋远塞若为情！",
+   "一抹晚烟荒戍垒，半竿斜日旧关城。古今幽恨几时平！"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "云山那",
+    "行",
+    "风吹断马嘶声",
+    "塞",
+    "情"
+   ],
+   [
+    "抹晚烟荒戍垒",
+    "竿斜",
+    "关城",
+    "幽恨",
+    "平"
+   ]
+  ],
+  "b3": [
+   [
+    "云山那畔行",
+    "风吹断马嘶声",
+    "秋远塞",
+    "情"
+   ],
+   [
+    "抹晚烟荒戍垒",
+    "竿斜日旧关城",
+    "今幽恨几时平"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《浣溪沙》。清纳兰性德。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_29",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 曹刿论战",
+  "title": "《曹刿论战》",
+  "author": "[先秦 《左传》]",
+  "kind": "wenyan",
+  "adir": "j9_29",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "十年春，齐师伐我。公将战，曹刿请见。其乡人曰：“肉食者谋之，又何间焉？”刿曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“衣食所安，弗敢专也，必以分人。”对曰：“小惠未遍，民弗从也。”公曰：“牺牲玉帛，弗敢加也，必以信。”对曰：“小信未孚，神弗福也。”公曰：“小大之狱，虽不能察，必以情。”对曰：“忠之属也。可以一战。战则请从。”",
+   "公与之乘，战于长勺。公将鼓之。刿曰：“未可。”齐人三鼓。刿曰：“可矣。”齐师败绩。公将驰之。刿曰：“未可。”下视其辙，登轼而望之，曰：“可矣。”遂逐齐师。",
+   "既克，公问其故。对曰：“夫战，勇气也。一鼓作气，再而衰，三而竭。彼竭我盈，故克之。夫大国，难测也，惧有伏焉。吾视其辙乱，望其旗靡，故逐之。”"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "b2": [
+   [
+    "师伐",
+    "战",
+    "刿请见",
+    "乡人曰",
+    "食",
+    "谋",
+    "曰",
+    "食",
+    "鄙",
+    "能",
+    "谋",
+    "入见",
+    "战",
+    "曰",
+    "食",
+    "敢专",
+    "分人",
+    "曰",
+    "惠",
+    "曰",
+    "牲玉帛",
+    "敢加",
+    "曰",
+    "孚",
+    "福",
+    "曰",
+    "狱",
+    "能察",
+    "情",
+    "曰",
+    "属",
+    "战",
+    "请"
+   ],
+   [
+    "乘",
+    "勺",
+    "鼓",
+    "曰",
+    "可",
+    "人",
+    "鼓",
+    "曰",
+    "师败绩",
+    "驰",
+    "曰",
+    "可",
+    "视",
+    "辙",
+    "轼",
+    "望",
+    "逐齐师"
+   ],
+   [
+    "克",
+    "问",
+    "曰",
+    "战",
+    "气",
+    "鼓作气",
+    "衰",
+    "竭",
+    "竭",
+    "盈",
+    "克",
+    "国",
+    "测",
+    "有伏",
+    "视",
+    "辙乱",
+    "旗靡",
+    "逐"
+   ]
+  ],
+  "b3": [
+   [
+    "年春",
+    "师伐",
+    "战",
+    "刿请见",
+    "乡人曰",
+    "食",
+    "谋",
+    "间",
+    "曰",
+    "食",
+    "鄙",
+    "能远谋",
+    "入见",
+    "战",
+    "曰",
+    "食",
+    "敢专",
+    "分人",
+    "曰",
+    "惠",
+    "遍",
+    "曰",
+    "牲玉帛",
+    "敢加",
+    "曰",
+    "孚",
+    "福",
+    "曰",
+    "大",
+    "狱",
+    "能察",
+    "情",
+    "曰",
+    "属",
+    "一战",
+    "请"
+   ],
+   [
+    "乘",
+    "长勺",
+    "鼓",
+    "曰",
+    "可",
+    "人三鼓",
+    "曰",
+    "师败绩",
+    "驰",
+    "曰",
+    "可",
+    "视",
+    "辙",
+    "轼",
+    "望",
+    "逐齐师"
+   ],
+   [
+    "克",
+    "问",
+    "曰",
+    "战",
+    "气",
+    "鼓作气",
+    "衰",
+    "竭",
+    "竭",
+    "盈",
+    "克",
+    "大国",
+    "测",
+    "有伏",
+    "视",
+    "辙乱",
+    "旗靡",
+    "逐"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1
+  ],
+  "prelude": "《曹刿论战》。先秦《左传》。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_30",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 邹忌讽齐王纳谏",
+  "title": "《邹忌讽齐王纳谏》",
+  "author": "[西汉 《战国策》]",
+  "kind": "wenyan",
+  "adir": "j9_30",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "邹忌修八尺有余，而形貌昳丽。朝服衣冠，窥镜，谓其妻曰：“我孰与城北徐公美？”其妻曰：“君美甚，徐公何能及君也？”城北徐公，齐国之美丽者也。忌不自信，而复问其妾曰：“吾孰与徐公美？”妾曰：“徐公何能及君也？”旦日，客从外来，与坐谈，问之客曰：“吾与徐公孰美？”客曰：“徐公不若君之美也。”明日徐公来，孰视之，自以为不如；窥镜而自视，又弗如远甚。暮寝而思之，曰：“吾妻之美我者，私我也；妾之美我者，畏我也；客之美我者，欲有求于我也。”",
+   "于是入朝见威王，曰：“臣诚知不如徐公美。臣之妻私臣，臣之妾畏臣，臣之客欲有求于臣，皆以美于徐公。今齐地方千里，百二十城，宫妇左右莫不私王，朝廷之臣莫不畏王，四境之内莫不有求于王：由此观之，王之蔽甚矣。”",
+   "王曰：“善。”乃下令：“群臣吏民能面刺寡人之过者，受上赏；上书谏寡人者，受中赏；能谤讥于市朝，闻寡人之耳者，受下赏。”令初下，群臣进谏，门庭若市；数月之后，时时而间进；期年之后，虽欲言，无可进者。燕、赵、韩、魏闻之，皆朝于齐。此所谓战胜于朝廷。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "b2": [
+   [
+    "忌修",
+    "有余",
+    "形貌昳丽",
+    "服衣冠",
+    "镜",
+    "妻曰",
+    "城",
+    "徐公美",
+    "妻曰",
+    "美",
+    "公",
+    "能",
+    "君",
+    "徐公",
+    "国",
+    "美丽",
+    "复问",
+    "妾曰",
+    "徐公美",
+    "曰",
+    "公",
+    "能",
+    "君",
+    "来",
+    "坐谈",
+    "客曰",
+    "徐公",
+    "美",
+    "曰",
+    "公",
+    "君",
+    "美",
+    "徐公来",
+    "视",
+    "如",
+    "镜",
+    "视",
+    "如",
+    "寝",
+    "思",
+    "妻",
+    "美",
+    "美",
+    "美",
+    "有求"
+   ],
+   [
+    "入",
+    "见威王",
+    "知",
+    "如徐公美",
+    "妻私臣",
+    "妾畏臣",
+    "客欲有求",
+    "臣",
+    "美",
+    "徐公",
+    "齐地",
+    "城",
+    "妇",
+    "私王",
+    "廷",
+    "臣",
+    "畏王",
+    "境",
+    "有求",
+    "王",
+    "观",
+    "蔽"
+   ],
+   [
+    "曰",
+    "臣吏民能面刺寡人",
+    "过",
+    "赏",
+    "书谏寡人",
+    "赏",
+    "谤讥",
+    "市",
+    "寡人",
+    "赏",
+    "初",
+    "臣进谏",
+    "庭",
+    "市",
+    "进",
+    "欲言",
+    "可进",
+    "闻",
+    "齐",
+    "谓战胜",
+    "廷"
+   ]
+  ],
+  "b3": [
+   [
+    "忌修八尺有余",
+    "形貌昳丽",
+    "服衣冠",
+    "镜",
+    "妻曰",
+    "城北徐公美",
+    "妻曰",
+    "美甚",
+    "公",
+    "能",
+    "君",
+    "北徐公",
+    "国",
+    "美丽",
+    "复问",
+    "妾曰",
+    "徐公美",
+    "曰",
+    "公",
+    "能",
+    "君",
+    "日",
+    "外来",
+    "坐谈",
+    "客曰",
+    "徐公",
+    "美",
+    "曰",
+    "公",
+    "君",
+    "美",
+    "日徐公来",
+    "视",
+    "如",
+    "镜",
+    "视",
+    "如远甚",
+    "寝",
+    "思",
+    "妻",
+    "美",
+    "美",
+    "美",
+    "有求"
+   ],
+   [
+    "入朝见威王",
+    "知",
+    "如徐公美",
+    "妻私臣",
+    "妾畏臣",
+    "客欲有求",
+    "臣",
+    "美",
+    "徐公",
+    "齐地",
+    "千里",
+    "二十城",
+    "妇左右",
+    "私王",
+    "廷",
+    "臣",
+    "畏王",
+    "境",
+    "内",
+    "有求",
+    "王",
+    "观",
+    "蔽甚"
+   ],
+   [
+    "曰",
+    "下",
+    "臣吏民能面刺寡人",
+    "过",
+    "上赏",
+    "书谏寡人",
+    "中赏",
+    "谤讥",
+    "市朝",
+    "寡人",
+    "下赏",
+    "初下",
+    "臣进谏",
+    "庭",
+    "市",
+    "月",
+    "后",
+    "时",
+    "间进",
+    "年",
+    "后",
+    "欲言",
+    "可进",
+    "闻",
+    "朝",
+    "齐",
+    "谓战胜",
+    "朝廷"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1
+  ],
+  "prelude": "《邹忌讽齐王纳谏》。西汉《战国策》。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_31",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 出师表",
+  "title": "《出师表》",
+  "author": "[三国·蜀 诸葛亮]",
+  "kind": "wenyan",
+  "adir": "j9_31",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+   "宫中府中，俱为一体，陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理，不宜偏私，使内外异法也。",
+   "侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以遗陛下。愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。",
+   "将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。",
+   "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也。侍中、尚书、长史、参军，此悉贞良死节之臣，愿陛下亲之信之，则汉室之隆，可计日而待也。",
+   "臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。",
+   "先帝知臣谨慎，故临崩寄臣以大事也。受命以来，夙夜忧叹，恐托付不效，以伤先帝之明，故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。至于斟酌损益，进尽忠言，则攸之、祎、允之任也。",
+   "愿陛下托臣以讨贼兴复之效，不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎；陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏。臣不胜受恩感激。今当远离，临表涕零，不知所言。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "b2": [
+   [
+    "帝创业",
+    "道崩殂",
+    "天",
+    "分",
+    "州疲弊",
+    "危急存亡",
+    "侍卫",
+    "臣",
+    "懈",
+    "志",
+    "士忘身",
+    "追先帝",
+    "遇",
+    "报",
+    "陛",
+    "宜开",
+    "圣听",
+    "光先帝遗德",
+    "弘志士",
+    "气",
+    "宜妄",
+    "菲薄",
+    "喻失义",
+    "塞忠谏",
+    "路"
+   ],
+   [
+    "府",
+    "体",
+    "罚臧否",
+    "宜异同",
+    "有作奸犯科",
+    "忠善",
+    "付有司论",
+    "刑赏",
+    "昭陛",
+    "平明",
+    "理",
+    "宜偏私",
+    "异法"
+   ],
+   [
+    "郎郭攸",
+    "祎",
+    "允等",
+    "良实",
+    "虑忠纯",
+    "先帝简拔",
+    "遗陛",
+    "宫",
+    "事",
+    "无",
+    "咨",
+    "施行",
+    "能裨补阙漏",
+    "广益"
+   ],
+   [
+    "军",
+    "宠",
+    "行淑均",
+    "畅军事",
+    "用",
+    "帝称",
+    "曰能",
+    "议举宠",
+    "督",
+    "营",
+    "事",
+    "咨",
+    "能",
+    "行阵和睦",
+    "劣得"
+   ],
+   [
+    "贤臣",
+    "人",
+    "先汉",
+    "兴隆",
+    "人",
+    "贤臣",
+    "汉",
+    "倾颓",
+    "帝",
+    "臣论",
+    "事",
+    "尝",
+    "叹息痛恨",
+    "桓",
+    "书",
+    "史",
+    "军",
+    "贞良死节",
+    "臣",
+    "陛",
+    "亲",
+    "汉室",
+    "隆",
+    "计",
+    "待"
+   ],
+   [
+    "本布衣",
+    "耕",
+    "阳",
+    "性命",
+    "乱世",
+    "求闻达",
+    "侯",
+    "帝",
+    "臣卑鄙",
+    "屈",
+    "顾臣",
+    "草庐",
+    "臣",
+    "当世",
+    "事",
+    "感激",
+    "许先帝",
+    "驱驰",
+    "值倾覆",
+    "任",
+    "败军",
+    "命",
+    "危难",
+    "来",
+    "有"
+   ],
+   [
+    "帝知臣谨慎",
+    "临崩寄臣",
+    "事",
+    "命",
+    "来",
+    "忧叹",
+    "托付",
+    "效",
+    "伤先帝",
+    "明",
+    "渡泸",
+    "入",
+    "毛",
+    "定",
+    "甲",
+    "足",
+    "奖率",
+    "军",
+    "定",
+    "原",
+    "竭驽钝",
+    "除奸凶",
+    "复汉室",
+    "臣",
+    "报先帝",
+    "忠陛",
+    "职分",
+    "斟酌损益",
+    "忠言",
+    "攸",
+    "任"
+   ],
+   [
+    "陛",
+    "托臣",
+    "讨贼兴复",
+    "效",
+    "效",
+    "治臣",
+    "罪",
+    "告先帝",
+    "灵",
+    "无兴德",
+    "言",
+    "责攸",
+    "等",
+    "慢",
+    "彰",
+    "咎",
+    "宜",
+    "谋",
+    "咨诹善道",
+    "纳雅言",
+    "追先帝遗诏",
+    "胜受恩感激",
+    "当",
+    "离",
+    "表涕零",
+    "知",
+    "言"
+   ]
+  ],
+  "b3": [
+   [
+    "帝创业",
+    "半",
+    "中道崩殂",
+    "天下三分",
+    "州疲弊",
+    "危急存亡",
+    "秋",
+    "侍卫",
+    "臣",
+    "懈",
+    "内",
+    "志",
+    "士忘身",
+    "外",
+    "追先帝",
+    "殊遇",
+    "报",
+    "陛下",
+    "宜开张圣听",
+    "光先帝遗德",
+    "弘志士",
+    "气",
+    "宜妄",
+    "菲薄",
+    "喻失义",
+    "塞忠谏",
+    "路"
+   ],
+   [
+    "中府中",
+    "一体",
+    "罚臧否",
+    "宜异同",
+    "有作奸犯科",
+    "忠善",
+    "付有司论",
+    "刑赏",
+    "昭陛下平明",
+    "理",
+    "宜偏私",
+    "内外异法"
+   ],
+   [
+    "中",
+    "郎郭攸",
+    "祎",
+    "允等",
+    "皆良实",
+    "虑忠纯",
+    "先帝简拔",
+    "遗陛下",
+    "宫中",
+    "事",
+    "无大小",
+    "咨",
+    "后施行",
+    "能裨补阙漏",
+    "广益"
+   ],
+   [
+    "军",
+    "宠",
+    "行淑均",
+    "畅军事",
+    "用",
+    "昔日",
+    "帝称",
+    "曰能",
+    "众议举宠",
+    "督",
+    "营中",
+    "事",
+    "咨",
+    "能",
+    "行阵和睦",
+    "劣得"
+   ],
+   [
+    "贤臣",
+    "小人",
+    "先汉",
+    "兴隆",
+    "小人",
+    "贤臣",
+    "后汉",
+    "倾颓",
+    "帝",
+    "时",
+    "臣论",
+    "事",
+    "尝",
+    "叹息痛恨",
+    "桓",
+    "中",
+    "书",
+    "史",
+    "军",
+    "悉贞良死节",
+    "臣",
+    "陛下亲",
+    "汉室",
+    "隆",
+    "计日",
+    "待"
+   ],
+   [
+    "本布衣",
+    "耕",
+    "南阳",
+    "全性命",
+    "乱世",
+    "求闻达",
+    "侯",
+    "帝",
+    "臣卑鄙",
+    "屈",
+    "顾臣",
+    "草庐",
+    "中",
+    "臣",
+    "当世",
+    "事",
+    "感激",
+    "许先帝",
+    "驱驰",
+    "值倾覆",
+    "任",
+    "败军",
+    "际",
+    "命",
+    "危难",
+    "间",
+    "来二十有一年"
+   ],
+   [
+    "帝知臣谨慎",
+    "临崩寄臣",
+    "大事",
+    "命",
+    "来",
+    "夜忧叹",
+    "托付",
+    "效",
+    "伤先帝",
+    "明",
+    "五月渡泸",
+    "入",
+    "毛",
+    "南",
+    "定",
+    "甲",
+    "足",
+    "奖率三军",
+    "定中原",
+    "竭驽钝",
+    "除奸凶",
+    "复汉室",
+    "旧都",
+    "臣",
+    "报先帝",
+    "忠陛下",
+    "职分",
+    "斟酌损益",
+    "尽忠言",
+    "攸",
+    "任"
+   ],
+   [
+    "陛下托臣",
+    "讨贼兴复",
+    "效",
+    "效",
+    "治臣",
+    "罪",
+    "告先帝",
+    "灵",
+    "无兴德",
+    "言",
+    "责攸",
+    "等",
+    "慢",
+    "彰",
+    "咎",
+    "下",
+    "宜",
+    "谋",
+    "咨诹善道",
+    "纳雅言",
+    "追先帝遗诏",
+    "胜受恩感激",
+    "当远离",
+    "表涕零",
+    "知",
+    "言"
+   ]
+  ],
+  "gran": [
+   "① 一句 · 一次一句",
+   "② 几句 · 一次一段",
+   "③ 全篇 · 一次全背"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《出师表》。三国·蜀诸葛亮。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_32",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 十五从军征",
+  "title": "《十五从军征》",
+  "author": "[汉 《乐府诗集》]",
+  "kind": "poem",
+  "adir": "j9_32",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "十五从军征，八十始得归。",
+   "道逢乡里人：“家中有阿谁？”",
+   "“遥看是君家，松柏冢累累。”",
+   "兔从狗窦入，雉从梁上飞。",
+   "中庭生旅谷，井上生旅葵。",
+   "舂谷持作饭，采葵持作羹。",
+   "羹饭一时熟，不知饴阿谁。",
+   "出门东向看，泪落沾我衣。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "b2": [
+   [
+    "军征",
+    "得归"
+   ],
+   [
+    "逢乡",
+    "人",
+    "有阿"
+   ],
+   [
+    "看",
+    "君家",
+    "柏冢累累"
+   ],
+   [
+    "狗窦入",
+    "梁",
+    "飞"
+   ],
+   [
+    "庭生旅谷",
+    "生旅葵"
+   ],
+   [
+    "谷持作饭",
+    "葵持作羹"
+   ],
+   [
+    "饭",
+    "熟",
+    "知饴阿"
+   ],
+   [
+    "门",
+    "看",
+    "落沾",
+    "衣"
+   ]
+  ],
+  "b3": [
+   [
+    "五",
+    "军征",
+    "十始得归"
+   ],
+   [
+    "逢乡里人",
+    "中有阿"
+   ],
+   [
+    "看",
+    "君家",
+    "柏冢累累"
+   ],
+   [
+    "狗窦入",
+    "梁上飞"
+   ],
+   [
+    "庭生旅谷",
+    "上生旅葵"
+   ],
+   [
+    "谷持作饭",
+    "葵持作羹"
+   ],
+   [
+    "饭一时熟",
+    "知饴阿"
+   ],
+   [
+    "门东",
+    "看",
+    "落沾",
+    "衣"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《十五从军征》。汉《乐府诗集》。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_33",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 白雪歌送武判官归京",
+  "title": "《白雪歌送武判官归京》",
+  "author": "[唐 岑参]",
+  "kind": "poem",
+  "adir": "j9_33",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "北风卷地白草折，胡天八月即飞雪。",
+   "忽如一夜春风来，千树万树梨花开。",
+   "散入珠帘湿罗幕，狐裘不暖锦衾薄。",
+   "将军角弓不得控，都护铁衣冷难着。",
+   "瀚海阑干百丈冰，愁云惨淡万里凝。",
+   "中军置酒饮归客，胡琴琵琶与羌笛。",
+   "纷纷暮雪下辕门，风掣红旗冻不翻。",
+   "轮台东门送君去，去时雪满天山路。",
+   "山回路转不见君，雪上空留马行处。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "b2": [
+   [
+    "风卷地白草折",
+    "天",
+    "飞雪"
+   ],
+   [
+    "如",
+    "风来",
+    "树",
+    "树梨花开"
+   ],
+   [
+    "入珠帘湿罗幕",
+    "裘",
+    "暖锦衾薄"
+   ],
+   [
+    "军角弓",
+    "得控",
+    "护铁衣冷难着"
+   ],
+   [
+    "海阑干",
+    "丈冰",
+    "云惨淡",
+    "凝"
+   ],
+   [
+    "军置酒饮归客",
+    "琴琵琶",
+    "羌笛"
+   ],
+   [
+    "纷",
+    "雪",
+    "辕门",
+    "掣红旗冻",
+    "翻"
+   ],
+   [
+    "台",
+    "门送君去",
+    "雪",
+    "天山路"
+   ],
+   [
+    "回路转",
+    "见君",
+    "留马行处"
+   ]
+  ],
+  "b3": [
+   [
+    "风卷地白草折",
+    "天八月",
+    "飞雪"
+   ],
+   [
+    "如一夜春风来",
+    "树万树梨花开"
+   ],
+   [
+    "入珠帘湿罗幕",
+    "裘",
+    "暖锦衾薄"
+   ],
+   [
+    "军角弓",
+    "得控",
+    "护铁衣冷难着"
+   ],
+   [
+    "海阑干百丈冰",
+    "云惨淡万里凝"
+   ],
+   [
+    "军置酒饮归客",
+    "琴琵琶",
+    "羌笛"
+   ],
+   [
+    "纷暮雪下辕门",
+    "掣红旗冻",
+    "翻"
+   ],
+   [
+    "台东门送君去",
+    "时雪满天山路"
+   ],
+   [
+    "回路转",
+    "见君",
+    "上",
+    "留马行处"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《白雪歌送武判官归京》。唐岑参。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_34",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 南乡子·登京口北固亭有怀",
+  "title": "《南乡子·登京口北固亭有怀》",
+  "author": "[宋 辛弃疾]",
+  "kind": "poem",
+  "adir": "j9_34",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "何处望神州？满眼风光北固楼。千古兴亡多少事？悠悠。不尽长江滚滚流。",
+   "年少万兜鍪，坐断东南战未休。天下英雄谁敌手？曹刘。生子当如孙仲谋。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "处望神州",
+    "眼风光",
+    "楼",
+    "兴亡",
+    "事",
+    "悠",
+    "江滚滚流"
+   ],
+   [
+    "兜鍪",
+    "断",
+    "战",
+    "休",
+    "英雄",
+    "敌手",
+    "刘",
+    "子当如孙仲谋"
+   ]
+  ],
+  "b3": [
+   [
+    "处望神州",
+    "眼风光北",
+    "楼",
+    "古兴亡多少事",
+    "悠",
+    "尽长江滚滚流"
+   ],
+   [
+    "少万兜鍪",
+    "断东南战",
+    "休",
+    "下英雄",
+    "敌手",
+    "刘",
+    "子当如孙仲谋"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《南乡子·登京口北固亭有怀》。宋辛弃疾。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_35",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 过零丁洋",
+  "title": "《过零丁洋》",
+  "author": "[宋 文天祥]",
+  "kind": "poem",
+  "adir": "j9_35",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "辛苦遭逢起一经，干戈寥落四周星。",
+   "山河破碎风飘絮，身世浮沉雨打萍。",
+   "惶恐滩头说惶恐，零丁洋里叹零丁。",
+   "人生自古谁无死？留取丹心照汗青。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "苦遭逢起",
+    "经",
+    "戈寥落",
+    "周星"
+   ],
+   [
+    "河破碎风飘絮",
+    "世浮沉雨打萍"
+   ],
+   [
+    "恐滩",
+    "说惶恐",
+    "丁洋",
+    "叹零丁"
+   ],
+   [
+    "生",
+    "无死",
+    "取丹心照汗青"
+   ]
+  ],
+  "b3": [
+   [
+    "苦遭逢起一经",
+    "戈寥落四周星"
+   ],
+   [
+    "河破碎风飘絮",
+    "世浮沉雨打萍"
+   ],
+   [
+    "恐滩头说惶恐",
+    "丁洋里叹零丁"
+   ],
+   [
+    "生",
+    "古",
+    "无死",
+    "取丹心照汗青"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《过零丁洋》。宋文天祥。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_36",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 山坡羊·潼关怀古",
+  "title": "《山坡羊·潼关怀古》",
+  "author": "[元 张养浩]",
+  "kind": "poem",
+  "adir": "j9_36",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "峰峦如聚，波涛如怒，山河表里潼关路。望西都，意踌躇。",
+   "伤心秦汉经行处，宫阙万间都做了土。兴，百姓苦；亡，百姓苦。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1
+   ]
+  ],
+  "b2": [
+   [
+    "峦如聚",
+    "涛如怒",
+    "河表",
+    "潼关路",
+    "踌躇"
+   ],
+   [
+    "心秦汉经行处",
+    "阙",
+    "做了土",
+    "姓苦",
+    "姓苦"
+   ]
+  ],
+  "b3": [
+   [
+    "峦如聚",
+    "涛如怒",
+    "河表里潼关路",
+    "西都",
+    "踌躇"
+   ],
+   [
+    "心秦汉经行处",
+    "阙万间都做了土",
+    "姓苦",
+    "姓苦"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1
+  ],
+  "prelude": "《山坡羊·潼关怀古》。元张养浩。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_37",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 南安军",
+  "title": "《南安军》",
+  "author": "[宋 文天祥]",
+  "kind": "poem",
+  "adir": "j9_37",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "梅花南北路，风雨湿征衣。",
+   "出岭同谁出？归乡如此归！",
+   "山河千古在，城郭一时非。",
+   "饿死真吾志，梦中行采薇。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "花",
+    "路",
+    "雨湿征衣"
+   ],
+   [
+    "岭同",
+    "出",
+    "乡如",
+    "归"
+   ],
+   [
+    "河",
+    "郭",
+    "非"
+   ],
+   [
+    "死真",
+    "志",
+    "行采薇"
+   ]
+  ],
+  "b3": [
+   [
+    "花南北路",
+    "雨湿征衣"
+   ],
+   [
+    "岭同",
+    "出",
+    "乡如",
+    "归"
+   ],
+   [
+    "河千古",
+    "郭一时非"
+   ],
+   [
+    "死真",
+    "志",
+    "中行采薇"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《南安军》。宋文天祥。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_38",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 别云间",
+  "title": "《别云间》",
+  "author": "[明 夏完淳]",
+  "kind": "poem",
+  "adir": "j9_38",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "三年羁旅客，今日又南冠。",
+   "无限山河泪，谁言天地宽。",
+   "已知泉路近，欲别故乡难。",
+   "毅魄归来日，灵旗空际看。"
+  ],
+  "g2": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "g3": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "b2": [
+   [
+    "羁旅客",
+    "冠"
+   ],
+   [
+    "限山河泪",
+    "言天地宽"
+   ],
+   [
+    "知泉路",
+    "别",
+    "乡难"
+   ],
+   [
+    "魄归来",
+    "旗",
+    "看"
+   ]
+  ],
+  "b3": [
+   [
+    "年羁旅客",
+    "日",
+    "南冠"
+   ],
+   [
+    "限山河泪",
+    "言天地宽"
+   ],
+   [
+    "知泉路近",
+    "别",
+    "乡难"
+   ],
+   [
+    "魄归来日",
+    "旗",
+    "际看"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "prelude": "《别云间》。明夏完淳。",
+  "psegs": 1,
+  "srcs": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "j9_39",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 山坡羊·骊山怀古",
+  "title": "《山坡羊·骊山怀古》",
+  "author": "[元 张养浩]",
+  "kind": "poem",
+  "adir": "j9_39",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "骊山四顾，阿房一炬，当时奢侈今何处？只见草萧疏，水萦纡。至今遗恨迷烟树。列国周齐秦汉楚。赢，都变做了土；输，都变做了土。"
+  ],
+  "g2": [
+   [
+    0
+   ]
+  ],
+  "g3": [
+   [
+    0
+   ]
+  ],
+  "b2": [
+   [
+    "山",
+    "顾",
+    "房",
+    "炬",
+    "奢侈",
+    "处",
+    "见草萧疏",
+    "萦纡",
+    "遗恨迷烟树",
+    "国周齐秦汉楚",
+    "变做了土",
+    "变做了土"
+   ]
+  ],
+  "b3": [
+   [
+    "山四顾",
+    "房一炬",
+    "时奢侈今",
+    "处",
+    "见草萧疏",
+    "萦纡",
+    "今遗恨迷烟树",
+    "国周齐秦汉楚",
+    "变做了土",
+    "变做了土"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1
+  ],
+  "prelude": "《山坡羊·骊山怀古》。元张养浩。",
+  "psegs": 1,
+  "srcs": [
+   null
+  ]
+ },
+ {
+  "id": "j9_40",
+  "group": "九年级下册",
+  "unit": "九年级下册 · 朝天子·咏喇叭",
+  "title": "《朝天子·咏喇叭》",
+  "author": "[明 王磐]",
+  "kind": "poem",
+  "adir": "j9_40",
+  "aoff": 1,
+  "intro": true,
+  "lines": [
+   "喇叭，唢呐，曲儿小腔儿大。官船来往乱如麻，全仗你抬声价。军听了军愁，民听了民怕。哪里去辨甚么真共假？眼见的吹翻了这家，吹伤了那家，只吹的水尽鹅飞罢！"
+  ],
+  "g2": [
+   [
+    0
+   ]
+  ],
+  "g3": [
+   [
+    0
+   ]
+  ],
+  "b2": [
+   [
+    "叭",
+    "呐",
+    "儿",
+    "腔儿",
+    "船来往乱如麻",
+    "仗你抬声价",
+    "听了军愁",
+    "听了民怕",
+    "去辨",
+    "么真",
+    "见的吹翻了这家",
+    "伤了那家",
+    "吹的水",
+    "鹅飞罢"
+   ]
+  ],
+  "b3": [
+   [
+    "叭",
+    "呐",
+    "儿小腔儿大",
+    "船来往乱如麻",
+    "仗你抬声价",
+    "听了军愁",
+    "听了民怕",
+    "里去辨甚么真共",
+    "见的吹翻了这家",
+    "伤了那家",
+    "吹的水尽鹅飞罢"
+   ]
+  ],
+  "gran": [
+   "① 一句诗 · 一次一句",
+   "② 一联 · 一次两句",
+   "③ 一首 · 一次全篇"
+  ],
+  "segs": [
+   1
+  ],
+  "prelude": "《朝天子·咏喇叭》。明王磐。",
+  "psegs": 1,
+  "srcs": [
+   null
+  ]
+ }
+];
+
+/* 《大自然的声音》沿用上午已验证的全局词表 */
+const TOC = [{"unit": "九年级上册", "theme": "现代诗 · 古诗词 · 文言文", "items": [["01", "沁园春·雪", "j9_01"], ["02", "我爱这土地", "j9_02"], ["03", "乡愁", "j9_03"], ["04", "岳阳楼记", "j9_04"], ["05", "醉翁亭记", "j9_05"], ["06", "湖心亭看雪", "j9_06"], ["07", "行路难（其一）", "j9_07"], ["08", "酬乐天扬州初逢席上见赠", "j9_08"], ["09", "水调歌头", "j9_09"], ["10", "月夜忆舍弟", "j9_10"], ["11", "长沙过贾谊宅", "j9_11"], ["12", "左迁至蓝关示侄孙湘", "j9_12"], ["13", "商山早行", "j9_13"], ["14", "咸阳城东楼", "j9_14"], ["15", "无题", "j9_15"], ["16", "行香子", "j9_16"], ["17", "丑奴儿·书博山道中壁", "j9_17"]]}, {"unit": "九年级下册", "theme": "文言文 · 诗词曲 · 现代诗", "items": [["18", "鱼我所欲也", "j9_18"], ["19", "唐雎不辱使命", "j9_19"], ["20", "送东阳马生序（节选）", "j9_20"], ["21", "渔家傲·秋思", "j9_21"], ["22", "江城子·密州出猎", "j9_22"], ["23", "破阵子·为陈同甫赋壮词以寄之", "j9_23"], ["24", "满江红", "j9_24"], ["25", "定风波", "j9_25"], ["26", "临江仙·夜登小阁，忆洛中旧游", "j9_26"], ["27", "太常引·建康中秋夜为吕叔潜赋", "j9_27"], ["28", "浣溪沙", "j9_28"], ["29", "曹刿论战", "j9_29"], ["30", "邹忌讽齐王纳谏", "j9_30"], ["31", "出师表", "j9_31"], ["32", "十五从军征", "j9_32"], ["33", "白雪歌送武判官归京", "j9_33"], ["34", "南乡子·登京口北固亭有怀", "j9_34"], ["35", "过零丁洋", "j9_35"], ["36", "山坡羊·潼关怀古", "j9_36"], ["37", "南安军", "j9_37"], ["38", "别云间", "j9_38"], ["39", "山坡羊·骊山怀古", "j9_39"], ["40", "朝天子·咏喇叭", "j9_40"]]}];
+
+const DS3_TRUNK = ["音乐会", "打击乐器", "手风琴", "音乐家", "小雨滴", "房子", "屋顶", "窗户", "树林", "树叶", "森林", "歌手", "歌曲", "声音", "季节", "音乐", "微风", "狂风", "力量", "威力", "小溪", "河流", "大海", "海洋", "合唱", "小曲", "演奏", "翻动", "拂过", "感受到", "感受", "喜欢", "开始", "发出", "汇聚", "充满", "合奏", "敲敲打打", "下雨", "海洋大合唱", "大合唱", "唱", "吹", "流", "玩", "歌", "风", "水"];
+const DS3_MOD  = ["大自然的", "轻轻柔柔", "呢喃细语", "波澜壮阔", "汹涌澎湃", "滴滴答答", "叮叮咚咚", "不一样", "温柔", "雄伟", "激动", "热闹", "轻快", "淙淙", "潺潺", "哗哗", "所有", "每片", "整座", "一首", "一起", "山中", "好像", "不同", "各种"];
+
+
+(function(){
+  "use strict";
+  const $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- 篇目：部编版九年级上、下册 · 全部背诵篇目（40 篇）（数据见 PIECES） ---------- */
+  /* ---------- 默认初始状态（用户要求：全部按默认设置好，一打开就能直接练） ----------
+     · 朗读声音：云扬（沉稳男声）→ voiceIdx = 4
+     · 伴奏风格：音乐二 · 无他遐想 → style = 8
+     · 读完自动循环：开
+     · 互动舞台：开（声音变波浪 + 大字提示）
+     · 舞台显示大字提醒：开
+     · 最后 1 秒揭晓：开
+     · K 歌打分：开
+     · 读完后回放自己的声音：关（用户没要求） */
+  const state = { playing:false, mode:"follow", scope:"ds3", granularity:"short", hintMode:"full", idx:0, rate:1, gap:3000, gapAuto:true, innerGap:280, loop:true, voiceIdx:4, style:8, micfb:true, micWave:true, micText:true, playback:false, score:true, bigScale:1, stageText:true, hintAuto:false, hintEnd:true, fx:true, light:false };
+
+  /* ---------- 音频兜底 ----------
+     这个网页有两种打开方式：
+       ① 完整版（线上链接 / 整个文件夹一起拷贝）：领读用录好的 5 种音色 MP3
+       ② 单文件（手里只有一个 index.html）：audio 目录不存在，MP3 会 404
+     情况 ② 时自动改用浏览器自带的系统语音念，并把提示打在屏幕上，
+     这样至少"能听见"，不至于对着哑巴页面背课文。 */
+  let audioBroken = false, audioWarned = false, bgmWarned = false;
+  function audioAlert(msg){
+    if(audioWarned) return;
+    audioWarned = true;
+    toast(msg);
+  }
+  /* 系统语音朗读：浏览器自带的中文 TTS，不需要任何音频文件 */
+  function speakSynth(text){
+    return new Promise(function(resolve){
+      if(!window.speechSynthesis || !text){ resolve(); return; }
+      try{
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN";
+        u.rate = state.rate; u.pitch = 1;
+        const vs = window.speechSynthesis.getVoices() || [];
+        for(let i=0;i<vs.length;i++){ if(/zh/i.test(vs[i].lang)){ u.voice = vs[i]; break; } }
+        let done = false;
+        function fin(){ if(done) return; done = true; u.onend = null; u.onerror = null; resolve(); }
+        u.onend = fin; u.onerror = fin;
+        window.speechSynthesis.speak(u);
+        setTimeout(fin, Math.max(4000, text.length * 450));
+      }catch(e){ resolve(); }
+    });
+  }
+  let lines = [];
+  let lineAudio = [];
+  let voiceList = [];
+  let abortFlag = false;
+  let waitResolve = null;
+
+  /* 当前篇目 */
+  function curPiece(){
+    for(let i=0;i<PIECES.length;i++) if(PIECES[i].id === state.scope) return PIECES[i];
+    return PIECES[0];
+  }
+
+  /* ---------- 背景主题：按篇目换肤 + 轻粒子 ---------- */
+  const THEME_MAP = {
+    suojian:"campus", wangdongting:"ink", shanxing:"ink", yeshu:"ink",
+    qitian:"autumn", y2:"autumn", y3:"fairy", y4:"predict", y6:"landscape",
+    luzhai:"ink", wangtianmen:"ink", yinhushan:"ink",
+    ds3:"nature", ds3p2:"nature", ds3p3:"nature", y7:"ink", smg:"ink", y8:"scroll"
+  };
+  const FX_CONF = {
+    campus:{n:12, dir:"fall", size:[6,10]},
+    autumn:{n:16, dir:"fall", size:[7,12]},
+    fairy:{n:14, dir:"rise", size:[6,11]},
+    predict:{n:12, dir:"rise", size:[5,9]},
+    landscape:{n:12, dir:"rise", size:[6,10]},
+    nature:{n:16, dir:"fall", size:[6,10]},
+    ink:{n:6, dir:"rise", size:[4,7]},
+    scroll:{n:10, dir:"rise", size:[6,9]}
+  };
+
+  /* ---------- Canvas 动态背景：呼吸光晕 + 漂浮光斑，朗读时随声音起伏 ---------- */
+  const bgCv = $("#bgCanvas");
+  const bgCtx = bgCv ? bgCv.getContext("2d") : null;
+  let bgW = 0, bgH = 0, bgParts = [], bgRAF = 0, bgTheme = "ink";
+
+  function bgResize(){
+    if(!bgCv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    bgW = window.innerWidth; bgH = window.innerHeight;
+    bgCv.width = Math.round(bgW*dpr); bgCv.height = Math.round(bgH*dpr);
+    if(bgCtx) bgCtx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener("resize", bgResize);
+
+  function rgbaFromCss(css, a){
+    css = (css||"").trim();
+    if(css.charAt(0) === "#"){
+      const n = parseInt(css.slice(1),16);
+      return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+    }
+    const m = css.match(/rgba?\(([^)]+)\)/);
+    if(m){ const p = m[1].split(",").map(s=>parseFloat(s)); return `rgba(${p[0]},${p[1]},${p[2]},${a})`; }
+    return `rgba(255,255,255,${a})`;
+  }
+
+  function buildBgParts(){
+    bgParts = [];
+    if(!state.fx || !bgCtx) return;
+    const c = FX_CONF[bgTheme] || FX_CONF.ink;
+    const n = Math.round(c.n*1.6);
+    for(let i=0;i<n;i++){
+      bgParts.push({
+        x: Math.random()*bgW, y: Math.random()*bgH,
+        r: c.size[0] + Math.random()*(c.size[1]-c.size[0]) + 1.5,
+        vx: (Math.random()-.5)*.18,
+        vy: c.dir === "fall" ? .12+Math.random()*.28 : -(.12+Math.random()*.28),
+        ph: Math.random()*Math.PI*2, dir: c.dir,
+        drift: .4+Math.random()*.8
+      });
+    }
+  }
+
+  function bgLoop(now){
+    bgRAF = requestAnimationFrame(bgLoop);
+    if(!bgCtx) return;
+    if(!state.fx){ bgCtx.clearRect(0,0,bgW,bgH); return; }
+    const t = now/1000;
+    const cs = getComputedStyle(document.body);
+    const glow = cs.getPropertyValue("--glow1").trim();
+    const particle = cs.getPropertyValue("--particle").trim();
+    const glowOp = parseFloat(cs.getPropertyValue("--glowOp")) || 1;
+    const voice = (typeof stageLevel !== "undefined") ? Math.min(1, stageLevel) : 0;
+    const breathe = .5 + .5*Math.sin(t*.8);
+
+    bgCtx.clearRect(0,0,bgW,bgH);
+
+    // 中心呼吸光晕（朗读时随声音增强）
+    const rg = bgCtx.createRadialGradient(bgW/2, bgH*.46, 10, bgW/2, bgH*.46, Math.max(bgW,bgH)*.62);
+    const halo = (.11 + .12*breathe + .22*voice) * glowOp;
+    rg.addColorStop(0, rgbaFromCss(glow, halo));
+    rg.addColorStop(1, "rgba(0,0,0,0)");
+    bgCtx.fillStyle = rg; bgCtx.fillRect(0,0,bgW,bgH);
+
+    bgCtx.globalCompositeOperation = "lighter";
+
+    // 稀疏点阵微光（亮度随时间缓慢起伏，借鉴舞台点阵）
+    const cols = 26, rows = 8;
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        const x = bgW*(c+.5)/cols, y = bgH*(r+.5)/rows;
+        const wv = .5+.5*Math.sin(t*.9 + c*.5 + r*.4);
+        const a = (.03 + .07*wv)*glowOp;
+        bgCtx.fillStyle = rgbaFromCss(particle, a);
+        bgCtx.beginPath(); bgCtx.arc(x, y, 1.4, 0, 6.2832); bgCtx.fill();
+      }
+    }
+
+    // 漂浮光斑：外层柔晕 + 内层亮核（缓慢漂移 + 闪烁）
+    for(const p of bgParts){
+      p.x += p.vx + Math.sin(t*p.drift + p.ph)*.15;
+      p.y += p.vy;
+      if(p.dir === "fall" && p.y > bgH+20){ p.y = -20; p.x = Math.random()*bgW; }
+      if(p.dir === "rise" && p.y < -20){ p.y = bgH+20; p.x = Math.random()*bgW; }
+      if(p.x < -20) p.x = bgW+20; else if(p.x > bgW+20) p.x = -20;
+      const tw = .35 + .65*(.5+.5*Math.sin(t*1.3+p.ph));
+      const a = tw*.5*(.45+.5*voice)*glowOp;
+      bgCtx.fillStyle = rgbaFromCss(particle, a*.32);
+      bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.r*2.2, 0, 6.2832); bgCtx.fill();
+      bgCtx.fillStyle = rgbaFromCss(particle, Math.min(1, a*1.5));
+      bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.r, 0, 6.2832); bgCtx.fill();
+    }
+    bgCtx.globalCompositeOperation = "source-over";
+  }
+
+  function applyTheme(){
+    const p = curPiece();
+    const t = THEME_MAP[p.adir] || "ink";
+    bgTheme = t;
+    document.body.dataset.theme = t;
+    buildBgParts();
+  }
+  function applyMode(){ document.body.dataset.mode = state.mode; }
+  function applyLight(){ document.body.classList.toggle("light", state.light); }
+  function flashState(kind){
+    const g = $("#stateGlow");
+    if(!g) return;
+    g.className = kind;
+    clearTimeout(flashState._t);
+    flashState._t = setTimeout(function(){ g.className = ""; }, kind === "dim" ? 600 : 1600);
+  }
+
+  function getLines(){
+    const p = curPiece();
+    return p ? p.lines.slice() : [];
+  }
+
+  /* ---------- 舞台提词：全部显示 / 挖空 / 只留横线 ---------- */
+  /* 每篇自带词表：② 档挖主干，③ 档挖主干+修饰语；古诗按意象词挖 */
+  function buildWordRe(words){
+    var uniq = [];
+    words.forEach(function(w){ if(w && uniq.indexOf(w) < 0) uniq.push(w); });
+    uniq.sort(function(a,b){ return b.length - a.length; });
+    if(!uniq.length) return null;
+    return new RegExp("(" + uniq.join("|") + ")", "g");
+  }
+  /* 课文篇目沿用上午的全局词表 */
+  const TRUNK_RE = buildWordRe(DS3_TRUNK);
+  const BLANK_RE = buildWordRe(DS3_TRUNK.concat(DS3_MOD));
+
+  /* 取某一篇某一行在当前档位要挖的词表：② 只挖主干 / ③ 主干+修饰 */
+  function wordsOfLine(p, i, level){
+    if(!p.b2){                       /* 课文：沿用上午的全局词表 */
+      return (level === "trunk") ? DS3_TRUNK : DS3_TRUNK.concat(DS3_MOD);
+    }
+    const src = (level === "trunk") ? p.b2 : p.b3;
+    return (src && src[i]) ? src[i] : [];
+  }
+
+  /* 单行的挖空位置：[{s,e,w}]，按词长降序、最靠左优先匹配 */
+  function lineSpans(text, words){
+    const ws = [];
+    words.forEach(function(w){ if(w && ws.indexOf(w) < 0) ws.push(w); });
+    ws.sort(function(a,b){ return b.length - a.length; });
+    const spans = [];
+    let i = 0;
+    while(i < text.length){
+      let hit = null;
+      for(let k=0;k<ws.length;k++){
+        if(text.substr(i, ws[k].length) === ws[k]){ hit = ws[k]; break; }
+      }
+      if(hit){ spans.push({ s:i, e:i+hit.length, w:hit }); i += hit.length; }
+      else i++;
+    }
+    return spans;
+  }
+
+  /* 一个单元（可能跨多行）的挖空位置：逐行算好再拼，合并成整句时位置依然准确 */
+  function unitSpans(srcIdx, level){
+    const p = curPiece();
+    const spans = [];
+    let off = 0;
+    srcIdx.forEach(function(i){
+      const line = p.lines[i];
+      if(!line) return;
+      lineSpans(line, wordsOfLine(p, i, level)).forEach(function(sp){
+        spans.push({ s: off + sp.s, e: off + sp.e, w: sp.w });
+      });
+      off += line.length;
+    });
+    return spans;
+  }
+
+  /* 当前档位的挖空位置 */
+  function blankSpansFor(text, srcIdx){
+    const level = (state.hintMode === "trunk") ? "trunk" : "blank";
+    let spans = unitSpans(srcIdx, level);
+    /* ② 档若这一单元没挖到东西（整句都是修饰语），就退回挖修饰语 */
+    if(state.hintMode === "trunk" && spans.length === 0){
+      spans = unitSpans(srcIdx, "blank");
+    }
+    return mergeSpans(spans);
+  }
+
+  /* 合并相邻/重叠的空位：两个词组挨在一起时连成一段横线，
+     答案也拼成一整块，点一下就能一次看到（如「空山」+「不见」→「空山不见」） */
+  function mergeSpans(spans){
+    if(!spans || spans.length < 2) return spans || [];
+    const sorted = spans.slice().sort(function(a,b){ return a.s - b.s || a.e - b.e; });
+    const out = [];
+    sorted.forEach(function(sp){
+      const last = out[out.length - 1];
+      if(last && sp.s <= last.e){
+        last.e = Math.max(last.e, sp.e);
+        last.w += sp.w;
+      } else {
+        out.push({ s: sp.s, e: sp.e, w: sp.w });
+      }
+    });
+    return out;
+  }
+
+  function applyBlanks(text, srcIdx){
+    const spans = blankSpansFor(text, srcIdx);
+    if(!spans.length) return text;
+    let out = "", last = 0;
+    spans.forEach(function(sp){
+      out += text.slice(last, sp.s) + "＿".repeat(sp.w.length);
+      last = sp.e;
+    });
+    return out + text.slice(last);
+  }
+  function outlineText(text){
+    return text.replace(/[\u4e00-\u9fa5]/g, "＿");
+  }
+  function pickHint(text, srcIdx){
+    if(state.hintMode === "trunk" || state.hintMode === "blank") return applyBlanks(text, srcIdx);
+    if(state.hintMode === "outline") return outlineText(text);
+    return text;
+  }
+
+  /* 挖空版：每个空都是可点击的，点一下显示答案，再点一下盖回去 */
+  function escSoft(t){
+    return Array.prototype.map.call(t, function(ch){
+      return escHtml(ch) + (/[\u4e00-\u9fa5]/.test(ch) ? "<wbr>" : "");
+    }).join("");
+  }
+  function blankSpan(answer, count){
+    var mask = "\u3000".repeat(count);
+    return '<span class="blank" data-ans="' + escHtml(answer) + '" data-mask="' + mask + '">' + mask + "</span><wbr>";
+  }
+  function hintHTML(text, srcIdx){
+    if(state.hintMode === "trunk" || state.hintMode === "blank"){
+      var spans = blankSpansFor(text, srcIdx);
+      if(!spans.length) return escHtml(text);
+      var out = [], last = 0;
+      spans.forEach(function(sp){
+        if(sp.s > last) out.push(escSoft(text.slice(last, sp.s)));
+        out.push(blankSpan(sp.w, sp.w.length));
+        last = sp.e;
+      });
+      if(last < text.length) out.push(escSoft(text.slice(last)));
+      return out.join("");
+    }
+    if(state.hintMode === "outline"){
+      return Array.prototype.map.call(text, function(ch){
+        if(/[\u4e00-\u9fa5]/.test(ch)) return blankSpan(ch, 1);
+        return escHtml(ch);
+      }).join("");
+    }
+    return escHtml(text);
+  }
+
+  /* ---------- 挖空答案：没出声自动补全 / 最后 1 秒揭晓 ---------- */
+  function escHtml(t){
+    return String(t).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+  /* 把句子里“被挖掉的部分”用金色高亮拼回来 */
+  function revealHTML(text, srcIdx){
+    if(state.hintMode === "trunk" || state.hintMode === "blank"){
+      var spans = blankSpansFor(text, srcIdx);
+      if(!spans.length) return escHtml(text);
+      var out = [], last = 0;
+      spans.forEach(function(sp){
+        if(sp.s > last) out.push(escHtml(text.slice(last, sp.s)));
+        out.push('<span class="fill">' + escHtml(sp.w) + "</span>");
+        last = sp.e;
+      });
+      if(last < text.length) out.push(escHtml(text.slice(last)));
+      return out.join("");
+    }
+    if(state.hintMode === "outline"){
+      return escHtml(text).replace(/[\u4e00-\u9fa5]/g, function(ch){
+        return '<span class="fill">' + ch + "</span>";
+      });
+    }
+    return escHtml(text);
+  }
+  /* 按可用宽度算字号：按“每行约 14 字”决定行数，再用真实布局校正 */
+  function fitBigText(text){
+    var bt = $("#stageBigText");
+    var cn = text.replace(/[，；：。！？…、,.;:!?\s]/g, "").length;
+    var ems = 0;
+    Array.prototype.forEach.call(text, function(ch){
+      if(/[\u4e00-\u9fa5]/.test(ch)) ems += 1;
+      else if(/[，；：。！？…、,.;:!?]/.test(ch)) ems += 0.55;
+      else if(/\s/.test(ch)) ems += 0.32;
+      else ems += 0.6;
+    });
+    if(ems <= 0) ems = 1;
+    var box = Math.min(920, (window.innerWidth || 1000) * 0.94) - 48;
+    var lines = 1, size = box / ems * 0.94;
+    for(var L = 1; L <= 4; L++){
+      var sc = box / (ems / L) * 0.94;
+      if(sc >= 30 || L === 4){ lines = L; size = Math.min(sc, L === 1 ? 88 : 64); break; }
+    }
+    size = Math.max(24, size) * (state.bigScale || 1);
+    bt.style.letterSpacing = ems > 14 ? "0" : "";
+    bt.style.fontSize = size.toFixed(1) + "px";
+    $("#waveCanvas").style.height = (state.mode === "freestyle")
+      ? (lines >= 4 ? "10vh" : (lines === 3 ? "12vh" : (lines === 2 ? "18vh" : "26vh")))
+      : (lines >= 4 ? "18vh" : (lines === 3 ? "22vh" : (lines === 2 ? "30vh" : "40vh")));
+
+    /* 布局完成后按真实行数收敛 */
+    requestAnimationFrame(function(){
+      var guard = 0;
+      function curLines(){
+        var lh = parseFloat(getComputedStyle(bt).lineHeight) || (size * 1.32);
+        return Math.max(1, Math.round((bt.scrollHeight - 24) / lh));
+      }
+      while(curLines() > lines && size > 24*(state.bigScale||1) && guard++ < 40){
+        size -= 1;
+        bt.style.fontSize = size.toFixed(1) + "px";
+      }
+    });
+    return cn;
+  }
+  /* 揭晓答案：把整句完整显示，挖空处金色高亮 */
+  function revealStage(reason){
+    if(!state.stageText || state.hintMode === "full") return;
+    if(hintRevealed) return;   // 已经揭示过答案，不重复渲染
+    if(!currentTarget) return;
+    if($("#stageOverlay").style.display !== "flex") return;
+    var bt = $("#stageBigText");
+    if(!bt) return;
+    bt.innerHTML = revealHTML(currentTarget, currentSrc);
+    bt.classList.remove("hint-outline");
+    bt.classList.add("revealed");
+    bt.style.display = "block";
+    fitBigText(currentTarget);
+    hintRevealed = true;
+    if(reason === "nosound") hintNote = "没听到你的声音，答案先给你看～ 跟着念一遍";
+  }
+
+  var hintTimer = null, hintEndTimer = null, hintPeak = 0, hintT0 = 0, hintRevealed = false;
+  function hintFollowStop(){
+    if(hintTimer){ clearInterval(hintTimer); hintTimer = null; }
+    if(hintEndTimer){ clearTimeout(hintEndTimer); hintEndTimer = null; }
+  }
+  function hintFollowStart(text, gapMs){
+    hintFollowStop();
+    hintNote = "";
+    if(!state.stageText) return;
+    if(!state.micfb && state.mode !== "freestyle") return;
+    if(state.hintMode === "full") return;
+    hintT0 = performance.now(); hintPeak = 0; hintRevealed = false;
+    hintNote = state.mode === "freestyle" ? "自己背一遍 · 想不起来就点一下空格看词" : "想不起来？点一下空格，答案马上出来";
+    /* 自由练习不提前泄题：等背完（时间到 / 点“背完了”）再亮答案 */
+    if(state.hintEnd && state.mode !== "freestyle"){
+      var delay = gapMs > 2400 ? gapMs - 1000 : Math.max(400, gapMs * 0.55);
+      hintEndTimer = setTimeout(function(){ revealStage("end"); }, delay);
+    }
+  }
+
+  /* ---------- 自由练习：不领读，看挖空自己背 ---------- */
+  /* 给足思考时间：按字数算，最短 5 秒，最长 26 秒 */
+  function reciteGap(text){
+    var n = text.replace(/[，；：。！？…、,.;:!?\s]/g, "").length;
+    return Math.max(5000, Math.min(26000, 1800 + n * 950));
+  }
+  function showReciteStage(text){
+    if(!state.stageText) return;
+    currentTarget = text;
+    var bt = $("#stageBigText");
+    bt.innerHTML = hintHTML(text, currentSrc);
+    bt.style.display = "block";
+    bt.classList.remove("revealed");
+    bt.classList.toggle("hint-outline", state.hintMode === "outline");
+    fitBigText(text);
+    $("#stageTop").textContent = "🎤 自己背一遍 · 不领读";
+    $("#stageClose").textContent = "✅ 背完了";
+    $("#stageOverlay").classList.add("fs");
+    $("#stageOverlay").style.display = "flex";
+    $("#waveCanvas").style.display = "block";
+    drawStage();
+  }
+  function hideReciteStage(){
+    cancelAnimationFrame(waveRAF);
+    $("#stageOverlay").style.display = "none";
+    stageLevel = 0; hintNote = "";
+  }
+  /* 一句自由背诵的完整流程 */
+  async function runRecite(text){
+    currentTarget = text;
+    currentSrc = lineAudio[state.idx] || [0];
+    setActive(state.idx, "yourturn");
+    var useMic = state.micfb || state.playback || state.score;
+    if(useMic) await micCaptureStart();
+    if($("#stageOverlay").style.display !== "flex") showReciteStage(text);
+
+    var gapMs = reciteGap(text);
+    hintFollowStart(text, gapMs);
+
+    /* 背完自动收尾：出过声，且连续 3 秒没声音，就认为背完了 */
+    var voicedMs = 0, silentMs = 0;
+    var mon = setInterval(function(){
+      if(!state.playing || abortFlag){ clearInterval(mon); return; }
+      if(stageLevel > 0.07){ voicedMs += 150; silentMs = 0; }
+      else if(voicedMs > 0){ silentMs += 150; }
+      if(voicedMs > 2500 && silentMs > 3000 && waitResolve){
+        clearInterval(mon);
+        var r = waitResolve; waitResolve = null; r();
+      }
+    }, 150);
+
+    await wait(gapMs);
+    clearInterval(mon);
+    hintFollowStop();
+
+    if(!state.playing || abortFlag){
+      if(micStream || micRecorder) micCaptureStop(); else hideReciteStage();
+      return;
+    }
+    if(state.hintEnd) revealStage("end");
+    await wait(state.hintEnd ? 2400 : 900);
+    if(micStream || micRecorder) micCaptureStop(); else hideReciteStage();
+  }
+
+  /* 按"跟读粒度"把本篇内容组装成朗读单元：短句 / 整句 / 两句 */
+  /* 每个单元记 src（它包含的源行下标），挖空时据此取词表 */
+  function buildUnits(){
+    const p = curPiece();
+    const units = [];
+    const arr = p.lines;
+    const g2 = p.g2 || [];
+    const g3 = p.g3 || [];
+    if(state.granularity === "short"){
+      arr.forEach(function(t,i){ units.push({ text:t, src:[i] }); });
+    }else if(state.granularity === "sentence"){
+      g2.forEach(function(g){
+        units.push({ text: g.map(function(i){ return arr[i]; }).join(""), src: g.slice() });
+      });
+    }else{
+      g3.forEach(function(g){
+        units.push({ text: g.map(function(i){ return arr[i]; }).join(""), src: g.slice() });
+      });
+    }
+    return units;
+  }
+
+  function rebuildUnits(){
+    const units = buildUnits();
+    lines = units.map(function(u){ return u.text; });
+    lineAudio = units.map(function(u){ return u.src; });
+  }
+
+  function unitLabel(){
+    const p = curPiece();
+    const g = p.gran || [];
+    const clean = function(t, dft){ return (t || "").replace(/^[①②③]\s*/, "").split(" · ")[0] || dft; };
+    if(state.granularity === "sentence") return clean(g[1], "整句");
+    if(state.granularity === "pair")   return clean(g[2], "两句组");
+    return clean(g[0], "小句");
+  }
+
+  function toast(msg){
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+
+  function renderLyrics(){
+    const box = $("#lyrics"); box.innerHTML = "";
+    lines.forEach(function(text,i){
+      const d = document.createElement("div");
+      d.className = "line";
+      d.innerHTML = '<span class="num">' + String(i+1).padStart(2,"0") + '</span> ' + text;
+      d.addEventListener("click", function(){
+        state.idx = i;
+        const wasPlaying = state.playing;
+        if(wasPlaying) stop();
+        setActive(i,"reading");
+        if(wasPlaying) start();
+      });
+      box.appendChild(d);
+    });
+    updateProgress();
+  }
+
+  function setActive(idx, phase){
+    document.querySelectorAll(".line").forEach(function(el,i){
+      el.classList.toggle("active", i===idx && phase==="reading");
+      el.classList.toggle("yourturn", i===idx && phase==="yourturn");
+      el.classList.toggle("dim", i!==idx);
+    });
+    const badge = $("#badge");
+    if(phase === "reading"){
+      badge.className = "badge reading";
+      badge.textContent = state.mode === "silent" ? "👀 看着字 · 心里跟读" : "🔊 听我领读 · 注意听节奏";
+    }else if(phase === "yourturn"){
+      badge.className = "badge turn";
+      badge.textContent = state.mode === "freestyle" ? "🎤 自己背！想不起来就点空格" : "🎤 轮到你了！跟着喊～";
+    }else{
+      badge.className = "badge";
+      badge.textContent = "准备就绪 · 点“开始喊麦”";
+    }
+    if(idx >= 0 && phase === "yourturn") beat.accent();
+  }
+
+  function scrollToActive(){
+    const el = $(".line.active, .line.yourturn");
+    const box = $("#lyrics");
+    if(el && box){
+      box.scrollTo({ top: el.offsetTop - box.clientHeight/2 + el.clientHeight/2, behavior:"smooth" });
+    }
+  }
+
+  function updateProgress(){
+    $("#bar").style.width = (lines.length ? state.idx/lines.length*100 : 0) + "%";
+    $("#ptext").textContent = "第 " + state.idx + " / " + lines.length + " 句 · " + unitLabel();
+  }
+
+  /* ---------- 可中断的等待 ---------- */
+  function wait(ms){
+    return new Promise(function(res){
+      const timer = setTimeout(function(){ waitResolve=null; res(); }, ms);
+      waitResolve = function(){ clearTimeout(timer); res(); };
+    });
+  }
+
+  /* ---------- 麦克风反馈：实时音量 + 跟读回放 ---------- */
+  let micStream=null, micCtx=null, micAnalyser=null, micRecorder=null, micChunks=[], meterRAF=0, micDenied=false;
+  let stageLevel=0, hintNote="";
+  let speechRec=null, speechFinal="", currentTarget="", currentSrc=[0], speechWantOn=false, speechRetry=0, speechGotResult=false;
+
+  function hasSpeech(){
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  }
+  function setRecogStatus(text, kind){
+    const el=$("#recogStatus");
+    if(!el) return;
+    el.textContent = "识别状态：" + text;
+    el.className = "recog-status" + (kind ? " "+kind : "");
+  }
+  function cleanChars(s){
+    return (s||"").replace(/[，。；：！？…、"\u201c\u201d\u2018\u2019'\s]/g,"").split("");
+  }
+  function compareRead(said, target){
+    const t=cleanChars(target), s=cleanChars(said), used=new Array(s.length).fill(false);
+    const marks=t.map(function(ch){
+      for(let i=0;i<s.length;i++){ if(!used[i] && s[i]===ch){ used[i]=true; return {ch:ch,ok:true}; } }
+      return {ch:ch,ok:false};
+    });
+    const hit=marks.filter(function(m){return m.ok;}).length;
+    return {marks:marks, hit:hit, total:t.length};
+  }
+  function renderSpeech(text){
+    $("#recogHeard").textContent = text || "（没听清，再读大声点～）";
+    const r=compareRead(text, currentTarget);
+    let h="";
+    r.marks.forEach(function(m){ h+='<span class="'+(m.ok?'ok':'bad')+'">'+m.ch+'</span>'; });
+    $("#recogCmp").innerHTML=h;
+    $("#recogScore").textContent = r.total ? ("读对 "+r.hit+" / "+r.total+" 字"+(r.hit===r.total?" · 全对，太棒了！":"")) : "";
+  }
+  function startSpeech(){
+    if(!state.micText) return;
+    if(!hasSpeech()){
+      $("#recogHeard").innerHTML='<span class="hint">当前浏览器不支持语音转字，波浪照常玩～<br>请用 Chrome / Edge 独立打开这个链接。</span>';
+      return;
+    }
+    speechWantOn=true; speechRetry=0; speechFinal=""; speechGotResult=false;
+    $("#recogHeard").textContent="（你一开口，这里就显示你读的字）";
+    $("#recogCmp").innerHTML=""; $("#recogScore").textContent="";
+    setRecogStatus("正在连接语音服务…","warn");
+    launchSpeech();
+    // 6 秒内若还没连上，给出明确诊断
+    setTimeout(function(){
+      if(speechWantOn && !speechGotResult && speechRetry===0){
+        setRecogStatus("还在连接…如果一直这样，多半是浏览器语音服务连不上（见下方提示）","warn");
+      }
+    }, 6000);
+  }
+  function launchSpeech(){
+    if(!speechWantOn || !hasSpeech()) return;
+    try{
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      const r=new SR();
+      r.lang="zh-CN"; r.continuous=true; r.interimResults=true;
+      r.onstart=function(){
+        setRecogStatus("已连接 · 正在听你读，开口试试","ok");
+      };
+      r.onresult=function(e){
+        speechGotResult=true; speechRetry=0;
+        let interim="";
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const t=e.results[i][0].transcript;
+          if(e.results[i].isFinal) speechFinal+=t; else interim+=t;
+        }
+        setRecogStatus("识别成功 · 正在显示你读的字","ok");
+        renderSpeech(speechFinal+interim);
+      };
+      r.onerror=function(e){
+        // 停顿导致的 no-speech 属正常，交给 onend 自动续听，不打断显示
+        if(e.error==="no-speech" || e.error==="aborted") return;
+        // 网络/服务不可用：国内 Chrome 常见，明确诊断 + 有限重试
+        if(e.error==="network" || e.error==="service-not-allowed"){
+          speechRetry++;
+          if(speechRetry>=2){
+            speechWantOn=false;
+            setRecogStatus("语音服务连不上（"+(e.error==="network"?"网络":"服务被限")+"）","err");
+            $("#recogHeard").innerHTML='<span class="hint">浏览器语音识别连不上服务器。<br><b>请改用 Microsoft Edge 浏览器</b>打开本链接，它用的识别服务在国内可用；<br>或在浏览器设置里允许语音/麦克风。波浪和其他功能不受影响。</span>';
+          }else{
+            setRecogStatus("连接失败，正在重试…","warn");
+          }
+          return;
+        }
+        // 权限被拒等：给明确提示
+        if(e.error==="not-allowed" || e.error==="audio-capture"){
+          speechWantOn=false;
+          setRecogStatus("权限没开 · 请允许麦克风","err");
+          $("#recogHeard").innerHTML='<span class="hint">麦克风/语音识别权限没开。<br>请点浏览器地址栏的锁图标 → 允许麦克风，然后再试。</span>';
+        }
+      };
+      r.onend=function(){
+        // 浏览器在静音几秒后会自动结束识别；只要我们还想听，就自动续上
+        if(speechWantOn) setTimeout(launchSpeech, 120);
+      };
+      speechRec=r;
+      r.start();
+    }catch(err){
+      // start 可能因上一次未完全关闭而抛错，稍后重试
+      if(speechWantOn) setTimeout(launchSpeech, 200);
+    }
+  }
+  function stopSpeech(){
+    speechWantOn=false;
+    if(speechRec){
+      try{ speechRec.onresult=null; speechRec.onerror=null; speechRec.onend=null; speechRec.stop(); }catch(e){}
+      speechRec=null;
+    }
+  }
+
+  /* ---------- 语音转字独立自检 ---------- */
+  let srTestRec=null, srTestTimer=null, srTestWant=false;
+  function srTestStatus(t,k){
+    const el=$("#srTestStatus");
+    if(el){ el.textContent="识别状态："+t; el.className="recog-status"+(k?" "+k:""); }
+  }
+  function srTestStart(){
+    if(!hasSpeech()){
+      srTestStatus("当前浏览器不支持语音转字","err");
+      $("#srTestHeard").innerHTML='<span class="hint">请改用 Chrome / Edge 独立打开这个链接。</span>';
+      $("#srTestOverlay").style.display="flex";
+      return;
+    }
+    srTestWant=true;
+    $("#srTestOverlay").style.display="flex";
+    $("#srTestHeard").textContent="（说一句话试试）";
+    $("#srTestCount").textContent="";
+    srTestStatus("正在连接语音服务…","warn");
+    srTestLaunch();
+    clearTimeout(srTestTimer);
+    srTestTimer=setTimeout(function(){ if(srTestWant){ srTestWant=false; if(srTestRec){try{srTestRec.stop();}catch(e){}} srTestStatus("测试结束（8秒）", srTestGot?"ok":"warn"); } }, 8000);
+  }
+  let srTestGot=false;
+  function srTestLaunch(){
+    if(!srTestWant || !hasSpeech()) return;
+    try{
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      const r=new SR();
+      r.lang="zh-CN"; r.continuous=true; r.interimResults=true;
+      r.onstart=function(){ srTestStatus("已连接 · 请开口说话","ok"); };
+      r.onresult=function(e){
+        srTestGot=true;
+        let txt="";
+        for(let i=0;i<e.results.length;i++) txt+=e.results[i][0].transcript;
+        $("#srTestHeard").textContent=txt;
+        $("#srTestCount").textContent="已识别 "+txt.replace(/\s/g,"").length+" 个字";
+        srTestStatus("识别成功！","ok");
+      };
+      r.onerror=function(e){
+        if(e.error==="no-speech"||e.error==="aborted") return;
+        if(e.error==="network"||e.error==="service-not-allowed"){
+          srTestWant=false;
+          srTestStatus("语音服务连不上（"+(e.error==="network"?"网络":"服务被限")+"）","err");
+          $("#srTestHeard").innerHTML='<span class="hint">浏览器语音识别连不上服务器，<b>请改用 Microsoft Edge 浏览器</b>打开本链接——它的识别服务在国内可用。</span>';
+          return;
+        }
+        if(e.error==="not-allowed"||e.error==="audio-capture"){
+          srTestWant=false;
+          srTestStatus("权限没开 · 请允许麦克风","err");
+        }
+      };
+      r.onend=function(){ if(srTestWant) setTimeout(srTestLaunch,120); };
+      srTestRec=r;
+      r.start();
+    }catch(err){ if(srTestWant) setTimeout(srTestLaunch,200); }
+  }
+  function srTestClose(){
+    srTestWant=false;
+    clearTimeout(srTestTimer);
+    if(srTestRec){ try{ srTestRec.onresult=null; srTestRec.onerror=null; srTestRec.onend=null; srTestRec.stop(); }catch(e){} srTestRec=null; }
+    $("#srTestOverlay").style.display="none";
+  }
+
+  /* ---------- K歌打分：基于麦克风音量/时长，本地计算，不依赖网络 ---------- */
+  let scoreSamples=[], scoreRAF=0, scoreCapturing=false, scoreLevelNow=0;
+  const scoreHistory=[];
+
+  function scoreSampleLoop(){
+    if(!scoreCapturing || !micAnalyser) return;
+    const d=new Uint8Array(micAnalyser.fftSize);
+    micAnalyser.getByteTimeDomainData(d);
+    let s=0;
+    for(let i=0;i<d.length;i++){ const v=(d[i]-128)/128; s+=v*v; }
+    const rms=Math.sqrt(s/d.length);
+    scoreLevelNow=Math.max(scoreLevelNow*0.9, rms);
+    scoreSamples.push({t:performance.now(), rms:rms});
+    scoreRAF=requestAnimationFrame(scoreSampleLoop);
+  }
+  function scoreBegin(){
+    scoreSamples=[]; scoreLevelNow=0; scoreCapturing=true;
+    if(micAnalyser) scoreSampleLoop();
+  }
+  function scoreEnd(targetText){
+    scoreCapturing=false;
+    cancelAnimationFrame(scoreRAF);
+    if(!state.score) return null;
+    const dur = (scoreSamples.length > 1) ? (scoreSamples[scoreSamples.length-1].t-scoreSamples[0].t) : 0;
+    if(dur < 150 || scoreSamples.length < 5) return null;  // 跟读太短，不评分
+
+    let audible=0, sumRms=0, peak=0, voicedFrames=0;
+    scoreSamples.forEach(function(x){
+      sumRms+=x.rms; if(x.rms>peak) peak=x.rms;
+      if(x.rms>0.012){ audible++; voicedFrames++; }
+    });
+    const avg=sumRms/scoreSamples.length;
+    const speakRatio = voicedFrames/scoreSamples.length;     // 有多少比例时间在出声
+    const charCount = cleanChars(targetText).length || 4;
+    const expectedMs = Math.max(1000, charCount*320);        // 这句大概该读多久
+    const durRatio = dur/expectedMs;                          // 实际读了多久
+    const loud = Math.min(1, peak/0.18);                      // 音量是否够
+
+    // 综合分：出声占比 + 时长够不够 + 音量；没出声则直接低分
+    let score = 0;
+    score += Math.min(1, speakRatio/0.55) * 45;              // 出声占比占45分
+    score += Math.min(1, durRatio/0.8) * 35;                 // 时长占35分
+    score += loud * 20;                                       // 音量占20分
+    score = Math.round(Math.max(0, Math.min(100, score)));
+    // 没怎么出声：把分数压到很低，避免"没读也得高分"
+    if(speakRatio < 0.10){
+      score = Math.min(score, 15);
+    }else if(speakRatio < 0.22){
+      score = Math.min(score, 38);
+    }
+
+    let grade, cmt, color;
+    if(speakRatio < 0.10 || score < 25){
+      grade="MISS"; cmt="这句没跟上，再来一遍！"; color="#ff5d8f";
+    }else if(score >= 88){
+      grade="PERFECT"; cmt="完美！字正腔圆 🎉"; color="#ffd166";
+    }else if(score >= 68){
+      grade="GREAT"; cmt="很棒，跟上节奏了！"; color="#7dffc4";
+    }else if(score >= 45){
+      grade="GOOD"; cmt="不错，再响亮点更好"; color="#00e5ff";
+    }else{
+      grade="MISS"; cmt="有点没跟上，大声读试试"; color="#ff5d8f";
+    }
+    return {score:score, grade:grade, cmt:cmt, color:color};
+  }
+  function spawnFx(grade){
+    var layer=document.querySelector(".fx-layer");
+    if(!layer){ layer=document.createElement("div"); layer.className="fx-layer"; document.body.appendChild(layer); }
+    var colors={PERFECT:["#ffd166","#fff3c4","#ff3cac","#00e5ff"],GREAT:["#7dffc4","#4ade80","#00e5ff"],GOOD:["#00e5ff","#9ff6ff"]}[grade];
+    if(!colors) return;
+    var n=grade==="PERFECT"?30:grade==="GREAT"?18:10;
+    for(var i=0;i<n;i++){
+      var p=document.createElement("div");
+      p.className="fx-particle"+(Math.random()>0.5?" star":"");
+      var ang=Math.random()*Math.PI*2, dist=120+Math.random()*220;
+      p.style.setProperty("--dx",(Math.cos(ang)*dist)+"px");
+      p.style.setProperty("--dy",(-60-Math.random()*220)+"px");
+      p.style.setProperty("--rot",(Math.random()*360-180)+"deg");
+      p.style.background=colors[i%colors.length];
+      p.style.left=(42+Math.random()*16)+"%";
+      p.style.top=(34+Math.random()*10)+"%";
+      p.style.animationDelay=(Math.random()*0.15)+"s";
+      layer.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); },1500); })(p);
+    }
+  }
+  function showScore(r){
+    if(!r) return;
+    /* 跟读流程中已在舞台内用徽章打分，跳过全屏大弹窗，避免遮挡大字 */
+    var _ov = $("#stageOverlay");
+    if(_ov && _ov.style.display === "flex"){
+      try{ $("#micstat").textContent="本句 "+r.grade+" "+r.score+"分"; }catch(e){}
+      scoreHistory.push(r);
+      return;
+    }
+    const pop=$("#scorePop");
+    $("#scoreGrade").textContent=r.grade;
+    $("#scorePts").textContent=r.score+" 分";
+    $("#scoreCmt").textContent=r.cmt;
+    pop.className="score-pop g-"+r.grade.toLowerCase()+" show";
+    spawnFx(r.grade);
+    flashState(r.grade === "MISS" ? "dim" : "warm");
+    if(r.grade==="MISS"){
+      var _ov=$("#stageOverlay");
+      if(_ov){ _ov.classList.remove("shake"); void _ov.offsetWidth; _ov.classList.add("shake"); setTimeout(function(){_ov.classList.remove("shake");},480); }
+    }
+    const bar=$("#scoreBarFill");
+    bar.style.background=r.color; bar.style.width="0%";
+    setTimeout(function(){ bar.style.width=r.score+"%"; }, 60);
+    setTimeout(function(){ pop.classList.remove("show"); }, 1600);
+    // 记录
+    scoreHistory.push(r);
+    $("#scoreLog").innerHTML = scoreHistory.map(function(x){
+      const c = x.grade==="PERFECT"?"#ffd166":x.grade==="GREAT"?"#7dffc4":x.grade==="GOOD"?"#00e5ff":"#ff5d8f";
+      return '<span style="padding:3px 9px;border-radius:8px;background:'+c+'22;color:'+c+';font-weight:800;font-size:12px">'+x.grade+' '+x.score+'</span>';
+    }).join("");
+    $("#micstat").textContent="本句 "+r.grade+" "+r.score+"分";
+  }
+
+  /* ---------- 打分独立测试 ---------- */
+  let scoreTestTimer=null;
+  async function runScoreTest(){
+    if(!hasMic()){ toast("当前环境不支持麦克风，请用 Chrome/Edge 打开"); return; }
+    toast("接下来 3 秒，请对着麦克风读一句话！");
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const ctx=new (window.AudioContext||window.webkitAudioContext)();
+      const src=ctx.createMediaStreamSource(stream);
+      const an=ctx.createAnalyser(); an.fftSize=1024; src.connect(an);
+      micAnalyser=an;
+      scoreBegin();
+      clearTimeout(scoreTestTimer);
+      scoreTestTimer=setTimeout(function(){
+        scoreCapturing=false; cancelAnimationFrame(scoreRAF);
+        const r=scoreEnd("风是大自然的音乐家他会在森林里演奏他的手风琴");
+        if(r) showScore(r); else toast("没采集到声音，请检查麦克风后重试");
+        if(stream) stream.getTracks().forEach(function(t){t.stop();});
+        try{ctx.close();}catch(e){}
+        micAnalyser=null;
+      }, 3000);
+    }catch(err){ toast("麦克风没打开："+(err.message||"请允许权限")); }
+  }
+
+  function hasMic(){
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  }
+
+  async function runMicDiag(){
+    const box=$("#diag"), body=$("#diagBody");
+    box.style.display="block";
+    body.innerHTML="检测中…<br>如果弹出麦克风授权窗口，请点 <b>允许</b>。";
+    const rows=[];
+    const inFrame = window.self !== window.top;
+    rows.push(['安全环境', window.isSecureContext, window.isSecureContext ? '正常（HTTPS / 本机）' : '不安全，麦克风会被浏览器禁用']);
+    rows.push(['运行方式', !inFrame, inFrame ? '嵌在别的页面里（iframe），这里常常不给麦克风权限' : '独立页面，正常']);
+    rows.push(['浏览器接口', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? '支持' : '不支持，请换 Chrome / Edge 打开']);
+    rows.push(['录音功能', !!window.MediaRecorder, window.MediaRecorder ? '支持' : '不支持']);
+
+    function render(extra){
+      let html="";
+      rows.forEach(function(r){
+        html += (r[1] ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + r[0]+'：<span class="'+(r[1]?'ok':'bad')+'">'+r[2]+'</span><br>';
+      });
+      if(extra) html += extra;
+      body.innerHTML=html;
+    }
+
+    if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){
+      render('<br><span class="tip">建议：点右上角“…”选择 <b>在浏览器打开</b>，用 Chrome / Edge 打开这个链接。</span>');
+      return;
+    }
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      micDenied = false;
+      render('<br><span class="ok">✓ 麦克风可以正常使用！</span> 现在去勾选“互动舞台”开始吧。');
+    }catch(err){
+      let name = err && err.name ? err.name : "未知错误";
+      let hint = "";
+      if(name==="NotAllowedError") hint="权限被拒绝了。请在浏览器地址栏点锁形图标 → 麦克风 → 设为允许，然后刷新页面。";
+      else if(name==="NotFoundError") hint="没找到麦克风，检查设备是否插好/被禁用。";
+      else if(name==="NotReadableError") hint="麦克风被别的程序占用了（比如别的网页或软件），关掉再试。";
+      else if(name==="SecurityError") hint="安全限制。请用 Chrome / Edge 独立打开链接，不要在预览窗口里用。";
+      else hint="错误信息："+name;
+      render('<br><span class="bad">✗ 麦克风请求失败：'+name+'</span><br><span class="tip">'+hint+'</span>');
+    }
+  }
+
+  function drawMeter(){
+    if(!micAnalyser) return;
+    const data=new Uint8Array(micAnalyser.fftSize);
+    micAnalyser.getByteTimeDomainData(data);
+    let sum=0;
+    for(let i=0;i<data.length;i++){ const v=(data[i]-128)/128; sum+=v*v; }
+    const rms=Math.sqrt(sum/data.length);
+    $("#meterbar").style.width=Math.min(100,Math.round(rms*320))+"%";
+    meterRAF=requestAnimationFrame(drawMeter);
+  }
+
+  let waveRAF=0;
+  function drawStage(){
+    const cv=$("#waveCanvas");
+    if(!cv || $("#stageOverlay").style.display!=="flex") return;
+    const dpr=window.devicePixelRatio||1;
+    const w=cv.clientWidth, h=cv.clientHeight;
+    if(w<10 || h<10){ waveRAF=requestAnimationFrame(drawStage); return; }
+    if(cv.width!==Math.round(w*dpr) || cv.height!==Math.round(h*dpr)){
+      cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    }
+    const ctx=cv.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+
+    let level=0;
+    if(micAnalyser){
+      const data=new Uint8Array(micAnalyser.fftSize);
+      micAnalyser.getByteTimeDomainData(data);
+      let sum=0;
+      for(let i=0;i<data.length;i++){ const v=(data[i]-128)/128; sum+=v*v; }
+      level=Math.min(1, Math.sqrt(sum/data.length)*4);
+    }
+    stageLevel = level;
+    $("#stageEnergyBar").style.width=(level*100)+"%";
+    var _bt=$("#stageBigText");
+    if(_bt){ if(level>0.08) _bt.classList.add("speaking"); else _bt.classList.remove("speaking"); }
+    var _eb=$("#stageEnergyBar").parentElement;
+    if(_eb){ _eb.classList.toggle("hot", level>0.6); }
+    const msgs=["喊出来！让波浪跟着你动～","有声音了！再大点！","很棒！保持住！","太棒了！声浪爆棚！"];
+    $("#stageMsg").textContent = hintNote || msgs[Math.min(3,Math.floor(level*4))];
+
+    const t=performance.now()/1000;
+    const colors=["#ff3cac","#00e5ff","#ffd166"];
+    for(let k=0;k<3;k++){
+      ctx.beginPath();
+      ctx.strokeStyle=colors[k];
+      ctx.lineWidth=3;
+      ctx.shadowBlur=18; ctx.shadowColor=colors[k];
+      for(let x=0;x<=w;x+=3){
+        const y=h/2
+          + Math.sin(x*0.015 + t*3 + k*2)*h*0.12*(0.6+level*1.6)
+          + Math.sin(x*0.03 - t*2 + k)*h*0.05*(0.5+level);
+        if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+    waveRAF=requestAnimationFrame(drawStage);
+  }
+
+  async function micCaptureStart(){
+    if(micDenied) return;   /* 用户已拒绝麦克风：不再弹窗骚扰，走纯朗读模式 */
+    if(!(state.micfb || state.playback || state.score) || !hasMic()) return;
+    try{
+      micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      micCtx=new (window.AudioContext||window.webkitAudioContext)();
+      const src=micCtx.createMediaStreamSource(micStream);
+      micAnalyser=micCtx.createAnalyser();
+      micAnalyser.fftSize=1024;
+      src.connect(micAnalyser);
+      currentTarget = lines[state.idx] || "";
+      currentSrc = lineAudio[state.idx] || [0];
+      micChunks=[];
+      if(state.playback){
+        micRecorder=new MediaRecorder(micStream);
+        micRecorder.ondataavailable=function(e){ if(e.data&&e.data.size) micChunks.push(e.data); };
+        micRecorder.start();
+      }
+      $("#micbox").style.display="flex";
+      $("#micstat").textContent = state.playback ? "正在录你读…读完回放" : (state.score ? "正在听你读…读完打分" : "正在听你读…");
+      if(state.micfb || state.mode === "freestyle"){
+        drawMeter();
+        $("#stageOverlay").classList.toggle("fs", state.mode === "freestyle");
+        if(state.mode === "freestyle"){
+          $("#stageTop").textContent = "🎤 自己背一遍 · 不领读";
+          $("#stageClose").textContent = "✅ 背完了";
+        }else{
+          $("#stageTop").textContent = "🎤 你的主场 · 现在轮到你！";
+          $("#stageClose").textContent = "跳过";
+        }
+        var bt=$("#stageBigText");
+        if(state.stageText && currentTarget){
+          bt.innerHTML=hintHTML(currentTarget, currentSrc); bt.style.display="block";
+          bt.classList.remove("revealed");
+          bt.classList.toggle("hint-outline", state.hintMode==="outline");
+          bt.classList.toggle("hint-blank", state.hintMode==="blank" || state.hintMode==="trunk");
+          fitBigText(currentTarget);
+        }else{
+          bt.textContent=""; bt.style.display="none";
+          $("#waveCanvas").style.height="40vh";
+        }
+        /* 上下文：上一句 / 下一句灰字锚点（大字管朗读，小字管定位） */
+        var _prev = $("#stageCtxPrev"), _next = $("#stageCtxNext");
+        if(_prev && _next){
+          var _li = lines || [];
+          _prev.innerHTML = (state.idx>0 && _li[state.idx-1]) ? ("<em>上一句</em>"+escHtml(_li[state.idx-1])) : "";
+          _next.innerHTML = (state.idx+1<_li.length && _li[state.idx+1]) ? ("<em>下一句</em>"+escHtml(_li[state.idx+1])) : "";
+        }
+        $("#stageOverlay").style.display="flex";
+        var _wc = $("#waveCanvas");
+        if(_wc) _wc.style.display = state.micWave ? "block" : "none";
+        drawStage();
+        if(state.micText) startSpeech();
+      }
+      if(state.score) scoreBegin();
+    }catch(err){
+      /* 优雅降级：只关掉依赖麦克风的功能，领读/大字/舞台照常，不退回页面 */
+      micDenied = true;
+      state.micWave=false; $("#micWave").checked=false;
+      state.micText=false; $("#micText").checked=false;
+      state.playback=false; $("#playback").checked=false;
+      state.score=false; try{ $("#score").checked=false; }catch(e){}
+      state.micfb=false; $("#micfb").checked=false;
+      toast("麦克风未授权：已切换为纯朗读模式，领读和大字照常。想用音浪/打分请用「一键启动」打开。");
+    }
+  }
+
+  function micCaptureStop(){
+    const scored = scoreEnd(currentTarget);
+    if(scored) showScore(scored);
+    stopSpeech();
+    cancelAnimationFrame(meterRAF);
+    cancelAnimationFrame(waveRAF);
+    /* 连贯衔接：打分在舞台内就地显示后只淡出徽章，绝不关闭舞台
+       （舞台一直保持到整篇结束，下一句领读会在同一舞台继续） */
+    var _badge = $("#stageScoreBadge");
+    if(scored && _badge){
+      _badge.className = "stage-score-badge show g-" + scored.grade.toLowerCase();
+      _badge.textContent = scored.grade + "  " + scored.score + " 分";
+      var _sm = $("#stageMsg");
+      if(_sm) _sm.textContent = scored.grade === "MISS" ? "再喊一次，波浪会更大～" : "很棒！下一句继续～";
+      clearTimeout(micCaptureStop._t);
+      micCaptureStop._t = setTimeout(function(){
+        _badge.className="stage-score-badge";
+      }, 1100);
+    }
+    /* 注意：这里不再有任何 $("#stageOverlay").style.display="none" */
+    stageLevel=0; hintNote="";
+    $("#meterbar").style.width="0%";
+    if(micRecorder){
+      const rec=micRecorder; micRecorder=null;
+      rec.onstop=function(){
+        if(!state.playback){ micChunks=[]; return; }
+        if(micChunks.length){
+          try{
+            const blob=new Blob(micChunks,{type:rec.mimeType||"audio/webm"});
+            const url=URL.createObjectURL(blob);
+            const a=new Audio(url);
+            a.onended=function(){ URL.revokeObjectURL(url); };
+            a.play();
+            $("#micstat").textContent="这是你刚才读的";
+          }catch(e){ $("#micstat").textContent="回放失败"; }
+        }else{
+          $("#micstat").textContent="没听到声音，再大声点试试";
+        }
+      };
+      if(rec.state!=="inactive") rec.stop();
+    }else if(state.micfb){
+      $("#micstat").textContent="舞台结束，看看上面读对几个字";
+    }
+    if(micStream){ micStream.getTracks().forEach(function(t){ t.stop(); }); micStream=null; }
+    if(micCtx){ try{ micCtx.close(); }catch(e){} micCtx=null; }
+    micAnalyser=null;
+  }
+
+  /* ---------- 领读：独立 MP3 按需加载 ----------
+     目录：audio/{篇目}/{音色}_{行号}_{段号}.mp3
+     每篇自带 segs（每行分几段）；ds3 三篇沿用上午的 0..39 连续编号 */
+  function pieceOf(){ return curPiece(); }
+  /* 行号 -> 音频行号：ds3 的 p3 从第 19 行接续 */
+  function audioRowOf(piece, lineIdx){ return piece.aoff + lineIdx; }
+  /* 一个源行对应的音频文件（可能多段） */
+  function audioFilesFor(piece, lineIdx){
+    const row = audioRowOf(piece, lineIdx);
+    const n = (piece.segs && piece.segs[lineIdx]) || 1;
+    const files = [];
+    for(let s=0;s<n;s++) files.push("audio/" + piece.adir + "/" + state.voiceIdx + "_" + row + "_" + s + ".mp3");
+    return files;
+  }
+  /* 预取：把接下来要播的文件先塞进浏览器缓存，避免等待 */
+  const PRELOAD_MAX = 6;
+  function preloadNearby(piece, srcIdx){
+    try{
+      const files = [];
+      srcIdx.forEach(function(i){ audioFilesFor(piece, i).forEach(function(f){ files.push(f); }); });
+      files.slice(0, PRELOAD_MAX).forEach(function(f){
+        const a = new Audio();
+        a.preload = "auto";
+        a.src = f + pageQS();
+      });
+    }catch(e){}
+  }
+
+  /* 只按文件列表播（不经过篇目换算），用于开篇标题句 */
+  function speakRaw(files, text){ return playFiles(files, text); }
+
+  /* 播一串音频文件。
+     任何一个文件加载失败（单文件打开 / audio 目录缺失）时，
+     立刻切到系统语音把这一句念完，页面同时给出提示。 */
+  function playFiles(files, text){
+    if(audioBroken) return speakSynth(text || "");
+    return new Promise(function(resolve){
+      const a = $("#tts");
+      let done = false;
+      function finish(){ if(done) return; done = true; a.onended=null; a.onerror=null; resolve(); }
+      (async function(){
+        try{ a.pause(); }catch(e){}
+        let missing = false;
+        for(let k=0;k<files.length;k++){
+          if(done || abortFlag) break;
+          const bad = await new Promise(function(res){
+            let settled = false;
+            function one(){ if(settled) return; settled=true; a.onended=null; a.onerror=null; clearTimeout(t); res(false); }
+            function miss(){ if(settled) return; settled=true; a.onended=null; a.onerror=null; clearTimeout(t); res(true); }
+            a.onended = one; a.onerror = miss;
+            a.src = files[k] + pageQS();
+            a.playbackRate = state.rate;
+            const t = setTimeout(one, 15000);
+            const p = a.play();
+            /* 播放被浏览器拦下（自动播放限制）不算缺文件，继续等结束 */
+            if(p && p.catch) p.catch(function(){ one(); });
+          });
+          if(bad){ missing = true; break; }
+          if(k < files.length-1 && !done && !abortFlag) await wait(state.innerGap);
+        }
+        if(missing && !done && !abortFlag){
+          audioBroken = true;
+          audioAlert("音频文件没找到，已改用系统语音朗读。想听 5 种音色，请用完整版链接打开。");
+          await speakSynth(text || "");
+        }
+        finish();
+      })();
+    });
+  }
+
+  function speak(text, srcIdx){
+    const piece = pieceOf();
+    const idxs = Array.isArray(srcIdx) ? srcIdx : [srcIdx];
+    let files = [];
+    idxs.forEach(function(i){
+      audioFilesFor(piece, i).forEach(function(f){ files.push(f); });
+    });
+    return playFiles(files, text);
+  }
+
+  function silentDuration(text){
+    return Math.max(2200, text.length/4.0*1000);
+  }
+
+  /* 自动留白：按当前小句的汉字数计算，字多留久、字少留短 */
+  function effectiveGap(text){
+    if(!state.gapAuto) return state.gap;
+    const n = text.replace(/[，；：。！？…、,.;:!?\s]/g, "").length;
+    return Math.max(1500, Math.min(14000, 1000 + n*500));
+  }
+
+  /* ---------- 实时生成的喊麦伴奏（Web Audio） ---------- */
+  const STYLES = [
+    { name:"燃爆喊麦", bpm:96,  roots:[110,87.31,130.81,98],   mins:[true,false,false,false], kick:[0,4,8,12], snare:[4,12], hat:[0,2,4,6,8,10,12,14], bass:[0,3,6,8,11,14], wave:"sawtooth", padWave:"triangle", padGain:.03, bassGain:.4, hatGain:.14, padType:0 },
+    { name:"轻快弹跳", bpm:108, roots:[130.81,98,110,87.31],   mins:[false,false,true,false], kick:[0,6,8,14], snare:[4,12], hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], bass:[0,2,6,8,10,14], wave:"square", padWave:"sine", padGain:.022, bassGain:.3, hatGain:.055, padType:0 },
+    { name:"中国风",   bpm:84,  roots:[146.83,110,130.81,98],  mins:[false,false,false,false], kick:[0,8], snare:[4,12], hat:[2,6,10,14], bass:[0,4,8,12], wave:"triangle", padWave:"sine", padGain:.04, bassGain:.26, hatGain:.09, padType:1 },
+    { name:"电子轰趴", bpm:128, roots:[110,87.31,130.81,98],   mins:[true,false,false,false], kick:[0,4,8,12], snare:[4,12], hat:[0,2,4,6,8,10,12,14], bass:[0,3,6,8,11,14], wave:"sawtooth", padWave:"sawtooth", padGain:.018, bassGain:.46, hatGain:.18, padType:0 },
+    { name:"慵懒 Lo-fi", bpm:76, roots:[146.83,110,130.81,98], mins:[true,true,false,false], kick:[0,7,10], snare:[4,12], hat:[0,3,6,9,12,15], bass:[0,6,10], wave:"triangle", padWave:"sine", padGain:.05, bassGain:.28, hatGain:.05, padType:0 },
+    { name:"开智小曲", bpm:111, roots:[110,87.31,130.81,98], mins:[true,false,false,false], kick:[0,8], snare:[4,12], hat:[0,4,8,12], bass:[0,4,8,12], wave:"triangle", padWave:"sine", padGain:.014, bassGain:.22, hatGain:.045, padType:2, kickGain:.5, snareGain:.45, arp:[0,2,4,6,8,10,12,14], arpGain:.05 }
+  ];
+
+  const beat = {
+    ctx:null, master:null, noise:null, timer:null, nextTime:0, step:0, running:false,
+    get style(){ return STYLES[state.style]; },
+    ensure:function(){
+      if(this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = $("#vol").value/100*0.7;
+      this.master.connect(this.ctx.destination);
+      const len = Math.floor(this.ctx.sampleRate);
+      const buf = this.ctx.createBuffer(1,len,this.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for(let i=0;i<len;i++) data[i] = Math.random()*2-1;
+      this.noise = buf;
+    },
+    start:function(){
+      if(!STYLES[state.style]) return;   // 自定义音乐模式：不用合成伴奏
+      this.ensure();
+      if(!this.ctx) return;
+      if(this.ctx.state === "suspended") this.ctx.resume();
+      if(this.running) return;
+      this.running = true; this.step = 0;
+      this.nextTime = this.ctx.currentTime + 0.06;
+      const self = this;
+      this.timer = setInterval(function(){ self.schedule(); }, 25);
+    },
+    stop:function(){
+      this.running = false;
+      if(this.timer){ clearInterval(this.timer); this.timer = null; }
+    },
+    schedule:function(){
+      if(!this.ctx) return;
+      const stepDur = 60/this.style.bpm/4;
+      while(this.nextTime < this.ctx.currentTime + 0.12){
+        this.playStep(this.step, this.nextTime);
+        this.nextTime += stepDur;
+        this.step = (this.step+1) % 64;
+      }
+    },
+    playStep:function(s,t){
+      const st = this.style;
+      const bar = Math.floor(s/16), pos = s%16;
+      const root = st.roots[bar];
+      if(st.kick.indexOf(pos) !== -1) this.kick(t, (pos===0?1:0.8)*(st.kickGain==null?1:st.kickGain));
+      if(st.snare.indexOf(pos) !== -1) this.snare(t, st.snareGain==null?1:st.snareGain);
+      if(st.hat.indexOf(pos) !== -1) this.hat(t, st.hatGain);
+      if(st.bass.indexOf(pos) !== -1) this.bass(t, root, st.bassGain, st.wave);
+      if(st.arp){
+        const ai = st.arp.indexOf(pos);
+        if(ai !== -1) this.arp(t, root, bar, ai, st);
+      }
+      if(pos===0) this.pad(t, root, bar);
+      if(s===0) this.crash(t);
+    },
+    kick:function(t,v){
+      if(!this.ctx) return;
+      const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(150,t);
+      o.frequency.exponentialRampToValueAtTime(45,t+0.13);
+      g.gain.setValueAtTime(0.9*v,t);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.32);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t+0.34);
+    },
+    snare:function(t,v){
+      if(!this.ctx) return;
+      v = (v==null?1:v);
+      const src=this.ctx.createBufferSource(); src.buffer=this.noise;
+      const f=this.ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1800; f.Q.value=0.8;
+      const g=this.ctx.createGain();
+      g.gain.setValueAtTime(0.4*v,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.17);
+      src.connect(f); f.connect(g); g.connect(this.master); src.start(t); src.stop(t+0.2);
+      const o=this.ctx.createOscillator(), g2=this.ctx.createGain();
+      o.type="triangle"; o.frequency.setValueAtTime(190,t);
+      o.frequency.exponentialRampToValueAtTime(120,t+0.1);
+      g2.gain.setValueAtTime(0.18*v,t); g2.gain.exponentialRampToValueAtTime(0.001,t+0.12);
+      o.connect(g2); g2.connect(this.master); o.start(t); o.stop(t+0.13);
+    },
+    hat:function(t,v){
+      if(!this.ctx) return;
+      const src=this.ctx.createBufferSource(); src.buffer=this.noise;
+      const f=this.ctx.createBiquadFilter(); f.type="highpass"; f.frequency.value=7500;
+      const g=this.ctx.createGain();
+      g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.055);
+      src.connect(f); f.connect(g); g.connect(this.master); src.start(t); src.stop(t+0.07);
+    },
+    bass:function(t,freq,v,wave){
+      if(!this.ctx) return;
+      const o=this.ctx.createOscillator(); o.type=wave||"sawtooth"; o.frequency.value=freq;
+      const f=this.ctx.createBiquadFilter(); f.type="lowpass";
+      f.frequency.setValueAtTime(700,t); f.frequency.exponentialRampToValueAtTime(220,t+0.18);
+      const g=this.ctx.createGain();
+      g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+      o.connect(f); f.connect(g); g.connect(this.master); o.start(t); o.stop(t+0.26);
+    },
+    pad:function(t,root,bar){
+      if(!this.ctx) return;
+      const st=this.style;
+      const iv = st.padType===1 ? [0,2,7] : (st.mins[bar] ? [0,3,7] : [0,4,7]);
+      const dur = 60/st.bpm*4*0.95;
+      /* padType 2：弦乐铺底，两层轻微失谐，慢起音 */
+      const dets = st.padType===2 ? [-7,7] : [0];
+      const atk = st.padType===2 ? 0.32 : 0.08;
+      iv.forEach(function(x){
+        dets.forEach(function(dc){
+          const o=beat.ctx.createOscillator(); o.type=st.padWave;
+          o.frequency.value = root*2*Math.pow(2,x/12);
+          if(dc) o.detune.value = dc;
+          const f=beat.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=1400;
+          const g=beat.ctx.createGain();
+          g.gain.setValueAtTime(0.0001,t);
+          g.gain.linearRampToValueAtTime(st.padGain,t+atk);
+          g.gain.setValueAtTime(st.padGain,t+dur*0.7);
+          g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+          o.connect(f); f.connect(g); g.connect(beat.master); o.start(t); o.stop(t+dur+0.05);
+        });
+      });
+    },
+    /* 钢琴琶音：流行钢琴织体，不复制任何原曲旋律 */
+    arp:function(t, root, bar, k, st){
+      if(!this.ctx) return;
+      const chord = st.mins[bar] ? [0,3,7,12] : [0,4,7,12];
+      const semi = chord[k % 4] + (k >= 4 ? 12 : 0);
+      const freq = root*4*Math.pow(2, semi/12);
+      const v = st.arpGain || 0.05;
+      const f = this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=3200;
+      const o = this.ctx.createOscillator(); o.type="triangle"; o.frequency.value=freq;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(v,t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.6);
+      o.connect(g); g.connect(f); f.connect(this.master); o.start(t); o.stop(t+0.65);
+      const o2 = this.ctx.createOscillator(); o2.type="sine"; o2.frequency.value=freq*2;
+      const g2 = this.ctx.createGain();
+      g2.gain.setValueAtTime(0.0001,t);
+      g2.gain.linearRampToValueAtTime(v*0.3,t+0.01);
+      g2.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+      o2.connect(g2); g2.connect(f); o2.start(t); o2.stop(t+0.25);
+    },
+    crash:function(t){
+      if(!this.ctx) return;
+      const src=this.ctx.createBufferSource(); src.buffer=this.noise;
+      const f=this.ctx.createBiquadFilter(); f.type="highpass"; f.frequency.value=5000;
+      const g=this.ctx.createGain();
+      g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.6);
+      src.connect(f); f.connect(g); g.connect(this.master); src.start(t); src.stop(t+0.65);
+    },
+    accent:function(){
+      if(!this.ctx || !this.running) return;
+      this.hat(this.ctx.currentTime+0.01, 0.22);
+    }
+  };
+
+  /* ---------- 自定义背景音乐：本地上传，只存在这台设备，不上传服务器 ---------- */
+  const bgm = document.getElementById("bgm");
+  let bgmName = "", bgmUrl = null;
+  let bgmList = [];          // [{id, rec, name, size}]
+  let bgmCur = null;         // 当前选中的 id
+  const BGM_DB = "mcbeike-db", BGM_STORE = "music", BGM_MAX = 5;
+
+  /* 内置音乐：独立 mp3 文件，按需加载，不占 HTML 体积 */
+  const BAKED = {
+    7: { file:"music1.mp3", label:"音乐一 · 土豆未响应" },
+    8: { file:"music2.mp3", label:"音乐二 · 无他遐想" }
+  };
+  /* 伴奏风格记在本地：版本号升到 v2 后，旧的「燃爆喊麦」等历史选择不再覆盖新默认值 */
+  const STYLE_KEY = "mcbeike-style-v2";
+  /* 分享链接是 /?sharecode=xxx，相对路径会丢掉 query 导致 403，这里补上 */
+  function pageQS(){ return location.search || ""; }
+
+  function bgmVolume(){
+    return Math.min(1, ($("#vol").value/100) * 0.75);
+  }
+
+  /* 内置音乐文件缺失（单文件打开）时，换成实时合成伴奏，别让页面哑掉 */
+  function bgmFallback(){
+    if(bgmWarned) return;
+    bgmWarned = true;
+    toast("内置音乐文件没找到，已换成实时合成伴奏。想听上传的音乐，请在下面「添加音乐」里选歌。");
+    bgm.dataset.src = "";
+    state.style = 0;
+    /* 只在本次运行里降级，不写进本地记录——下次打开仍然先试“音乐二” */
+    try{ $("#style").value = "0"; }catch(e){}
+    try{ beat.stop(); }catch(e){}
+    if(state.playing) beat.start();
+  }
+  /* 按当前风格给 <audio> 换源：内置文件 / 本机上传 */
+  function bgmSetSrc(){
+    const baked = BAKED[state.style];
+    if(baked){
+      const src = baked.file + pageQS();
+      if(bgm.dataset.src !== src){
+        bgm.dataset.src = src;
+        bgm.src = src;
+        bgm.onerror = function(){ try{ bgm.dataset.src = ""; }catch(e){} bgmFallback(); };
+      }
+      bgmName = baked.label;
+      return true;
+    }
+    if(state.style === 6){
+      let hit = null;
+      for(let i=0;i<bgmList.length;i++){ if(bgmList[i].id === bgmCur){ hit = bgmList[i]; break; } }
+      if(!hit) return false;
+      if(bgm.dataset.src !== "user:" + hit.id){
+        bgm.dataset.src = "user:" + hit.id;
+        useRec(hit.rec);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  var bgmWarnT = 0;
+  function bgmStart(){
+    if(!bgmSetSrc()){
+      if(state.style === 6 && Date.now() - bgmWarnT > 20000){
+        bgmWarnT = Date.now();
+        toast("还没有音乐：在“伴奏风格”里点“🎵 添加音乐”");
+      }
+      return;
+    }
+    try{ bgm.volume = bgmVolume(); bgm.currentTime = 0; }catch(e){}
+    const p = bgm.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+  function bgmStop(){ try{ bgm.pause(); }catch(e){} }
+
+  /* ---- IndexedDB：一首一条记录，key = id ---- */
+  function dbOpen(cb){
+    try{
+      const req = indexedDB.open(BGM_DB, 1);
+      req.onupgradeneeded = function(){ req.result.createObjectStore(BGM_STORE); };
+      req.onsuccess = function(){ cb(req.result); };
+      req.onerror = function(){ cb(null); };
+    }catch(e){ cb(null); }
+  }
+  function dbAll(cb){
+    dbOpen(function(db){
+      if(!db) return cb([]);
+      try{
+        const st = db.transaction(BGM_STORE,"readonly").objectStore(BGM_STORE);
+        const kq = st.getAllKeys(), vq = st.getAll();
+        let keys = null, vals = null;
+        function go(){
+          if(!keys || !vals) return;
+          const out = [];
+          for(let i=0;i<keys.length;i++){
+            const r = vals[i];
+            if(!r || !r.blob) continue;
+            out.push({ id:String(keys[i]), rec:r, at:(r.at||0) });
+          }
+          out.sort(function(x,y){ return x.at - y.at; });
+          cb(out);
+        }
+        kq.onsuccess = function(){ keys = kq.result; go(); };
+        vq.onsuccess = function(){ vals = vq.result; go(); };
+      }catch(e){ cb([]); }
+    });
+  }
+  function dbPut(id, rec){
+    dbOpen(function(db){
+      if(!db) return;
+      try{ db.transaction(BGM_STORE,"readwrite").objectStore(BGM_STORE).put(rec, id); }catch(e){}
+    });
+  }
+  function dbDel(id){
+    dbOpen(function(db){
+      if(!db) return;
+      try{ db.transaction(BGM_STORE,"readwrite").objectStore(BGM_STORE).delete(id); }catch(e){}
+    });
+  }
+
+  function renderMusicList(){
+    const box = $("#musicList");
+    if(!box) return;
+    if(!bgmList.length){ box.innerHTML = ""; return; }
+    let h = "";
+    for(let i=0;i<bgmList.length;i++){
+      const it = bgmList[i];
+      h += '<div class="music-item' + (it.id===bgmCur ? ' on' : '') + '" data-id="' + escHtml(it.id) + '">'
+         +   '<span class="mi-idx">' + (i+1) + '</span>'
+         +   '<span class="mi-name">' + escHtml(it.name) + '</span>'
+         +   '<span class="mi-del" data-del="' + escHtml(it.id) + '" title="删除">×</span>'
+         + '</div>';
+    }
+    box.innerHTML = h;
+    const nm = $("#musicName");
+    if(nm){
+      if(!bgmList.length){
+        nm.textContent = "还没有音乐。支持 mp3 / m4a / wav，最多 5 首，点一下就能切换。音乐只存在你这台设备上，不会上传。";
+      }else{
+        var cur = state.style === 6 ? (" · 现在放：<b>" + escHtml(bgmName || "—") + "</b>") : "";
+        nm.innerHTML = "共 <b>" + bgmList.length + "</b> 首" + cur + "<br>点歌名切换，点 × 删除。只存在这台设备上。";
+      }
+    }
+  }
+
+  function useRec(rec){
+    if(!rec || !rec.blob) return;
+    if(bgmUrl){ try{ URL.revokeObjectURL(bgmUrl); }catch(e){} }
+    bgmUrl = URL.createObjectURL(rec.blob);
+    bgm.src = bgmUrl;
+    bgmName = (rec.name || "我的音乐").replace(/\.[^.]+$/, "");
+  }
+
+  function selectBgm(id, silent){
+    let hit = null;
+    for(let i=0;i<bgmList.length;i++){ if(bgmList[i].id === id){ hit = bgmList[i]; break; } }
+    if(!hit) return;
+    bgmCur = id;
+    try{ localStorage.setItem("mcbeike-bgm-id", id); }catch(e){}
+    if(state.style === 6){
+      if(bgm.dataset.src !== "user:" + id){
+        bgm.dataset.src = "user:" + id;
+        useRec(hit.rec);
+      }
+      if(state.playing) bgmStart();
+    }
+    renderMusicList();
+    if(!silent) toast("背景音乐：" + hit.name);
+  }
+
+  function addMusic(files){
+    const list = Array.prototype.slice.call(files || []);
+    if(!list.length) return 0;
+    let added = 0, base = Date.now(), pickId = null;
+    for(let i=0;i<list.length;i++){
+      if(bgmList.length >= BGM_MAX){ toast("最多存 5 首，先删掉一首再添加"); break; }
+      const f = list[i];
+      if(f.size > 60*1024*1024){ toast(f.name.replace(/\.[^.]+$/,"") + " 太大了（" + Math.round(f.size/1048576) + "MB），换小一点的"); continue; }
+      const id = "m" + base + "_" + i;
+      const rec = { blob:f, name:f.name, at:base + i };
+      bgmList.push({ id:id, rec:rec, name:(f.name||"我的音乐").replace(/\.[^.]+$/,""), size:f.size });
+      dbPut(id, rec);
+      if(!pickId) pickId = id;
+      added++;
+    }
+    if(!added) return 0;
+    renderMusicList();
+    selectBgm(pickId, true);
+    return added;
+  }
+
+  function loadMusic(cb){
+    dbAll(function(rows){
+      bgmList = rows.map(function(r){
+        return { id:r.id, rec:r.rec, name:((r.rec && r.rec.name) || "我的音乐").replace(/\.[^.]+$/,""), size:(r.rec.blob.size||0) };
+      });
+      let want = null;
+      try{ want = localStorage.getItem("mcbeike-bgm-id"); }catch(e){}
+      let pick = null;
+      if(want){ for(let i=0;i<bgmList.length;i++){ if(bgmList[i].id === want){ pick = want; break; } } }
+      if(!pick && bgmList.length) pick = bgmList[0].id;
+      if(pick) selectBgm(pick, true); else renderMusicList();
+      if(cb) cb();
+    });
+  }
+
+  /* ---------- 全屏舞台领读：点开始即进舞台，领读/跟读都在舞台内完成 ---------- */
+  function stageReading(text, srcIdx, idx){
+    clearTimeout(micCaptureStop._t);   /* 取消上一句可能残留的徽章定时器 */
+    if(!state.stageText) return;
+    var ov = $("#stageOverlay"); if(!ov) return;
+    currentTarget = text; currentSrc = srcIdx || [0];
+    var bt = $("#stageBigText");
+    /* 领读阶段显示完整原文大字（带注音由 hintHTML full 处理） */
+    bt.innerHTML = hintHTML(text, currentSrc);
+    bt.style.display = "block";
+    bt.classList.remove("hint-outline", "hint-blank", "revealed", "fs-big");
+    fitBigText(text);
+    $("#stageTop").textContent = "🔊 听我领读 · 注意听节奏";
+    $("#stageClose").textContent = "跳过";
+    ov.classList.remove("fs");
+    /* 上下文：上一句 / 下一句灰字锚点 */
+    var _prev = $("#stageCtxPrev"), _next = $("#stageCtxNext");
+    if(_prev && _next){
+      var _li = lines || [];
+      _prev.innerHTML = (idx>0 && _li[idx-1]) ? ("<em>上一句</em>"+escHtml(_li[idx-1])) : "";
+      _next.innerHTML = (idx+1<_li.length && _li[idx+1]) ? ("<em>下一句</em>"+escHtml(_li[idx+1])) : "";
+    }
+    var bd = $("#stageScoreBadge"); if(bd) bd.className = "stage-score-badge";
+    var sm = $("#stageMsg"); if(sm) sm.textContent = "先听一遍，注意节奏～";
+    var hs = $("#stageRecog"); if(hs) hs.style.display = "none";
+    var rs = $("#recogStatus"); if(rs) rs.style.display = "none";
+    $("#waveCanvas").style.display = state.micWave ? "block" : "none";
+    ov.style.display = "flex";
+    drawStage();
+  }
+
+  /* ---------- 播放主循环 ---------- */
+  async function playLoop(){
+    state.playing = true; abortFlag = false;
+    document.body.classList.add("playing");
+    $("#play").textContent = "⏸ 暂停";
+    beat.start();
+    bgmStart();
+
+    /* 开篇先报标题和作者（音频第 0 行），让孩子知道现在背的是哪篇 */
+    const piece0 = pieceOf();
+    if(piece0.intro && piece0.prelude && state.idx === 0 && state.mode !== "silent" && state.mode !== "freestyle"){
+      try{
+        setActive(-1, "reading");
+        const pre = [];
+        const npre = piece0.psegs || 1;
+        for(let s=0;s<npre;s++) pre.push("audio/" + piece0.adir + "/" + state.voiceIdx + "_0_" + s + ".mp3");
+        await speakRaw(pre, piece0.prelude || "");
+        if(!state.playing || abortFlag){ beat.stop(); bgmStop(); state.playing=false; document.body.classList.remove("playing"); $("#play").textContent = playIdleLabel(); return; }
+      }catch(e){}
+    }
+
+    while(state.playing && !abortFlag && state.idx < lines.length){
+      const text = lines[state.idx];
+      currentTarget = text;
+      currentSrc = lineAudio[state.idx] || [0];
+      setActive(state.idx, "reading"); scrollToActive(); updateProgress();
+
+      if(state.mode === "freestyle"){
+        await runRecite(text);
+      }else if(state.mode === "silent"){
+        await wait(silentDuration(text));
+      }else{
+        const srcIdx = lineAudio[state.idx] || [0];
+        /* 领读也在全屏舞台进行——点开始即进舞台，不再切回列表页 */
+        stageReading(text, srcIdx, state.idx);
+        preloadNearby(pieceOf(), srcIdx);
+        if(!state.playing || abortFlag) break;
+        await speak(text, srcIdx);
+        if(!state.playing || abortFlag) break;
+        if(state.mode === "follow"){
+          setActive(state.idx, "yourturn");
+          var _sr = $("#stageRecog"), _rst = $("#recogStatus");
+          if(_sr) _sr.style.display = state.micText ? "block" : "none";
+          if(_rst) _rst.style.display = state.micText ? "block" : "none";
+          if(!micDenied && (state.micfb || state.playback || state.score)) await micCaptureStart();
+          const gapMs = effectiveGap(text);
+          hintFollowStart(text, gapMs);
+          await wait(gapMs);
+          hintFollowStop();
+          if(!micDenied && (state.micfb || state.playback || state.score)) micCaptureStop();
+        }else{
+          await wait(260);
+        }
+      }
+      if(!state.playing || abortFlag) break;
+      state.idx++;
+    }
+
+    if(!state.playing || abortFlag) return;
+    if(state.idx >= lines.length){
+      if(state.loop){
+        state.idx = 0;
+        toast("再来一遍！循环第 2 轮");
+        playLoop();
+        return;
+      }
+      setActive(-1,"done");
+      try{ $("#stageOverlay").style.display="none"; }catch(e){}
+      state.idx = lines.length;
+      updateProgress();
+      $("#ptext").textContent = "✅ 全部完成 · 共 " + lines.length + " 句（" + unitLabel() + "）";
+      toast("背完啦！敢不敢张嘴再喊一遍？");
+    }
+    state.playing = false;
+    document.body.classList.remove("playing");
+    $("#play").textContent = playIdleLabel();
+    beat.stop();
+    bgmStop();
+  }
+
+  function stop(){
+    state.playing = false; abortFlag = true;
+    hintFollowStop();
+    if(micRecorder || micStream) micCaptureStop();
+    hideReciteStage();
+    try{ $("#scorePop").classList.remove("show"); }catch(e){}
+    try{
+      const a = $("#tts");
+      a.pause();
+      if(a.onended){ const f = a.onended; a.onended = null; f(); }
+    }catch(e){}
+    if(waitResolve){ const r = waitResolve; waitResolve = null; r(); }
+    document.body.classList.remove("playing");
+    $("#play").textContent = playIdleLabel();
+    beat.stop();
+    bgmStop();
+  }
+
+  function start(){
+    if(state.idx >= lines.length) state.idx = 0;
+    playLoop();
+  }
+  function playIdleLabel(){
+    return state.mode === "freestyle" ? "▶ 开始背诵" : "▶ 开始喊麦";
+  }
+
+  /* ---------- 语音列表 ---------- */
+  function loadVoices(){ /* 使用内置音频，无需浏览器语音列表 */ }
+
+  /* ---------- 事件绑定 ---------- */
+  $("#play").addEventListener("click", function(){ state.playing ? stop() : start(); });
+  $("#prev").addEventListener("click", function(){
+    stop(); state.idx = Math.max(0,state.idx-1); setActive(state.idx,"reading"); updateProgress();
+  });
+  $("#next").addEventListener("click", function(){
+    stop(); state.idx = Math.min(lines.length-1,state.idx+1); setActive(state.idx,"reading"); updateProgress();
+  });
+  $("#replay").addEventListener("click", function(){
+    stop(); setActive(state.idx,"reading"); start();
+  });
+  $("#mode").addEventListener("change", function(e){
+    state.mode = e.target.value;
+    applyMode();
+    if(state.playing) stop();
+    document.body.classList.toggle("fs-mode", state.mode === "freestyle");
+    $("#stageOverlay").classList.toggle("fs", state.mode === "freestyle");
+    if(state.mode === "freestyle"){
+      /* 自由练习默认挖空背，不提前给全文 */
+      if(state.hintMode === "full"){ state.hintMode = "blank"; $("#hintMode").value = "blank"; }
+      if(!state.stageText){ state.stageText = true; $("#stageText").checked = true; }
+      $("#play").textContent = "▶ 开始背诵";
+      var bd = $("#badge");
+      if(!state.playing){ bd.className = "badge"; bd.textContent = "准备就绪 · 点“开始背诵”"; }
+      toast("自由练习：不领读，看挖空自己背 · 背完点“背完了”或等时间到看答案");
+    }else{
+      $("#play").textContent = "▶ 开始喊麦";
+      var bd2 = $("#badge");
+      if(!state.playing){ bd2.className = "badge"; bd2.textContent = "准备就绪 · 点“开始喊麦”"; }
+      var stepMap = { continuous:"① 先听一遍：只用耳朵听，熟悉节奏", follow:"② 领读跟读：听一句，跟一句", silent:"③ 静音跟读：嘴不动，心里跟着念" };
+      toast(stepMap[state.mode] || "已切换练习模式");
+    }
+  });
+  $("#granularity").addEventListener("change", function(e){
+    stop(); state.granularity = e.target.value; state.idx = 0;
+    rebuildUnits(); renderLyrics(); setActive(-1,"done");
+    toast("跟读粒度已切换：" + unitLabel() + " · 共 " + lines.length + " 句");
+  });
+  $("#hintMode").addEventListener("change", function(e){
+    state.hintMode = e.target.value;
+    const nm = state.hintMode === "full" ? "全部显示" : (state.hintMode === "trunk" ? "只挖主干" : (state.hintMode === "blank" ? "挖主干+修饰语" : "只留横线"));
+    if($("#stageOverlay").style.display === "flex" && currentTarget){
+      var bt=$("#stageBigText");
+      bt.innerHTML = hintHTML(currentTarget, currentSrc);
+      bt.classList.remove("revealed");
+      bt.classList.toggle("hint-outline", state.hintMode==="outline");
+      bt.classList.toggle("hint-blank", state.hintMode==="blank" || state.hintMode==="trunk");
+      fitBigText(currentTarget);
+      hintRevealed = false;
+    }
+    toast("舞台提词已切换：" + nm);
+  });
+  $("#scope").addEventListener("change", function(e){
+    /* 非法篇目 id 不要静默回退到第一篇，直接还原选择器 */
+    var v = e.target.value, valid = false;
+    for(var i=0;i<PIECES.length;i++){ if(PIECES[i].id === v){ valid = true; break; } }
+    if(!valid){ e.target.value = state.scope || PIECES[0].id; return; }
+    stop(); state.scope = v; state.idx = 0;
+    applyPiece(); rebuildUnits(); renderLyrics(); setActive(-1,"done"); highlightToc();
+    const p = curPiece();
+    toast("已切换到：" + p.title + "（" + p.author + "）· 共 " + lines.length + " 句");
+  });
+  $("#voice").addEventListener("change", function(e){
+    state.voiceIdx = Number(e.target.value);
+    const names = ["晓伊","晓晓","云健","云希","云扬"];
+    toast("朗读声音已切换：" + names[state.voiceIdx] + "，下一句生效");
+  });
+  $("#rate").addEventListener("input", function(e){ state.rate = Number(e.target.value); $("#rateVal").textContent = state.rate.toFixed(2)+"×"; try{ $("#tts").playbackRate = state.rate; }catch(err){} });
+  $("#gap").addEventListener("input", function(e){ state.gap = Number(e.target.value); $("#gapVal").textContent = (state.gap/1000).toFixed(1)+" 秒"; });
+  $("#gapAuto").addEventListener("change", function(e){
+    state.gapAuto = e.target.checked;
+    $("#gap").disabled = state.gapAuto;
+    $("#gapVal").textContent = state.gapAuto ? "自动 · 按字数" : (state.gap/1000).toFixed(1)+" 秒";
+    toast(state.gapAuto ? "跟读留白：自动按字数" : "跟读留白：手动 "+ (state.gap/1000).toFixed(1) +" 秒");
+  });
+  $("#vol").addEventListener("input", function(e){
+    $("#volVal").textContent = e.target.value + "%";
+    if(beat.master) beat.master.gain.value = e.target.value/100*0.7;
+    bgm.volume = bgmVolume();
+  });
+  $("#micTest").addEventListener("click", runMicDiag);
+  $("#srTest").addEventListener("click", srTestStart);
+  $("#srTestClose").addEventListener("click", srTestClose);
+  $("#scoreTest").addEventListener("click", runScoreTest);
+  $("#loop").addEventListener("change", function(e){ state.loop = e.target.checked; });
+  $("#score").addEventListener("change", function(e){
+    state.score = e.target.checked;
+    if(!state.score){ scoreCapturing=false; cancelAnimationFrame(scoreRAF); $("#scoreLog").innerHTML=""; scoreHistory.length=0; }
+    toast(state.score ? "K歌打分已开启" : "已关闭打分");
+  });
+  $("#stagePause").addEventListener("click", function(){ stop(); });
+  $("#stageClose").addEventListener("click", function(){
+    /* 自由练习：点“背完了”就直接收尾，进入下一句 */
+    if(state.playing && state.mode === "freestyle"){
+      hintFollowStop();
+      if(waitResolve){ const r = waitResolve; waitResolve = null; r(); }
+      return;
+    }
+    stopSpeech();
+    cancelAnimationFrame(waveRAF);
+    $("#stageOverlay").style.display="none";
+    if(micRecorder){ const rec=micRecorder; micRecorder=null; rec.onstop=null; if(rec.state!=="inactive") rec.stop(); }
+    if(micStream){ micStream.getTracks().forEach(function(t){ t.stop(); }); micStream=null; }
+    if(micCtx){ try{ micCtx.close(); }catch(e){} micCtx=null; }
+    micAnalyser=null;
+    if(waitResolve){ const r=waitResolve; waitResolve=null; r(); }
+  });
+  /* 舞台字号控制：0.7 ~ 2.0，步进 0.15 */
+  function applyBigScale(){
+    var lab=$("#fontLabel");
+    if(lab) lab.textContent="字号 "+Math.round((state.bigScale||1)*100)+"%";
+    if(currentTarget && $("#stageOverlay").style.display==="flex") fitBigText(currentTarget);
+  }
+  $("#fontMinus").addEventListener("click", function(e){
+    e.stopPropagation();
+    state.bigScale=Math.max(0.7, Math.round(((state.bigScale||1)-0.15)*100)/100);
+    applyBigScale();
+  });
+  $("#fontPlus").addEventListener("click", function(e){
+    e.stopPropagation();
+    state.bigScale=Math.min(2.0, Math.round(((state.bigScale||1)+0.15)*100)/100);
+    applyBigScale();
+  });
+  function syncStageSwitch(){
+    /* 总开关 = 音浪 或 认字，任一开启就需要麦克风舞台 */
+    state.micfb = state.micWave || state.micText;
+    var w=$("#waveCanvas"); if(w) w.style.display = state.micWave ? "block" : "none";
+    $("#micbox").style.display = (state.micfb||state.playback) ? "flex" : "none";
+  }
+  $("#micWave").addEventListener("change", function(e){
+    state.micWave = e.target.checked;
+    if(state.micWave && !hasMic()){
+      toast("当前环境不支持麦克风，建议用 Chrome / Edge 打开");
+      state.micWave=false; e.target.checked=false;
+    }
+    syncStageSwitch();
+    toast(state.micWave ? "彩色音浪已开启" : "彩色音浪已关闭");
+  });
+  $("#micText").addEventListener("change", function(e){
+    state.micText = e.target.checked;
+    if(!state.micText){ stopSpeech(); $("#recogHeard").textContent="（认字已关闭，只看音浪）"; }
+    syncStageSwitch();
+    toast(state.micText ? "实时认字已开启" : "实时认字已关闭，专注看音浪吧");
+  });
+  $("#playback").addEventListener("change", function(e){
+    state.playback = e.target.checked;
+    if(state.playback && !hasMic()){
+      toast("当前环境不支持麦克风，建议用 Chrome / Edge 打开");
+      state.playback=false; e.target.checked=false;
+    }
+    if(state.playback) toast("已开启回放：读完会把你的声音放回来");
+  });
+  $("#fxToggle").addEventListener("change", function(e){
+    state.fx = e.target.checked;
+    try{ localStorage.setItem("mcbeike-fx", state.fx ? "1" : "0"); }catch(err){}
+    applyTheme();
+    toast(state.fx ? "背景动效已开启" : "背景动效已关闭，只保留底色");
+  });
+  $("#lightMode").addEventListener("change", function(e){
+    state.light = e.target.checked;
+    try{ localStorage.setItem("mcbeike-light", state.light ? "1" : "0"); }catch(err){}
+    applyLight();
+    toast(state.light ? "已切换护眼浅色模式" : "已切回深色舞台模式");
+  });
+  /* 点一下空，答案出来；再点一下盖回去 */
+  $("#stageBigText").addEventListener("click", function(e){
+    var t = e.target;
+    while(t && t !== this && !(t.classList && t.classList.contains("blank"))) t = t.parentNode;
+    if(!t || t === this) return;
+    if(t.classList.contains("on")){
+      t.textContent = t.getAttribute("data-mask");
+      t.classList.remove("on");
+    }else{
+      t.textContent = t.getAttribute("data-ans");
+      t.classList.add("on");
+    }
+    e.stopPropagation();
+  });
+
+  $("#stageText").addEventListener("change", function(e){ state.stageText = e.target.checked; });
+  $("#hintEnd").addEventListener("change", function(e){
+    state.hintEnd = e.target.checked;
+    toast(state.hintEnd ? "最后 1 秒：会把整句答案显示出来" : "最后 1 秒：不显示答案");
+  });
+  $("#style").addEventListener("change", function(e){
+    state.style = Number(e.target.value);
+    try{ localStorage.setItem(STYLE_KEY, String(state.style)); }catch(err){}
+    $("#musicBox").style.display = state.style === 6 ? "block" : "none";
+    if(state.style === 6 || BAKED[state.style]){
+      var hasSrc = bgmSetSrc();
+      if(state.style === 6 && !hasSrc){ toast("先点“🎵 添加音乐”，从手机里挑一首"); return; }
+      if(state.playing){ beat.stop(); bgmStart(); }
+      toast("伴奏已切换：" + (BAKED[state.style] ? BAKED[state.style].label : ("我的音乐 · " + bgmName)));
+      return;
+    }
+    bgmStop();
+    if(state.playing) beat.start();
+    if(state.style === 5) toast("开智小曲：温柔钢琴版，现场合成 · 循环播放不占流量");
+    else toast("伴奏已切换：" + STYLES[state.style].name);
+  });
+
+  $("#musicFile").addEventListener("change", function(e){
+    var n = addMusic(e.target.files);
+    e.target.value = "";
+    if(!n) return;
+    if(state.playing){ beat.stop(); bgmStart(); }
+    toast("已添加 " + n + " 首，现在放：" + bgmName);
+  });
+
+  $("#musicList").addEventListener("click", function(e){
+    var del = e.target.closest("[data-del]");
+    if(del){
+      e.stopPropagation();
+      var id = del.getAttribute("data-del");
+      dbDel(id);
+      bgmList = bgmList.filter(function(x){ return x.id !== id; });
+      if(bgmCur === id){
+        bgmCur = null;
+        try{ bgm.pause(); bgm.removeAttribute("src"); bgm.load(); }catch(err){}
+        if(bgmUrl){ try{ URL.revokeObjectURL(bgmUrl); }catch(err){} bgmUrl = null; }
+        bgmName = "";
+        try{ localStorage.removeItem("mcbeike-bgm-id"); }catch(err){}
+        if(bgmList.length){
+          selectBgm(bgmList[0].id, true);
+          toast("已删除，换到：" + bgmName);
+        }else{
+          renderMusicList();
+          state.style = 0; $("#style").value = "0";
+          try{ localStorage.setItem(STYLE_KEY, "0"); }catch(err){}
+          bgmStop();
+          toast("音乐都删掉了，伴奏回到“燃爆喊麦”");
+        }
+      }else{
+        renderMusicList();
+        toast("已删除这首");
+      }
+      return;
+    }
+    var it = e.target.closest(".music-item");
+    if(it) selectBgm(it.getAttribute("data-id"));
+  });
+  $("#gap2").addEventListener("input", function(e){
+    state.innerGap = Number(e.target.value);
+    $("#gap2Val").textContent = (state.innerGap/1000).toFixed(2)+" 秒";
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden && state.playing) stop();
+  });
+  window.addEventListener("beforeunload", function(){
+    try{ $("#tts").pause(); }catch(e){}
+    bgmStop();
+    beat.stop();
+  });
+
+  /* ---------- 篇目信息：粒度选项 + 标题 + 顺序提示 ---------- */
+  /* 篇目下拉框：按 group 分组 */
+  /* ---------- 教材目录面板：按单元列全部课文，标出哪些有背诵 ---------- */
+  function renderToc(){
+    const box = $("#tocBody");
+    if(!box) return;
+    if(typeof TOC === "undefined" || !TOC.length){ box.innerHTML = ""; return; }
+    let h = "";
+    TOC.forEach(function(u){
+      let has = 0;
+      u.items.forEach(function(it){ if(it[2]) has += (Array.isArray(it[2]) ? it[2].length : 1); });
+      h += '<div class="toc-unit">';
+      h += '<div class="toc-uh"><b>' + escHtml(u.unit) + '</b><span>' + escHtml(u.theme) + '</span>';
+      h += '<i class="toc-cnt">' + has + ' 篇</i></div>';
+      h += '<ul class="toc-list">';
+      u.items.forEach(function(it){
+        const no = it[0], title = it[1], pid = it[2];
+        if(!pid){
+          h += '<li class="toc-none"><span class="toc-no">' + escHtml(no) + '</span>' + escHtml(title) + '</li>';
+          return;
+        }
+        const ids = Array.isArray(pid) ? pid : [pid];
+        h += '<li class="toc-has"><span class="toc-no">' + escHtml(no) + '</span>';
+        h += '<span class="toc-t">' + escHtml(title) + '</span>';
+        h += '<span class="toc-btns">';
+        ids.forEach(function(id){
+          const pp = PIECES.filter(function(x){ return x.id === id; })[0];
+          const nm = pp ? (pp.title.replace(/《|》/g, "")) : id;
+          h += '<button type="button" class="toc-btn" data-pid="' + escHtml(id) + '">' + escHtml(nm) + '</button>';
+        });
+        h += '</span></li>';
+      });
+      h += '</ul></div>';
+    });
+    box.innerHTML = h;
+    /* 点击篇目按钮 → 切到该篇 */
+    const btns = box.querySelectorAll(".toc-btn");
+    for(let i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){
+        const id = this.getAttribute("data-pid");
+        const sel = $("#scope");
+        if(!sel) return;
+        sel.value = id;
+        sel.dispatchEvent(new Event("change"));
+        const pp = PIECES.filter(function(x){ return x.id === id; })[0];
+        if(pp) toast("已切换到：" + pp.title + " · " + pp.unit);
+        const panel = $("#tocPanel");
+        if(panel) panel.open = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    /* 高亮当前所在课次 */
+    highlightToc();
+  }
+  function highlightToc(){
+    const box = $("#tocBody");
+    if(!box) return;
+    const btns = box.querySelectorAll(".toc-btn");
+    for(let i=0;i<btns.length;i++){
+      btns[i].classList.toggle("on", btns[i].getAttribute("data-pid") === state.scope);
+    }
+  }
+
+  function buildScopeOptions(){
+    const sel = $("#scope");
+    if(!sel) return;
+    const groups = [];
+    PIECES.forEach(function(p){
+      let g = null;
+      for(let i=0;i<groups.length;i++) if(groups[i].name === p.group) g = groups[i];
+      if(!g){ g = { name:p.group, items:[] }; groups.push(g); }
+      g.items.push(p);
+    });
+    let h = "";
+    groups.forEach(function(g){
+      h += '<optgroup label="' + escHtml(g.name) + '">';
+      g.items.forEach(function(p){
+        h += '<option value="' + escHtml(p.id) + '">' + escHtml(p.title) + "</option>";
+      });
+      h += "</optgroup>";
+    });
+    sel.innerHTML = h;
+    sel.value = state.scope;
+  }
+
+  function applyPiece(){
+    const p = curPiece();
+    /* 三档粒度的说明文字随篇目变化（古诗是"一句诗/一联/一首"，课文是"小句/整句/两句"） */
+    const gs = $("#granularity").options;
+    const gran = p.gran || [];
+    for(let i=0;i<gs.length;i++){
+      if(gran[i]) gs[i].textContent = gran[i];
+    }
+    /* 标题区 */
+    const titleEl = $("#pieceTitle");
+    if(titleEl) titleEl.innerHTML = "<b>" + escHtml(p.title) + "</b> " + escHtml(p.author);
+    const unitEl = $("#pieceUnit");
+    if(unitEl) unitEl.textContent = p.unit;
+    /* 顺序提示：课文四步，古诗/词语/谚语三步 */
+    const oh = $("#orderHint");
+    if(oh){
+      oh.innerHTML = (p.kind === "poem" || p.kind === "words" || p.kind === "saying")
+        ? "<b>① 先听一遍</b><i>→</i><b>② 领读跟读</b><i>→</i><b>③ 挖空背诵</b>"
+        : "<b>① 先听一遍</b><i>→</i><b>② 领读跟读</b><i>→</i><b>③ 静音跟读</b><i>→</i><b>④ 自由背诵</b>";
+    }
+    const pt = $("#ptext");
+    if(pt) pt.textContent = "第 0 / " + p.lines.length + " 句";
+    applyTheme();
+  }
+
+  /* 测试接口 */
+  window.__mc = {
+    PIECES: PIECES, state: state,
+    buildUnits: buildUnits, blankSpansFor: blankSpansFor, hintHTML: hintHTML,
+    audioFilesFor: audioFilesFor, curPiece: curPiece,
+    audioBroken: function(){ return audioBroken; },
+    beatState: function(){
+      if(!beat || !beat.ctx) return {ok:false, why:"no ctx"};
+      return {ok:true, state:beat.ctx.state, style:state.style,
+              nextTime:beat.nextTime, curTime:beat.ctx.currentTime,
+              masterGain: beat.master ? +beat.master.gain.value.toFixed(3) : null};
+    },
+    lines: function(){ return lines; }
+  };
+
+  /* ---------- 初始化 ---------- */
+  buildScopeOptions();
+  renderToc();
+  applyPiece();
+  rebuildUnits();
+  renderLyrics();
+  loadVoices();
+  $("#gap").disabled = state.gapAuto;
+
+  /* 探一下音频文件在不在：只有 http/https 能探，file:// 探不了就等播放时再判 */
+  try{
+    if(location.protocol === "http:" || location.protocol === "https:"){
+      var p0 = PIECES[0];
+      fetch("audio/" + p0.adir + "/" + state.voiceIdx + "_0_0.mp3" + pageQS(), { method:"GET" })
+        .then(function(r){
+          if(!r.ok){
+            audioBroken = true;
+            audioAlert("没找到音频文件，已切换到系统语音朗读。想听 5 种音色，请用完整版链接打开。");
+          }
+        })
+        .catch(function(){
+          audioBroken = true;
+          audioAlert("音频文件加载失败，已切换到系统语音朗读。");
+        });
+    }
+  }catch(e){}
+
+  /* ---------- 默认初始状态：把 state 的默认值同步到界面控件 ----------
+     云健领读 + 音乐二伴奏 + 读完自动循环 + 互动舞台(大字/1秒揭晓/K歌打分) 全开 */
+  try{ localStorage.removeItem("mcbeike-style"); }catch(e){}
+  try{ $("#voice").value = String(state.voiceIdx); }catch(e){}
+  try{ $("#style").value = String(state.style); }catch(e){}
+  try{ $("#loop").checked = state.loop; }catch(e){}
+  try{ $("#micWave").checked = state.micWave; $("#micText").checked = state.micText; $("#micfb").checked = state.micfb; }catch(e){}
+  try{ applyBigScale(); }catch(e){}
+  try{ $("#playback").checked = state.playback; }catch(e){}
+  try{ $("#score").checked = state.score; }catch(e){}
+  try{ $("#stageText").checked = state.stageText; }catch(e){}
+  try{ $("#hintEnd").checked = state.hintEnd; }catch(e){}
+  try{ $("#micbox").style.display = (state.micfb || state.playback) ? "flex" : "none"; }catch(e){}
+
+  /* 恢复背景动效 / 护眼浅色偏好 */
+  try{ state.fx = localStorage.getItem("mcbeike-fx") !== "0"; }catch(e){}
+  try{ state.light = localStorage.getItem("mcbeike-light") === "1"; }catch(e){}
+  try{ $("#fxToggle").checked = state.fx; }catch(e){}
+  try{ $("#lightMode").checked = state.light; }catch(e){}
+  bgResize();
+  applyMode(); applyLight(); applyTheme();
+  if(bgCtx){ bgRAF = requestAnimationFrame(bgLoop); }
+
+  /* 恢复上次的伴奏选择 */
+  try{
+    var sv = localStorage.getItem(STYLE_KEY);
+    if(sv !== null){
+      var n = Number(sv);
+      if(n >= 0 && n <= 8){ state.style = n; $("#style").value = String(n); }
+    }
+  }catch(err){}
+
+  /* 恢复本机存的音乐（IndexedDB，不上传服务器） */
+  loadMusic(function(){
+    if(BAKED[state.style]){
+      $("#musicBox").style.display = "none";
+    }
+    if(state.style === 6){
+      if(bgmList.length){
+        $("#musicBox").style.display = "block";
+        $("#musicName").innerHTML = "共 " + bgmList.length + " 首，点一下切换。音乐只存在这台设备上。";
+      }else{
+        state.style = 0; $("#style").value = "0";
+        try{ localStorage.setItem(STYLE_KEY, "0"); }catch(err){}
+      }
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

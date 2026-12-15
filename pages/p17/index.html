@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>九九秘籍闯关 · 19×19 乘法宝典</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* ===================== 基础 ===================== */
+:root{
+  --cream:#FFF6E6;
+  --paper:#FFFDF8;
+  --ink:#2C2A3A;
+  --ink2:#6B6785;
+  --line:#EFE3CC;
+  --red:#E4573D;
+  --teal:#12A5A0;
+  --gold:#F4B73F;
+  --purple:#7C5CE0;
+  --green:#3BAE6E;
+  --blue:#3E7BE8;
+  --shadow:0 12px 32px rgba(94,66,30,.12);
+  --shadow-sm:0 4px 14px rgba(94,66,30,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(244,183,63,.20), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(18,165,160,.16), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(124,92,224,.10), transparent 50%),
+    var(--cream);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3,h4{font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif;font-weight:400;margin:0;letter-spacing:.02em}
+p{margin:0 0 10px}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+
+/* ===================== 顶栏 ===================== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(255,246,230,.86);
+  border-bottom:1px solid rgba(239,227,204,.9);
+}
+.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--red),#F0803F);color:#fff;
+  font-family:'ZCOOL KuaiLe',sans-serif;font-size:19px;
+  box-shadow:0 4px 10px rgba(228,87,61,.35);
+}
+.brand-txt{font-family:'ZCOOL KuaiLe',sans-serif;font-size:17px}
+.stats{display:flex;align-items:center;gap:8px}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;font-size:13px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow-sm);
+}
+.pill b{color:var(--red)}
+.icon-btn{
+  width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow-sm);
+}
+.icon-btn:active{transform:scale(.94)}
+
+/* ===================== 通用卡片 ===================== */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  padding:20px 18px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.card h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+
+/* 首页 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#FFF9EC 0%,#FFF3DC 55%,#FFEACB 100%);
+  border:1px solid #F6E2BE;
+}
+.hero::after{
+  content:"";position:absolute;right:-46px;top:-56px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,183,63,.45),transparent 68%);
+}
+.hero h1{font-size:27px;line-height:1.28;margin-bottom:8px;position:relative;z-index:1}
+.hero p{color:var(--ink2);font-size:14.5px;position:relative;z-index:1}
+.hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;position:relative;z-index:1}
+.tag{
+  font-size:12px;font-weight:700;color:#8A6A2C;background:#FFF1D2;
+  border:1px solid #F4DFB4;border-radius:999px;padding:3px 10px;
+}
+.bar{height:9px;border-radius:999px;background:#F2E6D2;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .6s cubic-bezier(.2,.9,.3,1)}
+
+.sect-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 12px}
+.sect-title h2{font-size:19px}
+.sect-title span{font-size:12.5px;color:var(--ink2)}
+
+/* 关卡卡片 */
+.levels{display:grid;gap:12px}
+.lv-card{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:14px 15px;box-shadow:var(--shadow-sm);
+  transition:transform .15s ease, box-shadow .2s ease;
+  position:relative;overflow:hidden;
+}
+.lv-card:not(.locked):active{transform:scale(.985)}
+.lv-card.locked{opacity:.62;filter:saturate(.55)}
+.lv-card.done{border-color:#DCEDDD;background:linear-gradient(100deg,#FFFDF8,#F4FBF4)}
+.lv-ico{
+  flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  font-size:24px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
+.lv-body{flex:1 1 auto;min-width:0}
+.lv-body .n{font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:.08em}
+.lv-body h3{font-size:17px;margin:1px 0 2px}
+.lv-body p{font-size:12.5px;color:var(--ink2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-right{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.stars{font-size:14px;letter-spacing:1px;color:#E6DCC6}
+.stars .on{color:var(--gold)}
+.lv-go{font-size:12px;font-weight:800;color:var(--red)}
+.lv-go.off{color:#B9B2A4}
+
+/* ===================== 关卡页 ===================== */
+.lv-head{display:flex;align-items:center;gap:10px;padding:14px 2px 4px}
+.back{
+  display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--ink2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;box-shadow:var(--shadow-sm);
+}
+.lv-head-title{flex:1;text-align:center}
+.lv-head-title small{display:block;font-size:11px;letter-spacing:.14em;color:var(--ink2);font-weight:800}
+.lv-head-title h2{font-size:21px}
+
+/* 秘籍卡 */
+.secret{
+  position:relative;background:#FFFCF4;border:1px solid #F3E4C7;border-radius:18px;
+  padding:16px 16px 14px;margin-bottom:13px;box-shadow:var(--shadow-sm);
+}
+.secret::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;
+  background:linear-gradient(180deg,var(--gold),var(--red));
+}
+.secret h4{font-size:16.5px;margin-bottom:6px;color:#8A4C1F}
+.secret p{font-size:14px;color:#4F4A60}
+.kw{background:linear-gradient(180deg,transparent 58%,#FFE29B 58%);font-weight:800;padding:0 2px;border-radius:3px}
+.formula{
+  font-family:'Noto Sans SC',sans-serif;font-weight:900;font-size:19px;letter-spacing:.02em;
+  background:#FFF3DA;border:1px dashed #EFCF9A;border-radius:14px;
+  padding:11px 13px;margin:9px 0 8px;text-align:center;color:#8A4C1F;line-height:1.6;
+}
+.formula .hl{color:var(--red)}
+.ex{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.ex span{
+  font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:4px 9px;color:#57526B;box-shadow:0 2px 5px rgba(0,0,0,.03);
+}
+.tipbox{
+  font-size:13px;color:#6B5A2E;background:#FFF7E2;border:1px solid #F5E3B9;
+  border-radius:12px;padding:9px 12px;margin-top:10px;
+}
+
+/* 99 表 */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+table.g99{border-collapse:separate;border-spacing:3px;margin:4px auto;font-size:12px}
+table.g99 th{
+  width:30px;height:26px;font-size:11.5px;font-weight:800;color:var(--ink2);
+  background:#FFF3DC;border-radius:7px;
+}
+table.g99 td{
+  width:34px;height:27px;text-align:center;font-size:11.5px;font-weight:700;
+  background:#fff;border:1px solid #F2E7D4;border-radius:7px;color:#57526B;
+  cursor:pointer;transition:transform .12s ease,background .12s ease;
+}
+table.g99 td:active{transform:scale(.92)}
+table.g99 td.diag{background:#FFF0CE;color:#96631A}
+table.g99 td.hit{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.g99 td.mirror{background:#DFF3F1;border-color:#9FDCD7;color:#12756F;border-style:dashed}
+table.g99 td.dim{opacity:.28}
+.readout{
+  text-align:center;font-family:'ZCOOL KuaiLe',sans-serif;font-size:26px;color:var(--red);
+  margin:10px 0 2px;min-height:36px;
+}
+.readout small{display:block;font-family:'Noto Sans SC';font-size:12.5px;color:var(--ink2);font-weight:500;letter-spacing:0}
+
+/* 手指 */
+.fingers{display:flex;justify-content:center;gap:5px;margin:12px 0 6px}
+.fg{
+  width:26px;height:74px;border-radius:9px;background:#FFE3C8;border:1px solid #F3CDA6;
+  position:relative;transition:all .25s ease;cursor:pointer;
+}
+.fg::after{content:"";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#F7C79C}
+.fg.bent{height:34px;background:#EDD3B4;border-color:#DDB890;opacity:.65;margin-top:40px}
+.fg.bent::after{background:#D3B08B}
+
+/* 控件 */
+.ctrl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:13px;box-shadow:var(--shadow-sm)}
+.ctrl-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.ctrl-row label{flex:0 0 58px;font-size:13px;font-weight:800;color:var(--ink2)}
+input[type=range]{
+  flex:1;-webkit-appearance:none;height:8px;border-radius:999px;background:#F1E5D0;outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(160deg,#FFC954,var(--red));border:3px solid #fff;
+  box-shadow:0 3px 8px rgba(228,87,61,.4);cursor:pointer;
+}
+.val{flex:0 0 44px;text-align:center;font-weight:900;font-size:16px;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{
+  font-size:13.5px;font-weight:800;padding:6px 12px;border-radius:11px;
+  background:#fff;border:1px solid var(--line);color:var(--ink2);box-shadow:0 2px 5px rgba(0,0,0,.03);
+  transition:all .15s ease;
+}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-1px)}
+.calc-line{
+  font-size:15px;font-weight:800;color:#4F4A60;background:#FFF8EA;border:1px dashed #EFD9AF;
+  border-radius:12px;padding:9px 12px;margin-top:10px;line-height:1.9;word-break:break-word;
+}
+.calc-line em{font-style:normal;color:var(--red)}
+.big-ans{font-size:22px;color:var(--red);font-weight:900}
+
+/* 面积模型 */
+.area{position:relative;width:100%;aspect-ratio:12/13;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:aspect-ratio .25s ease}
+.area div{position:absolute;display:grid;place-items:center;font-size:11.5px;font-weight:800;transition:all .3s ease;border:1px solid rgba(255,255,255,.85)}
+.a100{background:rgba(62,123,232,.16);color:#2A5CB8}
+.aa{background:rgba(228,87,61,.14);color:#A63C26}
+.ab{background:rgba(18,165,160,.16);color:#0B7C77}
+.aab{background:rgba(244,183,63,.35);color:#8A5E12}
+
+/* 平方阶梯 */
+.ladder{display:grid;gap:7px;margin-top:6px}
+.rung{
+  display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:13px;padding:9px 12px;cursor:pointer;transition:all .18s ease;
+}
+.rung.on{border-color:var(--red);box-shadow:0 6px 16px rgba(228,87,61,.16);transform:translateX(2px)}
+.rung .b{font-weight:900;font-size:15px;flex:0 0 66px;color:#4F4A60}
+.rung .eq{font-size:15px;font-weight:900;color:var(--red);flex:0 0 auto}
+.rung .d{font-size:12px;color:var(--ink2);margin-left:auto;font-weight:700}
+
+/* ===================== 答题 ===================== */
+.stage{animation:pop .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.quiz-top span{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.dots{display:flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#EEDFC6;display:block}
+.dots i.ok{background:var(--green)}
+.dots i.no{background:var(--red)}
+.dots i.now{background:var(--ink);transform:scale(1.25)}
+.q-main{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:22px 0 14px;flex-wrap:wrap;
+}
+.q-main .num{font-family:'ZCOOL KuaiLe',sans-serif;font-size:44px;line-height:1;color:var(--ink)}
+.q-main .op{font-size:26px;color:var(--ink2);font-weight:700}
+.ansbox{
+  min-width:104px;height:66px;border-radius:16px;display:grid;place-items:center;
+  background:#FFF3DA;border:2px solid #EFCF9A;padding:0 12px;
+  font-family:'ZCOOL KuaiLe',sans-serif;font-size:40px;color:var(--red);line-height:1;
+}
+.ansbox.empty{color:#D8C6A6}
+.ansbox.good{border-color:var(--green);background:#EAF8EF;color:var(--green)}
+.ansbox.bad{border-color:var(--red);background:#FDECEA;color:var(--red)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:6px}
+.key{
+  height:56px;border-radius:16px;background:#fff;border:1px solid var(--line);
+  font-size:23px;font-weight:800;font-family:'ZCOOL KuaiLe',sans-serif;
+  display:grid;place-items:center;box-shadow:0 3px 0 #EFE3CC;transition:all .08s ease;
+}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 #EFE3CC}
+.key.del{font-size:16px;color:var(--ink2);font-family:'Noto Sans SC';font-weight:800}
+.key.ok{background:linear-gradient(160deg,var(--green),#2E9A5E);color:#fff;border-color:transparent;box-shadow:0 3px 0 #248250;font-size:17px;font-family:'Noto Sans SC';font-weight:900}
+.q-tools{display:flex;gap:9px;margin-top:11px}
+.btn-ghost{
+  flex:1;height:44px;border-radius:13px;background:#FFF8E9;border:1px solid #F1E1C2;
+  font-size:14px;font-weight:800;color:#8A6A2C;display:grid;place-items:center;
+}
+.btn-ghost:active{transform:scale(.98)}
+.tip-show{font-size:13.5px;color:#6B5A2E;background:#FFF7E2;border:1px solid #F5E3B9;border-radius:12px;padding:9px 12px;margin-top:10px}
+.feedback{
+  margin-top:12px;border-radius:14px;padding:11px 13px;font-size:14px;font-weight:700;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.feedback.good{background:#EAF8EF;border:1px solid #BFE7CD;color:#1F7B4C}
+.feedback.bad{background:#FDECEA;border:1px solid #F8C9C2;color:#B03A26}
+.feedback b{font-size:16px}
+.btn-main{
+  width:100%;height:54px;border-radius:17px;margin-top:14px;
+  background:linear-gradient(160deg,#FF8A5B,var(--red));color:#fff;
+  font-size:17px;font-weight:900;letter-spacing:.04em;
+  box-shadow:0 6px 0 #C4442D,0 12px 22px rgba(228,87,61,.28);
+  display:grid;place-items:center;transition:all .09s ease;
+}
+.btn-main:active{transform:translateY(4px);box-shadow:0 2px 0 #C4442D}
+.btn-main.green{background:linear-gradient(160deg,#5BD08A,#2E9A5E);box-shadow:0 6px 0 #23784A,0 12px 22px rgba(46,154,94,.25)}
+.btn-main.green:active{box-shadow:0 2px 0 #23784A}
+
+/* 结算 */
+.result{text-align:center;padding:10px 0 4px}
+.result .big{font-family:'ZCOOL KuaiLe',sans-serif;font-size:26px;margin-bottom:6px}
+.result .big-stars{font-size:34px;letter-spacing:6px;color:#E6DCC6;margin:8px 0}
+.result .big-stars .on{color:var(--gold);text-shadow:0 4px 12px rgba(244,183,63,.5)}
+.result p{color:var(--ink2);font-size:14px}
+
+/* 证书 */
+.cert{
+  background:linear-gradient(160deg,#FFFDF4,#FFF3D9);
+  border:3px double #D9B25E;border-radius:18px;padding:22px 18px;text-align:center;
+  position:relative;overflow:hidden;margin:6px 0 14px;
+}
+.cert::before,.cert::after{
+  content:"❖";position:absolute;color:#E2C48A;font-size:16px;
+}
+.cert::before{left:12px;top:10px}
+.cert::after{right:12px;bottom:10px}
+.cert h3{font-size:24px;color:#8A4C1F;letter-spacing:.1em;margin-bottom:4px}
+.cert .sub{font-size:11.5px;letter-spacing:.3em;color:#B08A47;font-weight:800;margin-bottom:14px}
+.cert .name{
+  display:inline-block;border-bottom:2px solid #D9B25E;padding:0 10px 2px;
+  font-family:'ZCOOL KuaiLe',sans-serif;font-size:24px;color:var(--red);min-width:110px;
+  background:transparent;border-top:0;border-left:0;border-right:0;text-align:center;outline:none;
+}
+.cert p{font-size:13.5px;color:#6B5A2E;line-height:2}
+.cert .seal{
+  display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;
+  border:3px solid rgba(228,87,61,.5);color:rgba(228,87,61,.75);
+  font-family:'ZCOOL KuaiLe';font-size:13px;line-height:1.15;margin-top:8px;transform:rotate(-9deg);
+}
+
+/* 秘籍收藏 */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(44,42,58,.5);backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.sheet{
+  width:100%;max-width:760px;max-height:86vh;overflow-y:auto;
+  background:var(--paper);border-radius:24px 24px 0 0;padding:18px 18px 30px;
+  animation:slide .3s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes slide{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-size:19px;margin-bottom:4px}
+.sheet .sub{font-size:12.5px;color:var(--ink2);margin-bottom:14px}
+.page-list{display:grid;gap:10px}
+.page{
+  display:flex;align-items:center;gap:12px;border:1px dashed #E6D5B4;border-radius:14px;
+  padding:11px 13px;background:#FFFBF0;
+}
+.page.locked{opacity:.5;filter:grayscale(.6)}
+.page .ico{font-size:22px;flex:0 0 auto}
+.page .t{font-weight:800;font-size:14.5px}
+.page .d{font-size:12px;color:var(--ink2)}
+.page .st{margin-left:auto;font-size:13px;color:var(--gold);flex:0 0 auto}
+
+/* 彩带 */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.confetti i{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+
+@media (max-width:380px){
+  .q-main .num{font-size:36px}
+  .ansbox{min-width:88px;height:58px;font-size:34px}
+  table.g99 td{width:29px;height:25px;font-size:10.5px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.back,.btn-main,.q-tools{display:none!important}
+  .cert{border-color:#C9A24B}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo">九</div>
+      <span class="brand-txt">九九秘籍闯关</span>
+    </div>
+    <div class="stats">
+      <button class="pill" id="pageBtn" title="我的秘籍"><span>📜</span><b id="pageVal">0</b><span>/6</span></button>
+      <span class="pill"><span>✨</span><b id="qiVal">0</b></span>
+      <button class="icon-btn" id="muteBtn">🔊</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<div class="modal" id="modal">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+/* =========================================================
+   九九秘籍闯关 · 主逻辑
+   ========================================================= */
+
+const app = document.getElementById('app');
+const modal = document.getElementById('modal');
+const sheet = document.getElementById('sheet');
+const KEY = 'jj19_miji_v2';
+
+let S = { stars:{}, qi:0 };
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- 音效 ---------- */
+let AC = null, muted = false;
+function tone(freq, start, dur, type, vol){
+  if(muted) return;
+  try{
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime + start;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol || .18, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.start(t); o.stop(t + dur + .02);
+  }catch(e){}
+}
+const sfx = {
+  tap(){ tone(520,0,.06,'sine',.07); },
+  good(){ tone(660,0,.12,'sine',.16); tone(990,.09,.16,'sine',.13); },
+  bad(){ tone(220,0,.16,'triangle',.14); tone(165,.12,.22,'triangle',.12); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.28,'sine',.14)); },
+  level(){ [392,523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.3,'triangle',.12)); }
+};
+
+/* ---------- 小工具 ---------- */
+const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const esc = s => String(s);
+function unlockCount(){
+  let n = 0;
+  for(let i=1;i<=LEVELS.length;i++){ if(S.stars[i]) n++; else break; }
+  return n;
+}
+function isUnlocked(id){ return id === 1 || !!S.stars[id-1]; }
+function totalStars(){ return Object.values(S.stars).reduce((a,b)=>a+b,0); }
+
+/* =========================================================
+   关卡内容
+   ========================================================= */
+
+const LEVELS = [
+/* ---------------- 第 1 关 ---------------- */
+{
+  id:1, name:'重逢九九', tag:'9×9 基本功', emoji:'🌱', color:'#3BAE6E',
+  intro:'先把老朋友请回来：九九表里的三个小机关',
+  teach(){
+    return `
+    <div class="card">
+      <h3><span>🗺️</span><span>先玩一玩：九九表藏宝图</span></h3>
+      <p style="font-size:13.5px;color:var(--ink2)">点任意一个格子，看看它是多少。注意看：<b>绿色的对称格</b>永远和它答案一样。</p>
+      <div class="tbl-wrap"><div id="grid99"></div></div>
+      <div class="readout" id="g99out">点一个格子试试 <small>3×7 和 7×3 是同一个答案</small></div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍一：交换律 ——「换个位置，答案不变」</h4>
+      <p>3×7 是 3 个 7，7×3 是 7 个 3，摆成方阵一样多。<span class="kw">所以九九表沿着对角线是对称的</span>，81 句其实只用记 45 句。</p>
+      <div class="formula">3 × 7 ＝ <span class="hl">7 × 3</span> ＝ 21</div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍二：5 的口诀 ——「末尾只认 0 和 5」</h4>
+      <p>5 乘单数，末尾是 5；5 乘双数，末尾是 0。所以 5×8 一定以 0 结尾，40。</p>
+      <div class="ex"><span>5×6=30</span><span>5×7=35</span><span>5×8=40</span><span>5×9=45</span></div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍三：9 的口诀 ——「十位少 1，个位凑 9」</h4>
+      <p>9×7：十位比 7 少 1，是 6；个位和十位加起来要等于 9，就是 3。合起来 <b>63</b>。这个规律可以当验算用。</p>
+      <div class="formula">9 × 7 → 十位 <span class="hl">7−1=6</span>，个位 <span class="hl">9−6=3</span> → 63</div>
+      <p style="margin-top:6px">还有更狠的一招：<b>9 乘几，就是 10 个几减去 1 个几</b>。9×7 = 70 − 7 = 63。</p>
+      <div class="formula">9 × n ＝ 10n − n</div>
+      <div class="tipbox">🖐️ 手指法：伸出十根手指，弯下第 n 根。左边剩下的手指数是十位，右边是两数位。点下面的手指试试！</div>
+      <div class="fingers" id="fingers"></div>
+      <div class="readout" id="fout">弯下第 4 根 → 左边 3，右边 6 → 36</div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍四：平方数（自己乘自己）先背熟</h4>
+      <p>1、4、9、16、25、36、49、64、81 —— 这 9 个数是九九表的「骨架」，背熟了特别好用。</p>
+      <div class="ex"><span>1×1=1</span><span>2×2=4</span><span>3×3=9</span><span>4×4=16</span><span>5×5=25</span><span>6×6=36</span><span>7×7=49</span><span>8×8=64</span><span>9×9=81</span></div>
+    </div>`;
+  },
+  mount(){
+    const box = document.getElementById('grid99');
+    const out = document.getElementById('g99out');
+    let html = '<table class="g99"><tr><th>×</th>';
+    for(let j=1;j<=9;j++) html += '<th>'+j+'</th>';
+    html += '</tr>';
+    for(let i=1;i<=9;i++){
+      html += '<tr><th>'+i+'</th>';
+      for(let j=1;j<=9;j++){
+        html += '<td data-i="'+i+'" data-j="'+j+'"'+(i===j?' class="diag"':'')+'>'+(i*j)+'</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</table>';
+    box.innerHTML = html;
+
+    box.addEventListener('click', e=>{
+      const td = e.target.closest('td'); if(!td) return;
+      const i = +td.dataset.i, j = +td.dataset.j;
+      sfx.tap();
+      box.querySelectorAll('td').forEach(c=>c.classList.remove('hit','mirror','dim'));
+      td.classList.add('hit');
+      const mir = box.querySelector('td[data-i="'+j+'"][data-j="'+i+'"]');
+      if(mir && mir !== td) mir.classList.add('mirror');
+      box.querySelectorAll('td').forEach(c=>{ if(c!==td && c!==mir && c.dataset.i!==String(i) && c.dataset.j!==String(j)) c.classList.add('dim'); });
+      out.innerHTML = i+' × '+j+' = '+(i*j)+' <small>'+(i===j?'平方数，自己乘自己':'对称格 '+j+' × '+i+' 也是 '+(i*j))+'</small>';
+    });
+
+    // 手指
+    const fbox = document.getElementById('fingers');
+    const fout = document.getElementById('fout');
+    let fh = '';
+    for(let k=1;k<=10;k++) fh += '<div class="fg" data-k="'+k+'"></div>';
+    fbox.innerHTML = fh;
+    const showF = n=>{
+      fbox.querySelectorAll('.fg').forEach((f,idx)=>{
+        f.classList.toggle('bent', idx+1 === n);
+      });
+      const ten = n-1, one = 10-n;
+      fout.innerHTML = '弯下第 '+n+' 根 → 左边 '+ten+'，右边 '+one+' → <b>'+(ten*10+one)+'</b> <small>9 × '+n+' = '+(9*n)+'</small>';
+    };
+    fbox.addEventListener('click', e=>{
+      const f = e.target.closest('.fg'); if(!f) return;
+      sfx.tap(); showF(+f.dataset.k);
+    });
+    showF(4);
+  },
+  quiz:[
+    {a:7,b:8,tip:'七八五十六；也可以 8×7 来想'},
+    {a:6,b:9,tip:'十位比 6 少 1 是 5，个位凑 9 是 4 → 54'},
+    {a:8,b:8,tip:'平方数：八八六十四'},
+    {a:9,b:7,tip:'9×7 = 70 − 7 = 63'},
+    {a:6,b:7,tip:'六七四十二'},
+    {a:9,b:9,tip:'九九八十一，最大的小九九'},
+    {a:8,b:9,tip:'八九七十二；十位少 1 是 7，个位是 2'},
+    {a:7,b:7,tip:'七七四十九'}
+  ]
+},
+
+/* ---------------- 第 2 关 ---------------- */
+{
+  id:2, name:'十与十一', tag:'10 / 11 的口诀', emoji:'🔟', color:'#3E7BE8',
+  intro:'10 是白送，11 是「两头一拉，中间相加」',
+  teach(){
+    return `
+    <div class="secret">
+      <h4>秘籍五：10 的口诀 ——「后面加个 0」</h4>
+      <p>一个数乘 10，就是把这个数往高位挪一位，末尾补 0。</p>
+      <div class="ex"><span>10×7=70</span><span>10×13=130</span><span>10×19=190</span></div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍六：11 的口诀 ——「两头一拉，中间相加」</h4>
+      <p>算 11 × 13：把 13 的 <b>1</b> 和 <b>3</b> 往两边拉开，中间填 <b>1+3=4</b>，答案 <b>143</b>。</p>
+      <div class="formula">11 × 1<span class="hl">3</span> → 1&nbsp;&nbsp;<span class="hl">4</span>&nbsp;&nbsp;3 → 143</div>
+      <p>如果中间加起来<b>满 10 要进位</b>：11 × 19 → 1 和 9 拉开，中间 1+9=10，写 0 进 1 → <b>209</b>。</p>
+      <div class="tipbox">⚠️ 11 × 19 = 209，不是 109，也不是 199。进位千万别丢。</div>
+    </div>
+
+    <div class="ctrl">
+      <p style="font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px">点一个数，看 11 怎么变魔术</p>
+      <div class="chips" id="chips11"></div>
+      <div class="calc-line" id="calc11"></div>
+    </div>
+
+    <div class="secret">
+      <h4>11 的整张表，一眼看完</h4>
+      <div class="ex">
+        <span>11×11=121</span><span>11×12=132</span><span>11×13=143</span><span>11×14=154</span>
+        <span>11×15=165</span><span>11×16=176</span><span>11×17=187</span><span>11×18=198</span><span>11×19=209</span>
+      </div>
+      <div class="tipbox">发现了吗？答案的百位一直是 1，个位就是原来的个位，中间那位每次加 1。到 209 时进位了。</div>
+    </div>`;
+  },
+  mount(){
+    const chips = document.getElementById('chips11');
+    const out = document.getElementById('calc11');
+    let h = '';
+    for(let n=11;n<=19;n++) h += '<button class="chip" data-n="'+n+'">11×'+n+'</button>';
+    chips.innerHTML = h;
+    const show = n=>{
+      const a = Math.floor(n/10), b = n%10, mid = a+b;
+      let line;
+      if(mid >= 10){
+        line = '11 × '+n+' ＝ 拉成 '+a+' '+b+'，中间 '+a+'+'+b+'=<em>'+mid+'</em>，满 10 进 1 → <span class="big-ans">'+(11*n)+'</span>';
+      }else{
+        line = '11 × '+n+' ＝ 拉开 '+a+' 和 '+b+'，中间 '+a+'+'+b+'＝<em>'+mid+'</em> → <span class="big-ans">'+(11*n)+'</span>';
+      }
+      out.innerHTML = line;
+    };
+    chips.addEventListener('click', e=>{
+      const b = e.target.closest('.chip'); if(!b) return;
+      sfx.tap();
+      chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      b.classList.add('on'); show(+b.dataset.n);
+    });
+    chips.firstElementChild.classList.add('on');
+    show(13);
+  },
+  quiz:[
+    {a:10,b:13,tip:'后面加个 0 → 130'},
+    {a:11,b:13,tip:'1 和 3 拉开，中间 1+3=4 → 143'},
+    {a:11,b:17,tip:'1 和 7 拉开，中间 1+7=8 → 187'},
+    {a:11,b:19,tip:'中间 1+9=10，写 0 进 1 → 209'},
+    {a:11,b:12,tip:'1 和 2 中间是 3 → 132'},
+    {a:10,b:19,tip:'10 个 19 → 190'}
+  ]
+},
+
+/* ---------------- 第 3 关 ---------------- */
+{
+  id:3, name:'拆补大师', tag:'19 / 18 / 15 凑整法', emoji:'🧩', color:'#E4573D',
+  intro:'把难算的数拆成好算的数：凑整、再还账',
+  teach(){
+    return `
+    <div class="secret">
+      <h4>秘籍七：19 的口诀 ——「20 倍，减自己」</h4>
+      <p>19 就是 20 − 1。先算 20 倍（乘 2 再添 0），再减掉 1 倍。</p>
+      <div class="formula">19 × 7 ＝ 20 × 7 − 7 ＝ 140 − 7 ＝ <span class="hl">133</span></div>
+      <div class="formula">19 × 19 ＝ 380 − 19 ＝ <span class="hl">361</span></div>
+      <div class="tipbox">19 的答案个位是一串倒着走的数：9、8、7、6、5、4、3、2、1、0。可以当检查用。</div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍八：18 的口诀 ——「20 倍，减 2 倍」</h4>
+      <div class="formula">18 × 6 ＝ 120 − 12 ＝ <span class="hl">108</span></div>
+      <div class="formula">18 × 19 ＝ 380 − 38 ＝ <span class="hl">342</span></div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍九：15 的口诀 ——「先算 10 倍，再补一半」</h4>
+      <p>15 = 10 + 5，而 5 倍正好是 10 倍的一半，所以：<b>15 × 8 ＝ 80 + 40 ＝ 120</b>。</p>
+      <div class="formula">15 × 双数 ＝ 10 倍 ＋ 它的一半</div>
+      <div class="ex"><span>15×6=90</span><span>15×8=120</span><span>15×12=180</span><span>15×18=270</span><span>15×15=225</span></div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍十：12 的口诀 ——「10 倍，加 2 倍」</h4>
+      <div class="formula">12 × 13 ＝ 130 + 26 ＝ <span class="hl">156</span></div>
+      <div class="tipbox">口诀只有一句：<b>凑整再还账</b>。少了就补，多了就减，把陌生的数变成 10、20 这些熟人。</div>
+    </div>
+
+    <div class="ctrl">
+      <p style="font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px">选一个「难数」，再拖动另一个因数</p>
+      <div class="chips" id="chipsA"></div>
+      <div class="ctrl-row"><label>另一个</label><input type="range" id="rngB" min="3" max="19" value="7"><span class="val" id="valB">7</span></div>
+      <div class="calc-line" id="calcA"></div>
+    </div>`;
+  },
+  mount(){
+    const chips = document.getElementById('chipsA');
+    const rng = document.getElementById('rngB');
+    const valB = document.getElementById('valB');
+    const out = document.getElementById('calcA');
+    const opts = [
+      {v:19, label:'19', half:false},
+      {v:18, label:'18', half:false},
+      {v:15, label:'15', half:true},
+      {v:12, label:'12', half:false},
+      {v:9,  label:'9',  half:false}
+    ];
+    let cur = 19;
+    chips.innerHTML = opts.map(o=>'<button class="chip'+(o.v===19?' on':'')+'" data-v="'+o.v+'">'+o.label+'</button>').join('');
+    const show = ()=>{
+      const b = +rng.value;
+      valB.textContent = b;
+      let line = '';
+      if(cur===19) line = '19 × '+b+' ＝ 20×'+b+' − '+b+' ＝ '+(20*b)+' − '+b+' ＝ <span class="big-ans">'+(19*b)+'</span>';
+      else if(cur===18) line = '18 × '+b+' ＝ 20×'+b+' − 2×'+b+' ＝ '+(20*b)+' − '+(2*b)+' ＝ <span class="big-ans">'+(18*b)+'</span>';
+      else if(cur===15) line = '15 × '+b+' ＝ 10×'+b+' + 5×'+b+' ＝ '+(10*b)+' + '+(5*b)+' ＝ <span class="big-ans">'+(15*b)+'</span>';
+      else if(cur===12) line = '12 × '+b+' ＝ 10×'+b+' + 2×'+b+' ＝ '+(10*b)+' + '+(2*b)+' ＝ <span class="big-ans">'+(12*b)+'</span>';
+      else line = '9 × '+b+' ＝ 10×'+b+' − '+b+' ＝ '+(10*b)+' − '+b+' ＝ <span class="big-ans">'+(9*b)+'</span>';
+      out.innerHTML = line;
+    };
+    chips.addEventListener('click', e=>{
+      const b = e.target.closest('.chip'); if(!b) return;
+      sfx.tap();
+      chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      b.classList.add('on'); cur = +b.dataset.v; show();
+    });
+    rng.addEventListener('input', ()=>{ show(); });
+    show();
+  },
+  quiz:[
+    {a:19,b:7,tip:'20×7 − 7 = 140 − 7 = 133'},
+    {a:18,b:6,tip:'120 − 12 = 108'},
+    {a:15,b:8,tip:'80 + 40 = 120（补一半）'},
+    {a:12,b:13,tip:'130 + 26 = 156'},
+    {a:19,b:13,tip:'260 − 13 = 247'},
+    {a:18,b:19,tip:'380 − 38 = 342'}
+  ]
+},
+
+/* ---------------- 第 4 关 ---------------- */
+{
+  id:4, name:'头头尾尾', tag:'十几乘十几 万能公式', emoji:'🏹', color:'#7C5CE0',
+  intro:'一张万能网：11 到 19，全都能算',
+  teach(){
+    return `
+    <div class="secret">
+      <h4>秘籍十一：十几乘十几，拆成四块</h4>
+      <p>13 × 12，就是把 (10+3) 和 (10+2) 相乘，摊开成四块：</p>
+      <div class="formula">100 ＋ 10×(3+2) ＋ 3×2 ＝ 100 ＋ 50 ＋ 6 ＝ <span class="hl">156</span></div>
+      <p>换个更顺口的说法（印度小孩就这么算）：</p>
+      <div class="formula">第一个数 <span class="hl">+</span> 第二个数的个位，<span class="hl">×10</span>，再 <span class="hl">+</span> 两个个位相乘</div>
+      <p>13 × 12 →（13+2）＝15 → 150 → 3×2＝6 → <b>156</b>。<b>永远是这三步。</b></p>
+    </div>
+
+    <div class="ctrl">
+      <p style="font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:4px">拖动看看这四块怎么拼成一个长方形</p>
+      <div class="ctrl-row"><label>第一个</label><input type="range" id="ra" min="1" max="9" value="3"><span class="val" id="va">13</span></div>
+      <div class="ctrl-row"><label>第二个</label><input type="range" id="rb" min="1" max="9" value="2"><span class="val" id="vb">12</span></div>
+      <div class="area" id="area">
+        <div class="a100" id="a100"></div>
+        <div class="aa" id="aa"></div>
+        <div class="ab" id="ab"></div>
+        <div class="aab" id="aab"></div>
+      </div>
+      <div class="calc-line" id="calcE"></div>
+    </div>
+
+    <div class="secret">
+      <h4>四块分别是什么？</h4>
+      <p><b>蓝块</b> 10×10＝100（打底）；<b>两条长条</b>是 10×个位，加起来就是 10×(a+b)；<b>黄角</b>是个位×个位。</p>
+      <div class="tipbox">🧠 进位要小心：个位相乘满 10 要往前进。13×19 → 13+9=22 → 220 → 3×9=27 → 247。</div>
+    </div>
+
+    <div class="secret">
+      <h4>万能公式（初中还会再见）</h4>
+      <div class="formula">(10+a)(10+b) ＝ 100 ＋ 10(a+b) ＋ ab</div>
+      <p>a、b 就是两个数的个位。把这个公式记住，11 到 19 的乘法<b>一道都不用背</b>。</p>
+    </div>`;
+  },
+  mount(){
+    const ra = document.getElementById('ra'), rb = document.getElementById('rb');
+    const va = document.getElementById('va'), vb = document.getElementById('vb');
+    const out = document.getElementById('calcE');
+    const A = id=>document.getElementById(id);
+    const show = ()=>{
+      const a = +ra.value, b = +rb.value;
+      va.textContent = 10+a; vb.textContent = 10+b;
+      const W = 10+b, H = 10+a;
+      const area = document.getElementById('area');
+      area.style.aspectRatio = W + ' / ' + H;
+      const pc = (x,y,w,h,node)=>{
+        node.style.left = (x/W*100)+'%';
+        node.style.top = (y/H*100)+'%';
+        node.style.width = (w/W*100)+'%';
+        node.style.height = (h/H*100)+'%';
+      };
+      pc(0,0,10,10,A('a100')); A('a100').textContent = '100';
+      pc(10,0,b,10,A('ab'));   A('ab').textContent = '10×'+b;
+      pc(0,10,10,a,A('aa'));   A('aa').textContent = '10×'+a;
+      pc(10,10,b,a,A('aab'));  A('aab').textContent = a+'×'+b+'='+(a*b);
+      out.innerHTML = (10+a)+' × '+(10+b)+' ＝ 100 + 10×('+a+'+'+b+') + '+a+'×'+b
+        + ' ＝ 100 + '+(10*(a+b))+' + '+(a*b)+' ＝ <span class="big-ans">'+((10+a)*(10+b))+'</span>';
+    };
+    ra.addEventListener('input', show);
+    rb.addEventListener('input', show);
+    show();
+  },
+  quiz:[
+    {a:12,b:14,tip:'(12+4)×10 + 2×4 = 160 + 8 = 168'},
+    {a:13,b:15,tip:'(13+5)×10 + 3×5 = 180 + 15 = 195'},
+    {a:16,b:17,tip:'(16+7)×10 + 6×7 = 230 + 42 = 272'},
+    {a:14,b:16,tip:'(14+6)×10 + 4×6 = 200 + 24 = 224'},
+    {a:13,b:18,tip:'(13+8)×10 + 3×8 = 210 + 24 = 234'},
+    {a:15,b:19,tip:'(15+9)×10 + 5×9 = 240 + 45 = 285'}
+  ]
+},
+
+/* ---------------- 第 5 关 ---------------- */
+{
+  id:5, name:'平方秘籍', tag:'11² ~ 19² 九个必背', emoji:'⭐', color:'#F2A33C',
+  intro:'九个平方数，往后十年都天天用',
+  teach(){
+    return `
+    <div class="secret">
+      <h4>秘籍十二：这九个平方数，值得刻进脑子</h4>
+      <div class="ex" style="font-size:14px">
+        <span>11²=121</span><span>12²=144</span><span>13²=169</span><span>14²=196</span><span>15²=225</span>
+        <span>16²=256</span><span>17²=289</span><span>18²=324</span><span>19²=361</span>
+      </div>
+      <p style="margin-top:9px">算面积、开方、勾股定理，一直到初中都在用这九个数。别的可以推，这九个最好背下来。</p>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍十三：相邻平方数，差的是连续的单数</h4>
+      <p>121 →144 差 <b>23</b>；144 →169 差 <b>25</b>；169 →196 差 <b>27</b>……每次都多 2。</p>
+      <div class="formula">n² ＝ (n−1)² ＋ (2n−1)</div>
+      <div class="tipbox">忘了一个，就往旁边借：忘了 17²，从 16²=256 加 33 得 289。点下面的阶梯看看。</div>
+    </div>
+
+    <div class="ctrl">
+      <div class="ladder" id="ladder"></div>
+      <div class="calc-line" id="calcS">点一个平方数看看它和上一个差多少</div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍十四：尾数是 5，秒出平方</h4>
+      <p>前面的数 ×（它自己加 1），后面直接写 25。</p>
+      <div class="formula">15² → 1×2 ＝ 2 → 后面写 25 → <span class="hl">225</span></div>
+      <div class="ex"><span>25²=625</span><span>35²=1225</span><span>45²=2025</span><span>55²=3025</span></div>
+    </div>
+
+    <div class="secret">
+      <h4>秘籍十五：两个数离得近，用「平均数」算</h4>
+      <p>12 × 18：平均数是 15，各差 3。用 15² 减去 3²。</p>
+      <div class="formula">12 × 18 ＝ 15² − 3² ＝ 225 − 9 ＝ <span class="hl">216</span></div>
+      <p>13 × 15 ＝ 14² − 1 ＝ 195；14 × 16 ＝ 15² − 1 ＝ 224。差 2 就减 1，超好用。</p>
+    </div>`;
+  },
+  mount(){
+    const box = document.getElementById('ladder');
+    const out = document.getElementById('calcS');
+    let h = '';
+    for(let n=11;n<=19;n++){
+      const d = n*n - (n-1)*(n-1);
+      h += '<div class="rung" data-n="'+n+'"><span class="b">'+n+'²</span><span class="eq">'+(n*n)+'</span><span class="d">比上一个 +'+d+'</span></div>';
+    }
+    box.innerHTML = h;
+    box.addEventListener('click', e=>{
+      const r = e.target.closest('.rung'); if(!r) return;
+      sfx.tap();
+      box.querySelectorAll('.rung').forEach(x=>x.classList.remove('on'));
+      r.classList.add('on');
+      const n = +r.dataset.n, p = (n-1)*(n-1), d = n*n - p;
+      out.innerHTML = n+'² ＝ '+(n-1)+'² + '+(2*n-1)+' ＝ '+p+' + '+d+' ＝ <span class="big-ans">'+(n*n)+'</span>';
+    });
+  },
+  quiz:[
+    {a:12,b:12,tip:'144，1 后面两个 4'},
+    {a:14,b:14,tip:'13²=169，再加 27 → 196'},
+    {a:15,b:15,tip:'1×2=2，后面写 25 → 225'},
+    {a:16,b:16,tip:'15²=225，再加 31 → 256'},
+    {a:17,b:17,tip:'16²=256，再加 33 → 289'},
+    {a:19,b:19,tip:'20×19 − 19 = 361，也是 18²=324 加 37'},
+    {a:12,b:18,tip:'平均数 15，差 3：225 − 9 = 216'}
+  ]
+},
+
+/* ---------------- 第 6 关 ---------------- */
+{
+  id:6, name:'大魔王', tag:'10 题终极挑战', emoji:'👹', color:'#8E3AA8',
+  intro:'答对 8 题，拿下「九九大侠」证书',
+  teach(){
+    return `
+    <div class="card" style="text-align:center;background:linear-gradient(160deg,#FBF2FF,#F3E4FF);border-color:#E4CFF2">
+      <div style="font-size:46px;line-height:1.1">👹</div>
+      <h3 style="justify-content:center;font-size:22px;margin:6px 0 6px">大魔王出题了</h3>
+      <p style="font-size:14px;color:var(--ink2)">一共 10 题，全部是 11 到 19 之间的乘法。<br>答对 8 题以上，就能拿到<b>九九大侠认证书</b>。</p>
+      <div class="ex" style="justify-content:center;margin-top:12px">
+        <span>19×19=361</span><span>17×19=323</span><span>16×18=288</span>
+      </div>
+    </div>
+    <div class="secret">
+      <h4>上场前，把武器检查一遍</h4>
+      <p>① 19 → 20 倍减自己　② 18 → 20 倍减 2 倍　③ 15 → 10 倍加一半<br>
+      ④ 十几乘十几 → 先加个位、×10、加个位相乘　⑤ 遇到平方数 → 用平方表</p>
+      <div class="tipbox">卡住了就点「提示」，提示会告诉你该用哪一招。慢慢来，对了才算数。</div>
+    </div>`;
+  },
+  mount(){},
+  quiz:[
+    {a:17,b:19,tip:'17×19 = 17×20 − 17 = 340 − 17 = 323'},
+    {a:16,b:18,tip:'(16+8)×10 + 6×8 = 240 + 48 = 288'},
+    {a:14,b:17,tip:'(14+7)×10 + 4×7 = 210 + 28 = 238'},
+    {a:15,b:16,tip:'(15+6)×10 + 5×6 = 210 + 30 = 240'},
+    {a:13,b:19,tip:'260 − 13 = 247，也就是 (13+9)×10 + 27'},
+    {a:18,b:19,tip:'380 − 38 = 342'},
+    {a:19,b:19,tip:'380 − 19 = 361'},
+    {a:12,b:17,tip:'(12+7)×10 + 2×7 = 190 + 14 = 204'},
+    {a:16,b:16,tip:'平方数：256'},
+    {a:13,b:14,tip:'(13+4)×10 + 3×4 = 170 + 12 = 182'}
+  ]
+}
+];
+
+/* =========================================================
+   视图：关卡地图
+   ========================================================= */
+function renderMap(){
+  const done = Object.keys(S.stars).length;
+  const pct = Math.round(done / LEVELS.length * 100);
+  let list = '';
+  LEVELS.forEach((lv, idx)=>{
+    const st = S.stars[lv.id] || 0;
+    const unlocked = isUnlocked(lv.id);
+    const starsHtml = [1,2,3].map(k=>'<span class="'+(k<=st?'on':'')+'">★</span>').join('');
+    list += `
+      <button class="lv-card ${unlocked?'':'locked'} ${st?'done':''}" data-id="${lv.id}">
+        <div class="lv-ico" style="background:linear-gradient(150deg,${lv.color},${lv.color}cc)">${unlocked?lv.emoji:'🔒'}</div>
+        <div class="lv-body">
+          <span class="n">第 ${lv.id} 关</span>
+          <h3>${lv.name}</h3>
+          <p>${lv.tag}</p>
+        </div>
+        <div class="lv-right">
+          <div class="stars">${starsHtml}</div>
+          <span class="lv-go ${unlocked?'':'off'}">${st?'再练一次':(unlocked?'开始 ›':'未解锁')}</span>
+        </div>
+      </button>`;
+  });
+
+  app.innerHTML = `
+    <div class="card hero">
+      <h1>九九秘籍 · 大侠养成记</h1>
+      <p>六关走完，19×19 不用死记：<b>九个规律</b>当武器，一关一张秘籍残页。</p>
+      <div class="hero-badges">
+        <span class="tag">9×9 复习</span>
+        <span class="tag">11 的两头一拉</span>
+        <span class="tag">19 凑整法</span>
+        <span class="tag">万能公式</span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <p style="margin:8px 0 0;font-size:12.5px">已通关 ${done} / ${LEVELS.length} 关 · 共 ${totalStars()} / 18 颗星</p>
+    </div>
+
+    <div class="sect-title"><h2>闯关地图</h2><span>点关卡开始</span></div>
+    <div class="levels">${list}</div>
+
+    <div class="card" style="margin-top:16px;background:#FFFBF0">
+      <h3 style="font-size:16px"><span>💡</span><span>给大侠的一句话</span></h3>
+      <p style="font-size:13.5px;color:var(--ink2);margin:0">背口诀不是目的，<b>会用规律推</b>才是本事。忘了就推，推三次自然就记住了。</p>
+    </div>
+  `;
+
+  document.querySelectorAll('.lv-card').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      const id = +c.dataset.id;
+      if(!isUnlocked(id)){ sfx.bad(); c.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:280}); return; }
+      sfx.tap(); openLevel(id);
+    });
+  });
+}
+
+/* =========================================================
+   视图：关卡
+   ========================================================= */
+let CUR = { id:0, mode:'teach' };
+
+function openLevel(id){
+  const lv = LEVELS.find(l=>l.id===id);
+  CUR = { id, mode:'teach' };
+  window.scrollTo({top:0, behavior:'smooth'});
+  app.innerHTML = `
+    <div class="lv-head">
+      <button class="back" id="backBtn">‹ 地图</button>
+      <div class="lv-head-title">
+        <small>第 ${lv.id} 关</small>
+        <h2>${lv.name}</h2>
+      </div>
+      <div style="width:72px;text-align:right" class="stars">${[1,2,3].map(k=>'<span class="'+((S.stars[lv.id]||0)>=k?'on':'')+'">★</span>').join('')}</div>
+    </div>
+    <div id="stage" class="stage"></div>
+  `;
+  document.getElementById('backBtn').addEventListener('click', ()=>{ sfx.tap(); renderMap(); });
+  showTeach(lv);
+}
+
+function showTeach(lv){
+  const stage = document.getElementById('stage');
+  stage.innerHTML = lv.teach() + `
+    <button class="btn-main green" id="toQuiz">秘籍收下，开始闯关 →</button>
+    <p style="text-align:center;font-size:12px;color:var(--ink2);margin-top:10px">本关 ${lv.quiz.length} 题 · 答对得星星</p>
+  `;
+  lv.mount();
+  document.getElementById('toQuiz').addEventListener('click', ()=>{ sfx.tap(); startQuiz(lv); });
+}
+
+/* =========================================================
+   答题引擎
+   ========================================================= */
+let Q = null;
+
+function startQuiz(lv){
+  const qs = shuffle(lv.quiz.slice()).map(q=>({...q, ans:q.a*q.b}));
+  Q = { lv, qs, i:0, input:'', marks:[], firstWrong:0, locked:false };
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const { lv, qs, i } = Q;
+  const q = qs[i];
+  const dots = qs.map((_,k)=>{
+    let cls = '';
+    if(Q.marks[k]===true) cls='ok'; else if(Q.marks[k]===false) cls='no'; else if(k===i) cls='now';
+    return '<i class="'+cls+'"></i>';
+  }).join('');
+
+  document.getElementById('stage').innerHTML = `
+    <div class="card quiz-card">
+      <div class="quiz-top">
+        <span>第 ${i+1} / ${qs.length} 题</span>
+        <div class="dots">${dots}</div>
+      </div>
+      <div class="q-main">
+        <span class="num">${q.a}</span>
+        <span class="op">×</span>
+        <span class="num">${q.b}</span>
+        <span class="op">＝</span>
+        <div class="ansbox empty" id="ansbox">?</div>
+      </div>
+      <div class="keypad" id="pad">
+        ${[1,2,3,4,5,6,7,8,9].map(n=>'<button class="key" data-d="'+n+'">'+n+'</button>').join('')}
+        <button class="key del" data-act="del">⌫</button>
+        <button class="key" data-d="0">0</button>
+        <button class="key ok" data-act="ok">确定</button>
+      </div>
+      <div class="q-tools">
+        <button class="btn-ghost" id="tipBtn">💡 提示</button>
+        <button class="btn-ghost" id="skipBtn">跳过这题</button>
+      </div>
+      <div id="fbSlot"></div>
+    </div>
+  `;
+
+  document.getElementById('pad').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b || Q.locked) return;
+    sfx.tap();
+    if(b.dataset.d){
+      if(Q.input.length < 4) Q.input += b.dataset.d;
+    }else if(b.dataset.act === 'del'){
+      Q.input = Q.input.slice(0,-1);
+    }else if(b.dataset.act === 'ok'){
+      submit();
+      return;
+    }
+    paintAns();
+  });
+
+  document.getElementById('tipBtn').addEventListener('click', ()=>{
+    sfx.tap();
+    const slot = document.getElementById('fbSlot');
+    if(document.getElementById('tipLine')) return;
+    const d = document.createElement('div');
+    d.className = 'tip-show'; d.id = 'tipLine';
+    d.innerHTML = '💡 ' + q.tip;
+    slot.appendChild(d);
+  });
+
+  document.getElementById('skipBtn').addEventListener('click', ()=>{
+    if(Q.locked) return;
+    Q.input = '';
+    resolve(false, true);
+  });
+
+  paintAns();
+  if(i===0 && lv.id===6){ /* 大魔王无额外提示 */ }
+}
+
+function paintAns(){
+  const box = document.getElementById('ansbox');
+  if(!box) return;
+  if(Q.input === ''){
+    box.textContent = '?'; box.className = 'ansbox empty';
+  }else{
+    box.textContent = Q.input; box.className = 'ansbox';
+  }
+}
+
+function submit(){
+  if(Q.input === '') {
+    const box = document.getElementById('ansbox');
+    box.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:260});
+    return;
+  }
+  const q = Q.qs[Q.i];
+  resolve(parseInt(Q.input,10) === q.ans, false);
+}
+
+function resolve(ok, skipped){
+  Q.locked = true;
+  const q = Q.qs[Q.i];
+  if(!ok && !Q.marks[Q.i]) Q.firstWrong++;
+  Q.marks[Q.i] = ok;
+
+  const box = document.getElementById('ansbox');
+  box.textContent = ok ? q.ans : (Q.input || '—');
+  box.className = 'ansbox ' + (ok ? 'good' : 'bad');
+
+  const slot = document.getElementById('fbSlot');
+  const good = ok;
+  slot.innerHTML = `
+    <div class="feedback ${good?'good':'bad'}">
+      <b>${good?'✅':'❌'}</b>
+      <span>${good ? '答对了！' : (skipped ? '这题跳过，答案是 <b>'+q.ans+'</b>' : '答案是 <b>'+q.ans+'</b>')} <br>${q.tip}</span>
+    </div>
+    <button class="btn-main" id="nextBtn">${Q.i === Q.qs.length-1 ? '看结果 →' : '下一题 →'}</button>
+  `;
+  if(good){ sfx.good(); S.qi += 2; refreshQi(); } else { sfx.bad(); }
+  document.querySelectorAll('#pad .key').forEach(k=>k.disabled = true);
+  document.getElementById('nextBtn').addEventListener('click', ()=>{
+    sfx.tap();
+    Q.i++;
+    Q.input = '';
+    Q.locked = false;
+    if(Q.i >= Q.qs.length){ finish(); } else { renderQuiz(); window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+}
+
+function refreshQi(){
+  const el = document.getElementById('qiVal');
+  if(el) el.textContent = S.qi;
+  const pv = document.getElementById('pageVal');
+  if(pv) pv.textContent = Object.keys(S.stars).length;
+}
+
+/* =========================================================
+   结算
+   ========================================================= */
+function finish(){
+  const { lv, qs, marks, firstWrong } = Q;
+  const right = marks.filter(v=>v===true).length;
+  const total = qs.length;
+  const rate = right / total;
+
+  let stars;
+  if(lv.id === 6){ stars = right >= 10 ? 3 : (right >= 8 ? 2 : 0); }
+  else stars = rate >= 0.95 ? 3 : (rate >= 0.75 ? 2 : 1);
+  if(right === 0) stars = Math.min(stars, 1);
+
+  if(stars > (S.stars[lv.id]||0)) S.stars[lv.id] = stars;
+  save(); refreshQi();
+
+  if(lv.id === 6 && right >= 8){
+    sfx.win(); confetti();
+  }else{
+    sfx.level();
+  }
+
+  const pass = lv.id !== 6 || right >= 8;
+  const stage = document.getElementById('stage');
+
+  if(lv.id === 6 && !pass){
+    stage.innerHTML = `
+      <div class="card result">
+        <div class="big">大魔王笑了一下 👹</div>
+        <p>10 题答对 <b>${right}</b> 题，还差 <b>${8-right}</b> 题。<br>把 19 和 18 的凑整法再过一遍，再来一次。</p>
+        <div class="big-stars">${[1,2,3].map(k=>'<span class="'+(k<=stars?'on':'')+'">★</span>').join('')}</div>
+        <button class="btn-main" id="again">再挑战一次</button>
+        <button class="btn-main green" id="back2" style="margin-top:10px">回地图</button>
+      </div>`;
+    document.getElementById('again').addEventListener('click', ()=>{ sfx.tap(); startQuiz(lv); });
+    document.getElementById('back2').addEventListener('click', ()=>{ sfx.tap(); renderMap(); });
+    return;
+  }
+
+  if(lv.id === 6){
+    const name = localStorage.getItem('jj19_name') || '小小侠客';
+    stage.innerHTML = `
+      <div class="cert">
+        <h3>九九大侠 · 认证书</h3>
+        <div class="sub">MULTIPLICATION MASTER</div>
+        <p>兹证明 <input class="name" id="certName" value="${name}" maxlength="8" /></p>
+        <p>已练成《19×19 大九九秘籍》全部九招：<br>
+        交换律 · 5 的口诀 · 9 的凑 9 法 · 10 的加 0 法 · 11 的两头一拉 · 19 的凑整法 · 十五补半 · 十几乘十几万能公式 · 平方数阶梯</p>
+        <p style="margin-top:6px">十道大魔王考题，答对 <b>${right}</b> 题。</p>
+        <div class="seal">九九<br>大侠</div>
+      </div>
+      <div class="card result">
+        <div class="big">恭喜通关！🎉</div>
+        <div class="big-stars">${[1,2,3].map(k=>'<span class="'+(k<=stars?'on':'')+'">★</span>').join('')}</div>
+        <p>把名字改一改，然后打印或截图，贴到书桌前。</p>
+        <button class="btn-main" id="printBtn">打印 / 保存证书</button>
+        <button class="btn-main green" id="back2" style="margin-top:10px">回地图</button>
+      </div>`;
+    const input = document.getElementById('certName');
+    input.addEventListener('input', ()=> localStorage.setItem('jj19_name', input.value));
+    document.getElementById('printBtn').addEventListener('click', ()=>{ sfx.tap(); window.print(); });
+    document.getElementById('back2').addEventListener('click', ()=>{ sfx.tap(); renderMap(); });
+    return;
+  }
+
+  const next = LEVELS.find(l=>l.id === lv.id+1);
+  stage.innerHTML = `
+    <div class="card result">
+      <div class="big">${stars===3?'完美通关！':(stars===2?'过关啦！':'过关了，还能更好')}</div>
+      <div class="big-stars">${[1,2,3].map(k=>'<span class="'+(k<=stars?'on':'')+'">★</span>').join('')}</div>
+      <p>本关 ${total} 题，答对 <b>${right}</b> 题。${firstWrong?('其中 '+firstWrong+' 题第一次没算对。'):''}</p>
+      <p style="font-size:13px">📜 秘籍残页 +1，已收藏 ${Object.keys(S.stars).length} / ${LEVELS.length}</p>
+      <button class="btn-main ${next?'green':''}" id="nextLv">${next?'进入第 '+(next.id)+' 关 →':'回地图'}</button>
+      <button class="btn-main" id="replay" style="margin-top:10px;background:linear-gradient(160deg,#B9AFA0,#8E8375);box-shadow:0 6px 0 #6F6659,0 12px 22px rgba(0,0,0,.16)">再做一遍</button>
+    </div>`;
+  document.getElementById('nextLv').addEventListener('click', ()=>{
+    sfx.tap();
+    if(next) openLevel(next.id); else renderMap();
+  });
+  document.getElementById('replay').addEventListener('click', ()=>{ sfx.tap(); startQuiz(lv); });
+}
+
+/* ---------- 彩带 ---------- */
+function confetti(){
+  const wrap = document.createElement('div');
+  wrap.className = 'confetti';
+  const colors = ['#E4573D','#F4B73F','#12A5A0','#7C5CE0','#3BAE6E','#FF8A5B'];
+  for(let i=0;i<70;i++){
+    const p = document.createElement('i');
+    p.style.left = Math.random()*100+'vw';
+    p.style.top = '-20px';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (1.6+Math.random()*1.6)+'s';
+    p.style.animationDelay = (Math.random()*.6)+'s';
+    p.style.opacity = .85;
+    wrap.appendChild(p);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(), 4200);
+}
+
+/* =========================================================
+   秘籍收藏 / 静音
+   ========================================================= */
+const PAGE_NAMES = [
+  ['交换律','换个位置，答案不变'],
+  ['5 和 9 的口诀','末尾认 0/5，十位少 1 个位凑 9'],
+  ['十与十一','加 0；两头一拉中间相加'],
+  ['凑整法','19 减自己，18 减两倍，15 补一半'],
+  ['万能公式','(10+a)(10+b) = 100+10(a+b)+ab'],
+  ['平方阶梯','121→361，相差连续单数']
+];
+
+document.getElementById('pageBtn').addEventListener('click', ()=>{
+  sfx.tap();
+  const got = Object.keys(S.stars).length;
+  let h = '<h3>我的秘籍宝典</h3><div class="sub">已收集 '+got+' / 6 张残页</div><div class="page-list">';
+  PAGE_NAMES.forEach((p,i)=>{
+    const on = !!S.stars[i+1];
+    h += `<div class="page ${on?'':'locked'}">
+      <span class="ico">${on?'📜':'🔒'}</span>
+      <div><div class="t">第 ${i+1} 页 · ${p[0]}</div><div class="d">${on?p[1]:'通关第 '+(i+1)+' 关解锁'}</div></div>
+      <span class="st">${[1,2,3].map(k=>'<span class="'+((S.stars[i+1]||0)>=k?'on':'')+'">★</span>').join('')}</span>
+    </div>`;
+  });
+  h += '</div>';
+  if(got >= 6) h += '<p style="text-align:center;margin-top:14px;font-weight:800;color:var(--red)">六页齐全，宝典已成！</p>';
+  sheet.innerHTML = h;
+  modal.classList.add('on');
+});
+modal.addEventListener('click', e=>{ if(e.target === modal) modal.classList.remove('on'); });
+
+const muteBtn = document.getElementById('muteBtn');
+muteBtn.addEventListener('click', ()=>{
+  muted = !muted;
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+  if(!muted) sfx.tap();
+});
+
+/* ---------- 键盘 ---------- */
+document.addEventListener('keydown', e=>{
+  if(!Q || Q.locked || !document.getElementById('pad')) return;
+  if(/^[0-9]$/.test(e.key)){ if(Q.input.length<4) Q.input += e.key; paintAns(); }
+  else if(e.key === 'Backspace'){ Q.input = Q.input.slice(0,-1); paintAns(); e.preventDefault(); }
+  else if(e.key === 'Enter'){ submit(); }
+});
+
+/* ---------- 启动 ---------- */
+refreshQi();
+document.getElementById('pageVal').textContent = Object.keys(S.stars).length;
+renderMap();
+</script>
+</body>
+</html>

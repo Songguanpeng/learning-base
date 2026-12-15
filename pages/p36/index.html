@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>豆豆警长 · 大九九秘籍</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* ================= 基础 ================= */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#05081a;
+  --panel:rgba(255,255,255,.07);
+  --panel2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.14);
+  --txt:#f2f6ff;
+  --muted:#9fb0d4;
+  --cyan:#4de3ff;
+  --pink:#ff5fa8;
+  --yellow:#ffd54a;
+  --green:#5dffa8;
+  --purple:#a78bfa;
+  --orange:#ff9f43;
+  --r:24px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--txt);background:var(--bg);
+  font-family:'Noto Sans SC',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,h4,.kuai{font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+p{margin:0}
+a{color:inherit}
+::selection{background:rgba(77,227,255,.35)}
+
+/* ================= 场景背景（可切换 + 自定义图片） ================= */
+#customBg{position:fixed;inset:0;z-index:-4;background-size:cover;background-position:center;background-repeat:no-repeat;
+  opacity:0;transition:opacity .7s ease;transform:scale(1.02)}
+body.has-custom #customBg{opacity:1}
+#space{position:fixed;inset:0;z-index:-3;overflow:hidden;transition:background .8s ease;
+  background:
+  radial-gradient(900px 700px at 12% 6%,rgba(56,89,255,.38),transparent 62%),
+  radial-gradient(820px 620px at 88% 10%,rgba(255,79,160,.22),transparent 58%),
+  radial-gradient(1000px 800px at 50% 108%,rgba(0,200,190,.20),transparent 62%),
+  linear-gradient(180deg,#060a1f 0%,#0a1030 52%,#05081a 100%)}
+#space::after{content:'';position:absolute;inset:0;transition:.8s;
+  background:radial-gradient(circle at 50% 38%,transparent 38%,rgba(3,5,15,.62) 100%)}
+#space .layer{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+body.has-custom #space{background:linear-gradient(180deg,rgba(6,10,28,.55),rgba(4,7,20,.78))}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity .8s}
+#stars i{position:absolute;background:#fff;border-radius:50%;animation:twinkle 4.5s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.15)}}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.32;z-index:-2;pointer-events:none;
+  animation:drift 20s ease-in-out infinite alternate;transition:background .8s,opacity .8s}
+.orb.a{width:320px;height:320px;left:-90px;top:18%;background:#4d6bff}
+.orb.b{width:280px;height:280px;right:-80px;top:52%;background:#ff5fa8;animation-delay:-7s}
+.orb.c{width:240px;height:240px;left:38%;bottom:-90px;background:#00c8be;animation-delay:-13s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,-50px) scale(1.12)}}
+
+/* —— 深空宇宙 —— */
+body[data-theme="cosmos"] #space{background:
+  linear-gradient(20deg,transparent 32%,rgba(200,220,255,.10) 42%,rgba(255,255,255,.26) 48%,rgba(180,205,255,.12) 54%,transparent 64%),
+  radial-gradient(1200px 900px at 70% 12%,rgba(120,80,255,.32),transparent 66%),
+  radial-gradient(900px 700px at 20% 78%,rgba(0,120,200,.24),transparent 64%),
+  linear-gradient(180deg,#02030c 0%,#070a20 46%,#02030a 100%)}
+body[data-theme="cosmos"] #space::after{background:radial-gradient(circle at 50% 42%,transparent 46%,rgba(0,0,0,.72) 100%)}
+body[data-theme="cosmos"] .orb.a{background:#6a4dff}
+body[data-theme="cosmos"] .orb.b{background:#00b6ff}
+body[data-theme="cosmos"] .orb.c{background:#8b3bff;opacity:.24}
+
+/* —— 海边日落 —— */
+body[data-theme="sea"] #space{background:
+  radial-gradient(ellipse 62% 7% at 78% 56%,rgba(255,238,190,.55),transparent 72%),
+  radial-gradient(circle at 78% 30%,#FFFBEA 0 2.1%,rgba(255,251,234,.45) 2.7%,transparent 3.6%),
+  radial-gradient(circle at 78% 30%,#FFE1A0 0%,#FFA765 8%,rgba(255,150,90,.26) 18%,transparent 30%),
+  linear-gradient(180deg,#1b1440 0%,#4d2460 24%,#a34a63 42%,#e8825c 51%,#f7b27a 53.6%,#1d3f66 54%,#0b1a33 80%,#061020 100%)}
+body[data-theme="sea"] #space::after{background:radial-gradient(circle at 50% 46%,transparent 52%,rgba(4,6,20,.52) 100%)}
+body[data-theme="sea"] .orb.a{background:#ff7a4d;opacity:.3}
+body[data-theme="sea"] .orb.b{background:#ff4d94;opacity:.22}
+body[data-theme="sea"] .orb.c{background:#2b6bd8;opacity:.3}
+body[data-theme="sea"] #stars{opacity:.5}
+
+/* —— 极光雪原 —— */
+body[data-theme="aurora"] #space{background:
+  radial-gradient(38% 34% at 90% 16%,rgba(40,255,190,.55),transparent 62%),
+  radial-gradient(32% 26% at 72% 40%,rgba(150,110,255,.42),transparent 66%),
+  radial-gradient(30% 24% at 100% 62%,rgba(80,220,255,.36),transparent 64%),
+  radial-gradient(28% 30% at 6% 26%,rgba(60,240,180,.42),transparent 64%),
+  radial-gradient(22% 22% at 2% 72%,rgba(150,120,255,.32),transparent 66%),
+  radial-gradient(120% 30% at 50% 104%,rgba(150,210,255,.22),transparent 74%),
+  linear-gradient(180deg,#031026 0%,#06263f 40%,#08182e 72%,#020712 100%)}
+body[data-theme="aurora"] #space::after{background:radial-gradient(circle at 50% 48%,transparent 58%,rgba(2,6,18,.42) 100%)}
+body[data-theme="aurora"] .orb.a{background:#2affc0;opacity:.22}
+body[data-theme="aurora"] .orb.b{background:#8b6cff;opacity:.26}
+body[data-theme="aurora"] .orb.c{background:#35c8ff;opacity:.24}
+
+/* —— 糖果云海 —— */
+body[data-theme="candy"] #space{background:
+  radial-gradient(30% 16% at 16% 70%,rgba(255,255,255,.22),transparent 70%),
+  radial-gradient(34% 18% at 52% 80%,rgba(255,255,255,.18),transparent 72%),
+  radial-gradient(26% 14% at 84% 66%,rgba(255,255,255,.20),transparent 70%),
+  radial-gradient(900px 700px at 16% 8%,rgba(255,150,210,.42),transparent 62%),
+  radial-gradient(800px 600px at 86% 16%,rgba(160,150,255,.38),transparent 60%),
+  radial-gradient(900px 700px at 50% 106%,rgba(255,205,140,.34),transparent 64%),
+  linear-gradient(180deg,#3b1f52 0%,#5b2f6e 44%,#2c1a44 100%)}
+body[data-theme="candy"] #space::after{background:radial-gradient(circle at 50% 40%,transparent 42%,rgba(30,12,45,.62) 100%)}
+body[data-theme="candy"] .orb.a{background:#ff8fd0;opacity:.34}
+body[data-theme="candy"] .orb.b{background:#a78bfa;opacity:.3}
+body[data-theme="candy"] .orb.c{background:#ffd08f;opacity:.3}
+
+/* —— 豆豆故事场景（AI 生成的配套世界） —— */
+body[data-theme="s1"] #space{background:linear-gradient(180deg,rgba(4,8,24,.46),rgba(3,6,18,.74)),url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KUyvbyJJ1oSxD4xlDY7coVbpnfb) center/cover no-repeat}
+body[data-theme="s2"] #space{background:linear-gradient(180deg,rgba(30,16,8,.34),rgba(14,8,6,.66)),url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LhYHbEr60oYLZsxWXEscn0lTnBb) center/cover no-repeat}
+body[data-theme="s3"] #space{background:linear-gradient(180deg,rgba(4,14,30,.42),rgba(2,8,22,.74)),url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3kbbmrIJoMNa8xxHXqcbE5Bngf) center/cover no-repeat}
+body[data-theme="s4"] #space{background:linear-gradient(180deg,rgba(24,8,26,.44),rgba(12,5,20,.76)),url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFUvbInWKoukrAxvwLTcLnn3nT8) center/cover no-repeat}
+body[data-theme="s5"] #space{background:linear-gradient(180deg,rgba(20,10,2,.44),rgba(10,6,2,.78)),url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Os6JbN5Rho7MbYxvsyNc0Jt8nKd) center/cover no-repeat}
+body[data-theme="s6"] #space{background:linear-gradient(180deg,rgba(6,4,20,.44),rgba(3,2,12,.76)),url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZjQ3bJayroPXnjxovk1c0ivRnIf) center/cover no-repeat}
+body[data-theme="s1"] #space::after,body[data-theme="s2"] #space::after,body[data-theme="s3"] #space::after,
+body[data-theme="s4"] #space::after,body[data-theme="s5"] #space::after,body[data-theme="s6"] #space::after{
+  background:radial-gradient(circle at 50% 36%,transparent 40%,rgba(2,4,12,.7) 100%)}
+body[data-theme="s1"] .orb,body[data-theme="s2"] .orb,body[data-theme="s3"] .orb,
+body[data-theme="s4"] .orb,body[data-theme="s5"] .orb,body[data-theme="s6"] .orb{opacity:.1}
+body[data-theme="s1"] #stars,body[data-theme="s3"] #stars,body[data-theme="s6"] #stars{opacity:.75}
+body[data-theme="s2"] #stars,body[data-theme="s4"] #stars,body[data-theme="s5"] #stars{opacity:.4}
+
+/* —— 自定义背景时统一压暗 —— */
+body.has-custom #stars{opacity:.55}
+
+/* ================= 顶栏 ================= */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;
+  padding:10px clamp(12px,3vw,26px);background:rgba(6,10,28,.72);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(145deg,#3b6bff,#a78bfa);box-shadow:0 8px 22px rgba(90,120,255,.45);flex:none}
+.brand .bt{font-family:'ZCOOL KuaiLe',sans-serif;font-size:20px;line-height:1;
+  background:linear-gradient(90deg,#8fe9ff,#ffd1f0 60%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.brand .bs{font-size:11px;color:var(--muted);letter-spacing:1px;white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;
+  background:var(--panel);border:1px solid var(--line);font-size:14px;font-weight:700;white-space:nowrap}
+.pill .ic{font-size:15px}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;cursor:pointer;font-size:17px;transition:.2s}
+.iconbtn:hover{background:var(--panel2);transform:translateY(-2px)}
+.iconbtn.off{opacity:.45;filter:grayscale(1)}
+
+/* ================= 通用 ================= */
+#app{max-width:1180px;margin:0 auto;padding:clamp(12px,2.4vw,26px) clamp(12px,3vw,26px) 60px}
+.view{display:none}
+.view.active{display:block;animation:fadeUp .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.btn{border:0;cursor:pointer;border-radius:16px;font-weight:800;transition:.22s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.96)}
+.btn.primary{padding:15px 24px;font-size:17px;color:#06101f;
+  background:linear-gradient(135deg,#7df0ff,#4de3ff 35%,#a78bfa);
+  box-shadow:0 14px 34px rgba(77,227,255,.34),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(77,227,255,.45)}
+.btn.ghost{padding:13px 20px;font-size:15px;background:var(--panel);border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{background:var(--panel2);transform:translateY(-2px)}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+
+/* ================= 首页 ================= */
+.hero{display:grid;grid-template-columns:330px minmax(0,1fr);gap:8px;padding:clamp(16px,3vw,30px);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-30% -10% auto;height:130%;pointer-events:none;
+  background:radial-gradient(circle at 22% 50%,rgba(77,227,255,.20),transparent 58%),
+             radial-gradient(circle at 80% 20%,rgba(255,95,168,.14),transparent 55%)}
+.hero-mascot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:1}
+.bubble{position:relative;max-width:300px;background:#fff;color:#1b2440;border-radius:20px;padding:12px 16px;
+  font-size:14px;font-weight:700;line-height:1.55;box-shadow:0 16px 40px rgba(0,0,0,.35);animation:popIn .5s}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);
+  border:11px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble b{color:#e0397f}
+@keyframes popIn{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+.mascot-stage{position:relative;width:min(300px,72vw);display:grid;place-items:center}
+.mascot-stage .halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(77,227,255,.28),rgba(167,139,250,.16) 45%,transparent 70%);
+  animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.94);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+#mascotBox{position:relative;width:100%;animation:floaty 4.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.mascot-svg{width:100%;height:auto;display:block;overflow:visible}
+/* ===== 豆豆立绘卡 ===== */
+.buddy{--hue:120,210,255;position:relative;width:100%;aspect-ratio:1;border-radius:26%;overflow:hidden;
+  background:radial-gradient(circle at 50% 38%,rgba(var(--hue),.42),transparent 66%),#080e22;
+  box-shadow:0 0 0 2px rgba(var(--hue),.5),0 0 30px rgba(var(--hue),.38),0 20px 40px rgba(0,0,0,.45);
+  transition:box-shadow .3s}
+.buddy::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(158deg,rgba(255,255,255,.3),transparent 36%,transparent 64%,rgba(var(--hue),.28));
+  mix-blend-mode:screen}
+.buddy .buddy-img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.buddy[data-mood="wow"]{animation:pop .55s}
+.buddy[data-mood="sad"]{filter:saturate(.8) brightness(.94)}
+.qmascot .buddy{animation:floaty 3.6s ease-in-out infinite}
+.shop-hero .mascot .buddy{animation:bob 3.4s ease-in-out infinite}
+.buddy-prev{width:100%;height:100%;border-radius:26%;overflow:hidden;position:relative;
+  box-shadow:0 0 0 2px rgba(var(--rc),.5),0 10px 22px rgba(0,0,0,.4)}
+.buddy-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.buddy-lock{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;
+  background:rgba(4,8,20,.62);backdrop-filter:blur(2px)}
+.buddy-lock b{font-size:11px;display:block;text-align:center;margin-top:4px;color:#ffe08a}
+.hero-body{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:6px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;color:#9fe8ff;
+  text-transform:uppercase;font-weight:700}
+.eyebrow::before{content:'✦';color:var(--yellow)}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;
+  background:linear-gradient(100deg,#ffffff,#8fe9ff 40%,#ffb8e6 70%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#c6d3f0;font-size:15px;line-height:1.75;max-width:520px}
+.hero .lead b{color:var(--yellow);font-weight:800}
+.statrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.stat{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);font-size:14px;font-weight:800}
+.stat span{font-size:12px;font-weight:600;color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hero-actions .primary{padding:16px 30px;font-size:19px;border-radius:18px}
+.progressbar{height:12px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.progressbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4de3ff,#a78bfa 60%,#ff5fa8);transition:width .5s}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.tile{position:relative;padding:18px;border-radius:22px;text-align:left;cursor:pointer;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+  border:1px solid var(--line);transition:.25s;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.tile:hover{transform:translateY(-5px);border-color:rgba(77,227,255,.5);box-shadow:0 22px 50px rgba(77,227,255,.18)}
+.tile .ti{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:12px;
+  background:linear-gradient(145deg,rgba(77,227,255,.25),rgba(167,139,250,.25));border:1px solid rgba(255,255,255,.18)}
+.tile h3{font-size:19px;margin-bottom:5px}
+.tile p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.tile .go{position:absolute;right:14px;top:16px;color:var(--cyan);font-size:18px;opacity:.7}
+
+/* ================= 地图 ================= */
+.pagehead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.pagehead h2{font-size:clamp(28px,4vw,40px)}
+.pagehead .sub{color:var(--muted);font-size:14px;padding-bottom:6px}
+.chapter{margin-bottom:22px;padding:20px;border-radius:26px}
+.ch-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ch-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(145deg,rgba(77,227,255,.25),rgba(255,95,168,.2));border:1px solid var(--line);flex:none}
+.ch-head h3{font-size:22px}
+.ch-head p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.ch-prog{margin-left:auto;font-size:12px;font-weight:800;color:var(--cyan);background:rgba(77,227,255,.1);
+  border:1px solid rgba(77,227,255,.25);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px}
+.lv{position:relative;padding:14px 12px 12px;border-radius:18px;cursor:pointer;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid var(--line);transition:.22s;overflow:hidden}
+.lv:nth-child(even){margin-top:10px}
+.lv:hover{transform:translateY(-4px);border-color:rgba(77,227,255,.55);box-shadow:0 16px 34px rgba(77,227,255,.16)}
+.lv .lv-num{font-family:'ZCOOL KuaiLe',sans-serif;font-size:13px;color:#8fe9ff;letter-spacing:1px}
+.lv .lv-name{display:block;font-size:15px;font-weight:800;margin:4px 0 7px;line-height:1.3}
+.lv .lv-stars{font-size:13px;letter-spacing:2px;color:var(--yellow);text-shadow:0 0 12px rgba(255,213,74,.6)}
+.lv .lv-stars .off{color:rgba(255,255,255,.18);text-shadow:none}
+.lv.locked{opacity:.42;filter:grayscale(.75);cursor:not-allowed}
+.lv.locked:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.lv .lock{position:absolute;right:9px;top:9px;font-size:13px}
+.lv .newtag{position:absolute;left:0;top:0;font-size:10px;font-weight:800;color:#071021;background:var(--yellow);
+  padding:3px 8px;border-radius:0 0 10px 0}
+.lv.done{border-color:rgba(93,255,168,.35)}
+
+/* ================= 答题 ================= */
+.quiz{max-width:920px;margin:0 auto}
+.quiz-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.progressbar.q{flex:1;height:12px}
+.qstage{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px;align-items:center}
+.qmascot{width:126px;margin-left:-6px}
+.qcard{padding:clamp(20px,4vw,36px) clamp(18px,4vw,40px);text-align:center;position:relative;overflow:hidden}
+.qcard::before{content:'';position:absolute;inset:-60% -20% auto;height:150%;pointer-events:none;
+  background:radial-gradient(circle at 50% 60%,rgba(77,227,255,.14),transparent 62%)}
+.qtag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1px;color:#9fe8ff;
+  background:rgba(77,227,255,.09);border:1px solid rgba(77,227,255,.22);padding:6px 14px;border-radius:99px;margin-bottom:14px}
+.qtext{font-family:'ZCOOL KuaiLe',sans-serif;font-size:clamp(46px,9vw,80px);line-height:1.1;letter-spacing:3px;
+  text-shadow:0 0 40px rgba(77,227,255,.25)}
+.qsub{margin-top:10px;font-size:14px;color:var(--muted);min-height:22px;transition:.2s}
+.qsub.good{color:var(--green);font-weight:800}
+.qsub.bad{color:#ff8aa0;font-weight:800}
+.qsub.hint{color:var(--yellow);font-weight:700}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.ans{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+  border:2px solid rgba(255,255,255,.14);font-size:clamp(26px,4vw,34px);font-weight:900;
+  transition:.18s;overflow:hidden;font-variant-numeric:tabular-nums}
+.ans:hover{transform:translateY(-3px);border-color:rgba(77,227,255,.7);box-shadow:0 14px 34px rgba(77,227,255,.2)}
+.ans .letter{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;
+  font-size:13px;font-weight:800;background:rgba(77,227,255,.16);color:#9fe8ff;border:1px solid rgba(77,227,255,.3)}
+.ans.correct{background:linear-gradient(180deg,rgba(93,255,168,.28),rgba(20,80,55,.35));border-color:var(--green);
+  color:#c9ffe4;animation:pop .5s;box-shadow:0 0 40px rgba(93,255,168,.35)}
+.ans.wrong{border-color:#ff6b81;background:rgba(255,80,110,.14);animation:shake .42s;color:#ffb3c0}
+.ans.dim{opacity:.35;pointer-events:none}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.quiz-foot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.micbtn{position:relative;padding:14px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.18);cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,95,168,.22),rgba(167,139,250,.18));font-weight:800;font-size:15px;
+  display:inline-flex;align-items:center;gap:9px;transition:.2s}
+.micbtn:hover{transform:translateY(-2px);border-color:var(--pink)}
+.micbtn.listening{border-color:var(--pink);box-shadow:0 0 0 0 rgba(255,95,168,.5);animation:micpulse 1.4s infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(255,95,168,.45)}70%{box-shadow:0 0 0 14px rgba(255,95,168,0)}100%{box-shadow:0 0 0 0 rgba(255,95,168,0)}}
+.coinfloat{position:fixed;font-weight:900;color:var(--yellow);font-size:22px;pointer-events:none;z-index:120;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);animation:rise 1s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-70px) scale(1.25)}}
+.laser{position:fixed;height:5px;border-radius:99px;pointer-events:none;z-index:150;transform-origin:0 50%;animation:laserFade .4s ease-out forwards}
+@keyframes laserFade{0%{opacity:0;transform:rotate(var(--ang)) scaleY(.3)}22%{opacity:1}100%{opacity:0;transform:rotate(var(--ang)) scaleY(1)}}
+
+/* ================= 秘籍 ================= */
+.codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.codex-card{position:relative;padding:18px;border-radius:22px;cursor:pointer;overflow:hidden;transition:.24s;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid var(--line)}
+.codex-card:hover{transform:translateY(-5px);border-color:rgba(255,213,74,.55);box-shadow:0 20px 44px rgba(255,213,74,.14)}
+.codex-card .cc-ico{font-size:30px;margin-bottom:10px}
+.codex-card h3{font-size:20px;margin-bottom:6px}
+.codex-card .chant{font-size:12.5px;line-height:1.55;color:#ffd98a;min-height:38px}
+.codex-card .read{position:absolute;right:12px;top:12px;font-size:11px;font-weight:800;color:var(--green);
+  background:rgba(93,255,168,.12);border:1px solid rgba(93,255,168,.3);padding:3px 8px;border-radius:99px}
+.codex-card .unread{position:absolute;right:12px;top:12px;font-size:11px;font-weight:800;color:var(--muted);
+  background:rgba(255,255,255,.06);border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+.codex-modal{max-width:640px;width:100%}
+.cm-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.cm-head .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(145deg,rgba(255,213,74,.25),rgba(255,95,168,.18));border:1px solid rgba(255,213,74,.35)}
+.cm-head h3{font-size:28px}
+.cm-head .tag{font-size:11px;color:#ffd98a;letter-spacing:1px;font-weight:800}
+.chant-big{font-family:'ZCOOL KuaiLe',sans-serif;font-size:22px;color:#ffe6a8;line-height:1.6;margin:10px 0 4px}
+.steps{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.step{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);opacity:.42;transition:.35s}
+.step.on{opacity:1;background:rgba(77,227,255,.12);border-color:rgba(77,227,255,.5);transform:translateX(6px)}
+.step .sn{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:12px;font-weight:900;
+  background:rgba(77,227,255,.18);color:#9fe8ff}
+.step .st{font-size:15px;font-weight:700}
+.step .sv{margin-left:auto;font-size:17px;font-weight:900;color:#8fe9ff;font-variant-numeric:tabular-nums}
+.cm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ================= 星际造型屋 ================= */
+.shop-hero{display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:26px;margin-bottom:26px;
+  background:
+    radial-gradient(120% 140% at 8% 0%,rgba(167,139,250,.28),transparent 58%),
+    radial-gradient(120% 140% at 92% 100%,rgba(77,227,255,.22),transparent 58%),
+    linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.32);position:relative;overflow:hidden}
+.shop-hero::after{content:'';position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,213,74,.28),transparent 66%);filter:blur(18px)}
+.shop-hero .mascot{width:112px;flex:none;filter:drop-shadow(0 12px 26px rgba(77,227,255,.35));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.shop-hero h3{font-size:26px;letter-spacing:1px}
+.shop-hero p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+.shop-hero .coinline{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.shop-hero .coinline span{font-size:12px;font-weight:900;padding:5px 12px;border-radius:99px;
+  background:rgba(255,213,74,.14);border:1px solid rgba(255,213,74,.35);color:#ffe08a}
+.shop-sec{margin-bottom:26px}
+.shop-sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.shop-sec-head h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.shop-sec-head .hint{font-size:12px;color:var(--muted)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.shop-item{--rc:77,227,255;position:relative;padding:20px 14px 14px;border-radius:24px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(130% 80% at 50% -12%,rgba(var(--rc),.28),transparent 64%),
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.022));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 34px rgba(0,0,0,.28);
+  transition:transform .26s cubic-bezier(.2,.9,.3,1.1),box-shadow .26s,border-color .26s}
+.shop-item::before{content:'';position:absolute;left:12%;right:12%;top:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgb(var(--rc)),transparent);opacity:.95}
+.shop-item .glow{position:absolute;left:50%;top:-46px;width:150px;height:150px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--rc),.5),transparent 66%);filter:blur(18px);pointer-events:none}
+.shop-item:hover{transform:translateY(-6px);border-color:rgba(var(--rc),.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 48px rgba(0,0,0,.4),0 0 34px rgba(var(--rc),.24)}
+.shop-item .prev{position:relative;z-index:1;width:128px;height:128px;margin:0 auto 6px;display:grid;place-items:center}
+.shop-item .prev svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.38))}
+.shop-item .rar{position:absolute;right:10px;top:10px;z-index:2;font-size:10px;font-weight:900;letter-spacing:.4px;
+  padding:3px 9px;border-radius:99px;color:#fff;background:rgba(var(--rc),.9);box-shadow:0 4px 14px rgba(var(--rc),.45)}
+.shop-item h4{position:relative;z-index:1;font-size:15px;margin:2px 0 3px}
+.shop-item .desc{position:relative;z-index:1;font-size:11px;color:var(--muted);line-height:1.5;min-height:16px}
+.shop-item .price{position:relative;z-index:1;font-size:13px;font-weight:900;color:var(--yellow);margin:9px 0 9px;letter-spacing:.5px}
+.shop-item .btn{position:relative;z-index:1;width:100%}
+.shop-item.owned{border-color:rgba(var(--rc),.45)}
+.shop-item.equipped{border-color:rgba(93,255,168,.7);
+  box-shadow:0 0 0 2px rgba(93,255,168,.5),0 0 36px rgba(93,255,168,.22),0 14px 34px rgba(0,0,0,.3)}
+.shop-item.locked .prev{filter:grayscale(.5) brightness(.82)}
+.snack{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.snack .si{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none;
+  background:linear-gradient(145deg,rgba(255,213,74,.28),rgba(255,95,168,.18));border:1px solid rgba(255,213,74,.3)}
+.snack h4{font-size:16px}
+.snack p{font-size:12px;color:var(--muted);margin-top:3px}
+.snack .btn{margin-left:auto;flex:none}
+
+/* ================= 外观设置 ================= */
+.theme-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:10px 0 4px}
+.theme-chip{position:relative;border-radius:16px;border:2px solid rgba(255,255,255,.14);cursor:pointer;overflow:hidden;
+  height:70px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11px;font-weight:800;
+  color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);transition:.2s}
+.theme-chip:hover{transform:translateY(-2px)}
+.theme-chip.on{border-color:#5dffa8;box-shadow:0 0 0 2px rgba(93,255,168,.28),0 10px 26px rgba(0,0,0,.3)}
+.theme-chip.t-nebula{background:radial-gradient(circle at 30% 20%,#5b6bff,#0a1030 70%)}
+.theme-chip.t-cosmos{background:radial-gradient(circle at 70% 30%,#7a4dff,#02030c 70%)}
+.theme-chip.t-sea{background:linear-gradient(180deg,#5b2a63,#f0935c 52%,#0b1a33 56%)}
+.theme-chip.t-aurora{background:radial-gradient(circle at 40% 30%,#2affc0,#06263f 65%)}
+.theme-chip.t-candy{background:radial-gradient(circle at 30% 20%,#ffa1d6,#5b2f6e 70%)}
+.theme-chip.t-custom{background:linear-gradient(135deg,#2b376f,#0b1027)}
+.theme-chip.t-s1,.theme-chip.t-s2,.theme-chip.t-s3,
+.theme-chip.t-s4,.theme-chip.t-s5,.theme-chip.t-s6{background-size:cover;background-position:center;box-shadow:inset 0 -30px 24px -14px rgba(0,0,0,.75)}
+.theme-chip.t-s1{background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KUyvbyJJ1oSxD4xlDY7coVbpnfb)}
+.theme-chip.t-s2{background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LhYHbEr60oYLZsxWXEscn0lTnBb)}
+.theme-chip.t-s3{background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3kbbmrIJoMNa8xxHXqcbE5Bngf)}
+.theme-chip.t-s4{background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFUvbInWKoukrAxvwLTcLnn3nT8)}
+.theme-chip.t-s5{background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Os6JbN5Rho7MbYxvsyNc0Jt8nKd)}
+.theme-chip.t-s6{background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZjQ3bJayroPXnjxovk1c0ivRnIf)}
+.set-block{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:12px}
+.set-block h4{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.set-block .sub{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap}
+.music-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin-top:8px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:13px;font-weight:700}
+.music-row.on{background:rgba(77,227,255,.12);border-color:rgba(77,227,255,.45)}
+.music-row .mname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-row .mtag{font-size:10px;color:var(--muted);font-weight:700}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+.vol input[type=range]{flex:1;accent-color:#4de3ff}
+.bg-prev{width:100%;height:120px;border-radius:14px;background-size:cover;background-position:center;margin-top:10px;
+  border:1px dashed rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px;color:var(--muted)}
+
+/* ================= 口诀星图 ================= */
+.mtx-wrap{overflow:auto;max-height:58vh;margin-top:12px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(6,10,26,.5);padding:8px}
+.mtx{border-collapse:separate;border-spacing:3px;width:100%;min-width:540px;text-align:center;
+  font-variant-numeric:tabular-nums}
+.mtx th,.mtx td{padding:6px 2px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.055)}
+.mtx th{background:rgba(77,227,255,.18);color:#9fe8ff;position:sticky;top:0;z-index:2;font-weight:900}
+.mtx td{cursor:pointer;transition:.15s;color:#dce6ff}
+.mtx td:hover{background:rgba(255,255,255,.18)}
+.mtx td.sq{background:linear-gradient(160deg,rgba(255,213,74,.62),rgba(255,150,60,.4));color:#2a1a00;font-weight:900}
+.mtx td.hl{background:rgba(77,227,255,.55)!important;color:#04121f!important;font-weight:900;
+  box-shadow:0 0 14px rgba(77,227,255,.55)}
+.mtx td.sq.hl{background:linear-gradient(160deg,rgba(255,213,74,.95),rgba(255,150,60,.8))!important;
+  box-shadow:0 0 18px rgba(255,213,74,.7)}
+.mtx-tip{margin-top:10px;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.6;
+  background:rgba(77,227,255,.10);border:1px solid rgba(77,227,255,.28);color:#cfe6ff}
+.mtx-tip b{color:#ffe08a}
+
+/* ================= 迷宫 ================= */
+.maze-wrap{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:start;max-width:940px;margin:0 auto}
+.maze-board{position:relative;padding:14px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+#mazeGrid{display:grid;gap:3px;width:100%;max-width:620px;margin:0 auto;aspect-ratio:13/9}
+.cell{border-radius:5px;background:rgba(77,227,255,.055);box-shadow:inset 0 0 0 1px rgba(77,227,255,.09);position:relative;transition:background .2s}
+.cell.wall{background:linear-gradient(160deg,#2b376f,#171e45);
+  box-shadow:inset 0 1px 0 rgba(150,175,255,.3),inset 0 -2px 0 rgba(0,0,0,.4),inset 0 0 0 1px rgba(110,135,220,.2),0 2px 6px rgba(0,0,0,.28)}
+.cell.path{background:rgba(77,227,255,.06)}
+.cell.player{background:rgba(77,227,255,.22);box-shadow:inset 0 0 0 2px rgba(77,227,255,.6)}
+.cell.gate{background:rgba(255,213,74,.16);box-shadow:inset 0 0 0 2px rgba(255,213,74,.55)}
+.cell.exit{background:rgba(93,255,168,.16);box-shadow:inset 0 0 0 2px rgba(93,255,168,.55)}
+.cell .em{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(11px,2.4vw,20px)}
+.maze-player{position:absolute;z-index:3;transition:left .18s cubic-bezier(.3,.9,.4,1.2),top .18s cubic-bezier(.3,.9,.4,1.2);
+  width:var(--cs);height:var(--cs);display:grid;place-items:center;font-size:calc(var(--cs)*.9);pointer-events:none;
+  filter:drop-shadow(0 0 10px rgba(77,227,255,.85))}
+.maze-player::before{content:'';position:absolute;inset:6%;border-radius:50%;
+  background:radial-gradient(circle,rgba(77,227,255,.4),transparent 70%);animation:pulse 1.8s infinite}
+.maze-side{display:flex;flex-direction:column;gap:12px}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:6px;justify-content:center}
+.dpad button{border-radius:14px;border:1px solid var(--line);background:var(--panel2);font-size:20px;cursor:pointer;transition:.15s}
+.dpad button:hover{background:rgba(77,227,255,.22);border-color:rgba(77,227,255,.5)}
+.dpad button:active{transform:scale(.92)}
+.maze-info{padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13px;line-height:1.7}
+.maze-info b{color:var(--yellow)}
+
+/* ================= 勋章 ================= */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.ach{padding:18px;border-radius:20px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid var(--line);opacity:.55;filter:grayscale(.4)}
+.ach.on{opacity:1;filter:none;border-color:rgba(255,213,74,.5);box-shadow:0 0 34px rgba(255,213,74,.14)}
+.ach .ai{font-size:34px;margin-bottom:8px}
+.ach h4{font-size:16px}
+.ach p{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ================= 弹层 / 提示 ================= */
+#modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:18px;
+  background:rgba(3,6,18,.72);backdrop-filter:blur(8px)}
+#modal.show{display:grid;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{width:100%;max-height:88vh;overflow:auto;padding:26px;border-radius:28px;position:relative;
+  background:linear-gradient(180deg,#141b3a,#0b1027);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 40px 100px rgba(0,0,0,.6);animation:modalIn .32s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(255,255,255,.07);cursor:pointer;font-size:16px}
+.modal-close:hover{background:rgba(255,255,255,.14)}
+.result{text-align:center}
+.result .rstars{font-size:44px;letter-spacing:8px;color:var(--yellow);text-shadow:0 0 30px rgba(255,213,74,.55);margin:8px 0}
+.result h3{font-size:34px;margin-top:4px}
+.result .rrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.result .rbox{padding:10px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:800}
+.result .rbox span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:300;
+  padding:12px 22px;border-radius:99px;background:rgba(20,27,58,.95);border:1px solid rgba(77,227,255,.35);
+  font-size:14px;font-weight:700;box-shadow:0 18px 44px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:400;animation:spark .75s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;pointer-events:none;z-index:390;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(760deg);opacity:.2}}
+.mini-quiz{margin-top:14px}
+.mini-quiz .mq{font-family:'ZCOOL KuaiLe',sans-serif;font-size:34px;text-align:center;margin:10px 0 14px}
+.mini-quiz .mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini-quiz .mopts button{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);
+  font-size:20px;font-weight:900;cursor:pointer;transition:.15s}
+.mini-quiz .mopts button:hover{background:rgba(77,227,255,.16);border-color:rgba(77,227,255,.5)}
+.mini-quiz .mopts button.ok{background:rgba(93,255,168,.22);border-color:var(--green)}
+.mini-quiz .mopts button.no{background:rgba(255,80,110,.18);border-color:#ff6b81}
+.mini-quiz .mhint{font-size:13px;color:var(--yellow);text-align:center;margin-top:10px;min-height:20px}
+
+/* ================= 响应式 ================= */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero-mascot{order:-1}
+  .hero-body{align-items:center}
+  .hero .lead{margin:0 auto}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .qstage{grid-template-columns:1fr}
+  .qmascot{width:92px;margin:0 auto}
+  .maze-wrap{grid-template-columns:1fr}
+  .maze-side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center}
+  .maze-info{flex:1;min-width:220px}
+}
+@media (max-width:600px){
+  .brand .bs{display:none}
+  .brand .bt{font-size:17px}
+  #homeBtn,#musicBtn{display:none}
+  .top-right{gap:6px;flex-wrap:nowrap}
+  .iconbtn{width:34px;height:34px;font-size:15px}
+  .brand{cursor:pointer}
+  .pill{padding:6px 9px;font-size:12px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile{padding:14px}
+  .tile h3{font-size:16px}
+  .answers{gap:10px}
+  .ans{padding:14px 12px;font-size:24px}
+  .ans .letter{width:24px;height:24px;font-size:11px}
+  .lv-grid{grid-template-columns:repeat(2,1fr)}
+  .lv:nth-child(even){margin-top:0}
+  .modal-box{padding:20px}
+  .codex-modal .mini-quiz .mopts{grid-template-columns:1fr 1fr}
+  .dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body data-theme="nebula">
+<div id="customBg"></div>
+<div id="space">
+  <div class="layer" id="l-milky"></div>
+  <div class="layer" id="l-sun"></div>
+  <div class="layer" id="l-sea"></div>
+  <div class="layer" id="l-aurora"></div>
+  <div class="layer" id="l-snow"></div>
+  <div class="layer" id="l-clouds"></div>
+</div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div id="stars"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🛸</div>
+    <div>
+      <div class="bt">豆豆警长</div>
+      <div class="bs">大九九秘籍 · 乘法学院</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="pill" id="coinPill"><span class="ic">🪙</span><span id="coinNum">0</span></div>
+    <div class="pill" id="lvPill"><span class="ic">⭐</span>Lv.<span id="lvNum">1</span></div>
+    <button class="iconbtn" id="styleBtn" title="外观设置" aria-label="外观设置">🎨</button>
+    <button class="iconbtn" id="musicBtn" title="音乐开关" aria-label="音乐开关">🎵</button>
+    <button class="iconbtn" id="soundBtn" title="音效开关" aria-label="音效开关">🔊</button>
+    <button class="iconbtn" id="homeBtn" title="回到首页" aria-label="回到首页">🏠</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- 首页 -->
+  <section id="view-home" class="view active">
+    <div class="hero card">
+      <div class="hero-mascot">
+        <div class="bubble" id="bubble">嗨！我是豆豆警长，<b>听说你想挑战 19×19？</b>先热身，再一举拿下！</div>
+        <div class="mascot-stage"><div class="halo"></div><div id="mascotBox"></div></div>
+      </div>
+      <div class="hero-body">
+        <div class="eyebrow">星际乘法学院 · 9×9 → 19×19</div>
+        <h1>大九九秘籍</h1>
+        <p class="lead">把乘法变成一场星际冒险：用 <b>10 条秒算秘籍</b> 和一张口诀星图 打开关卡，赚金币、养豆豆、闯迷宫。答错没关系，<b>每一次尝试都在给大脑升级！</b></p>
+        <div class="statrow">
+          <div class="stat"><span>金币</span><b id="homeCoins">0</b></div>
+          <div class="stat"><span>星星</span><b id="homeStars">0</b></div>
+          <div class="stat"><span>通关</span><b id="homeDone">0/20</b></div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn primary" id="continueBtn">🚀 继续闯关</button>
+          <button class="btn ghost" id="heroCodex">📖 翻翻秘籍</button>
+        </div>
+      </div>
+    </div>
+    <div class="tiles">
+      <button class="tile" id="tileCodex"><span class="go">→</span><div class="ti">📖</div><h3>秘籍宝典</h3><p>10 条乘法秒算规律，配动画演示，看一遍就懂</p></button>
+      <button class="tile" id="tileMaze"><span class="go">→</span><div class="ti">🧩</div><h3>迷宫寻宝</h3><p>在星云迷宫里答题开门，找到出口的宝藏</p></button>
+      <button class="tile" id="tileShop"><span class="go">→</span><div class="ti">🛒</div><h3>星际商店</h3><p>用金币解锁豆豆的新形态，还能喂能量豆升级</p></button>
+      <button class="tile" id="tileAch"><span class="go">→</span><div class="ti">🏅</div><h3>我的勋章</h3><p>收集六枚警探勋章，见证你的每一次进步</p></button>
+    </div>
+  </section>
+
+  <!-- 地图 -->
+  <section id="view-map" class="view">
+    <div class="pagehead">
+      <h2>闯关星图</h2>
+      <div class="sub">从 9×9 热身，一路打到 19×19。每关 8 题，答对赚金币！</div>
+    </div>
+    <div id="mapList"></div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="view-quiz" class="view">
+    <div class="quiz">
+      <div class="quiz-top">
+        <button class="btn ghost small" id="quizBack">← 星图</button>
+        <div class="progressbar q"><i id="quizProg" style="width:0%"></i></div>
+        <div class="pill" id="quizStreak">🔥 0</div>
+        <div class="pill" id="quizCoins">🪙 <span id="quizCoinNum">0</span></div>
+      </div>
+      <div class="qstage">
+        <div class="qmascot" id="quizMascot"></div>
+        <div class="card qcard">
+          <div class="qtag" id="qTag">第 1 题</div>
+          <div class="qtext" id="qText">7 × 8 = ?</div>
+          <div class="qsub" id="qSub">点一点答案，或者按麦克风说出来</div>
+          <div class="answers" id="answers"></div>
+        </div>
+      </div>
+      <div class="quiz-foot">
+        <button class="micbtn" id="micBtn">🎤 说出答案</button>
+        <button class="btn ghost small" id="hintBtn">💡 提示</button>
+        <button class="btn ghost small" id="replayBtn">🔊 再听一遍</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 秘籍 -->
+  <section id="view-codex" class="view">
+    <div class="pagehead">
+      <h2>秘籍宝典</h2>
+      <div class="sub">点开每一招，看动画、听讲解，再练三题</div>
+      <div class="set-actions" style="margin-top:10px">
+        <button class="btn ghost small" id="mtx9">🧮 9×9 星图</button>
+        <button class="btn ghost small" id="mtx19">🌌 19×19 星图</button>
+      </div>
+    </div>
+    <div class="codex-grid" id="codexList"></div>
+  </section>
+
+  <!-- 造型屋 -->
+  <section id="view-shop" class="view">
+    <div class="pagehead">
+      <h2>星际造型屋</h2>
+      <div class="sub">金币来自答题和迷宫 · 升级解锁豆豆新形态，随时切换</div>
+    </div>
+
+    <div class="shop-hero">
+      <div class="mascot" id="shopMascot"></div>
+      <div style="flex:1;min-width:200px;position:relative;z-index:1">
+        <h3 id="shopHello">今日豆豆</h3>
+        <p class="muted tiny" id="shopExpText">等级越高，豆豆越有精神。</p>
+        <div class="progressbar" style="margin-top:10px"><i id="shopExpBar" style="width:0%"></i></div>
+        <div class="coinline">
+          <span>🪙 <b id="shopCoin">0</b> 金币</span>
+          <span>⭐ Lv.<b id="shopLv">1</b></span>
+          <span>🛰️ 形态 <b id="shopHatCount">0</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-sec">
+      <div class="shop-sec-head">
+        <h3>🛰️ 豆豆形态舱</h3>
+        <span class="hint">升级 + 攒金币解锁新形态，随时切换</span>
+      </div>
+      <div class="shop-grid" id="buddyGrid"></div>
+    </div>
+
+    <div class="shop-sec">
+      <div class="shop-sec-head">
+        <h3>🍬 能量补给</h3>
+        <span class="hint">喂豆豆吃东西可以涨经验</span>
+      </div>
+      <div style="display:grid;gap:10px" id="snackGrid"></div>
+    </div>
+  </section>
+
+  <!-- 迷宫 -->
+  <section id="view-maze" class="view">
+    <div class="pagehead">
+      <h2>迷宫寻宝</h2>
+      <div class="sub">用方向键或下面的按钮移动，碰到金锁就答题开门</div>
+    </div>
+    <div class="maze-wrap">
+      <div class="maze-board"><div id="mazeGrid"></div></div>
+      <div class="maze-side">
+        <div class="dpad" id="dpad">
+          <span></span><button data-d="0,-1" aria-label="上">▲</button><span></span>
+          <button data-d="-1,0" aria-label="左">◀</button><button data-d="0,1" aria-label="下">▼</button><button data-d="1,0" aria-label="右">▶</button>
+        </div>
+        <div class="maze-info" id="mazeInfo">🔒 金锁：答对才能通过<br>📦 出口：宝藏 +20 金币<br>🪙 每开一锁 +5 金币</div>
+        <button class="btn primary small" id="newMazeBtn">🔄 换一个迷宫</button>
+        <button class="btn ghost small" id="mazeBack">← 回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 勋章 -->
+  <section id="view-ach" class="view">
+    <div class="pagehead">
+      <h2>我的勋章</h2>
+      <div class="sub">每一枚都是你努力过的证据</div>
+    </div>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+</main>
+
+<div id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<input type="file" id="bgFile" accept="image/*" style="display:none">
+<input type="file" id="bgmFile" accept="audio/*" style="display:none">
+
+<!-- 童声语音包（本地素材，随页面一起打包） -->
+<audio id="vCorrect1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G3YRbVKymoPA5pxdNkicznjGn0R" preload="auto"></audio>
+<audio id="vCorrect2" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XQuIbD6XioO7u7xePwAcF02jn5c" preload="auto"></audio>
+<audio id="vOops" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YcSnbh2jUoISHsxMlvEcOX2Vnyb" preload="auto"></audio>
+<audio id="vTip" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OTg2bs06NoRBN4xa1vZcL70Xnyb" preload="auto"></audio>
+<audio id="vHello" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zpj4bJhomo8Gkwx9ruIcd9nUnQL" preload="auto"></audio>
+<audio id="vLevelup" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OnYFbUCUcomC5ex3bbRchkrgn1g" preload="auto"></audio>
+<audio id="vQuiz" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KcNVb5cRUoCx6uxZbRDcaAxEnS8" preload="auto"></audio>
+<audio id="vEnc1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LFo7br4AxoRc7tx1It3cLvG2nYg" preload="auto"></audio>
+<audio id="vEnc2" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GKehbOr16oSPKFx53fLcpvJMnbe" preload="auto"></audio>
+<audio id="vEnc3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DFxObWxTDowNDFx7JRJcxH7ynch" preload="auto"></audio>
+<audio id="vEnc4" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N8D0boxp7owxmtxwpXFcgcAnnfg" preload="auto"></audio>
+<audio id="vEnc5" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QZHzbogLeo4KRXxxF9hcmLn2nDj" preload="auto"></audio>
+<audio id="vEnc6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VePbbBjxkoFf66xlfINczrHXnke" preload="auto"></audio>
+
+<script>
+"use strict";
+/* ============================================================
+   豆豆警长 · 大九九秘籍
+   一个为三年级孩子设计的乘法口诀闯关游戏
+   ============================================================ */
+
+/* ---------------- 基础工具 ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const sample = (a, n) => shuffle(a).slice(0, n);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------------- 存档 ---------------- */
+const KEY = 'djj19_v1';
+const DEFAULT = {
+  coins: 20, totalCoins: 20, exp: 0,
+  hat: 'none', hats: ['none'],
+  skin: 'lemon', skins: ['lemon'],
+  buddy: 'doudou', buddies: ['doudou'],
+  theme: 'nebula', bgm: 'nebula', bgmVol: 0.55,
+  unlocked: 1, stars: {}, completed: [], readCodex: [], ach: [],
+  bestStreak: 0, sound: true, music: true
+};
+function loadState() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT));
+    const d = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT)), d);
+  } catch (e) { return JSON.parse(JSON.stringify(DEFAULT)); }
+}
+let S = loadState();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+function expLevel() { return Math.min(30, Math.floor(S.exp / 80) + 1); }
+function expPct() { const l = expLevel(); const base = (l - 1) * 80; return Math.min(100, ((S.exp - base) / 80) * 100); }
+function addCoins(n) { if (!n) return; S.coins += n; if (n > 0) S.totalCoins += n; save(); renderTop(); }
+
+/* ---------------- 音频 ---------------- */
+let AC = null;
+function audio() {
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!A) return null;
+  if (!AC) AC = new A();
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(freq, dur = 0.15, type = 'sine', vol = 0.1, delay = 0, slideTo = null) {
+  if (!S.sound) return;
+  const c = audio(); if (!c) return;
+  try {
+    const t0 = c.currentTime + Math.max(0, delay);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch (e) { }
+}
+const SFX = {
+  click() { tone(720, .05, 'triangle', .05); },
+  correct() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .16, 'triangle', .08, i * .07)); tone(1568, .35, 'sine', .04, .3); },
+  wrong() { tone(250, .18, 'sawtooth', .03); tone(185, .24, 'sawtooth', .026, .11); },
+  coin() { tone(1320, .06, 'square', .025); tone(1760, .14, 'square', .025, .06); },
+  laser() { tone(1500, .16, 'sawtooth', .04, 0, 320); },
+  win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .32, 'triangle', .07, i * .1)); },
+  levelup() { [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .26, 'square', .032, i * .08)); },
+  gate() { tone(880, .22, 'triangle', .06, 0, 1760); },
+  bump() { tone(140, .08, 'square', .035); }
+};
+function sfx(n) { try { if (SFX[n]) SFX[n](); } catch (e) { } }
+
+/* ================= 场景与音乐引擎 ================= */
+const THEMES = [
+  { id: 's1', name: '星际指挥舱', desc: '豆豆的警局舰桥，窗外是巨行星' },
+  { id: 's6', name: '暗夜霓虹城', desc: '夜行任务的街头，飞行器拖着光轨' },
+  { id: 's3', name: '冰晶星冰原', desc: '冰面倒映极光，光剑插在雪里' },
+  { id: 's4', name: '樱花浮岛', desc: '花瓣下雨，粉色的星球花园' },
+  { id: 's5', name: '乘法金殿', desc: '王座台阶上堆满金币和勋章' },
+  { id: 's2', name: '奶糖星球', desc: '棉花糖云、奶瓶舱和小爪印' },
+  { id: 'nebula', name: '星云', desc: '蓝紫色的星海' },
+  { id: 'cosmos', name: '深空宇宙', desc: '安静又辽阔的银河' },
+  { id: 'sea', name: '海边日落', desc: '橘子味的晚霞' },
+  { id: 'aurora', name: '极光雪原', desc: '绿色极光在飘' },
+  { id: 'candy', name: '糖果云海', desc: '软软的粉色云' }
+];
+const SCENE_MUSIC = {
+  s1: { name: '指挥舱巡航', desc: '星图在闪，仪表轻响', url: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MD5PbgHrGoNx9ex05iGcK3Klncd' },
+  s2: { name: '棉花糖摇篮', desc: '糖果掉落的软软声音', url: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWWkblvDto5cR3xhZJ8cACwdnxd' },
+  s3: { name: '冰晶回响', desc: '冰片轻碰，极光流动', url: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JJ1wbHgIsoj3L7x3dyCcjYFPnOg' },
+  s4: { name: '樱花小径', desc: '筝声里有花瓣落下', url: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mj3IbZM9uoCOqQxTXfXcjFconih' },
+  s5: { name: '金币八音盒', desc: '金币一颗颗落进盘子', url: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EZnkbHX6OoD3jsxqeg1c9GYBn6c' },
+  s6: { name: '霓虹夜雨', desc: '雨落在霓虹的街上', url: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PILybbzpIop0UrxNUY1cNe3engh' }
+};
+const BGMS = Object.keys(SCENE_MUSIC).map(k => ({ id: k, name: SCENE_MUSIC[k].name, tag: '场景音乐', desc: SCENE_MUSIC[k].desc })).concat([
+  { id: 'nebula', name: '星云琶音', tag: '内置 · 轻快', desc: '温柔的电子琶音' },
+  { id: 'ocean', name: '海浪轻拍', tag: '内置 · 安静', desc: '慢慢的浪声' },
+  { id: 'cosmos', name: '深空低吟', tag: '内置 · 空灵', desc: '适合专心算题' },
+  { id: 'off', name: '静音', tag: '关闭', desc: '只留题目声音' }
+]);
+let customBgUrl = null, bgmFileName = '', bgmBlobUrl = null;
+
+/* ---- 主题 ---- */
+function applyTheme() {
+  let t = S.theme || 'nebula';
+  if (t === 'custom' && !customBgUrl) t = 'nebula';
+  document.body.dataset.theme = t;
+  document.body.classList.toggle('has-custom', t === 'custom');
+}
+function setTheme(id) {
+  S.theme = id; save(); applyTheme(); sfx('click');
+  if (SCENE_MUSIC[id]) { S.bgm = id; S.music = true; save(); renderTop(); startMusic(); refreshMusicRows(); }
+}
+
+/* ---- 音乐 ---- */
+let musicTimer = null, nextT = 0, mstep = 0;
+let noiseNode = null, droneNodes = [], bgmAudioEl = null;
+const CHORDS = [
+  [220, 261.63, 329.63],
+  [174.61, 220, 261.63],
+  [261.63, 329.63, 392],
+  [196, 246.94, 293.66]
+];
+function bgmScale() { return Math.max(0, Math.min(1, (S.bgmVol == null ? 0.55 : S.bgmVol))) / 0.55; }
+
+function stopMusic() {
+  clearInterval(musicTimer); musicTimer = null;
+  if (noiseNode) { try { noiseNode.stop(); } catch (e) { } noiseNode = null; }
+  droneNodes.forEach(o => { try { o.stop(); } catch (e) { } });
+  droneNodes = [];
+  if (bgmAudioEl) { try { bgmAudioEl.pause(); } catch (e) { } }
+}
+function startMusic() {
+  stopMusic();
+  if (!S.music || S.bgm === 'off') return;
+  const c = audio(); if (!c) return;
+  const mode = S.bgm || 'nebula';
+  if (SCENE_MUSIC[mode]) { playSceneBgm(mode); return; }
+  if (mode === 'upload') { playUploadedBgm(); return; }
+  if (mode === 'ocean') { startOcean(c); return; }
+  if (mode === 'cosmos') { startCosmos(c); return; }
+  startArp(c);
+}
+function startArp(c) {
+  nextT = c.currentTime + 0.12; mstep = 0;
+  musicTimer = setInterval(() => {
+    if (!S.music || !AC) return;
+    const k = bgmScale();
+    while (nextT < AC.currentTime + 0.28) {
+      const chord = CHORDS[Math.floor(mstep / 8) % 4];
+      const f = chord[[0, 1, 2, 1][mstep % 4]] * 2;
+      const d = nextT - AC.currentTime;
+      tone(f, .2, 'triangle', .022 * k, d);
+      if (mstep % 8 === 0) tone(chord[0] / 2, .6, 'sine', .04 * k, d);
+      nextT += 0.28;
+      mstep = (mstep + 1) % 32;
+    }
+  }, 100);
+}
+function startOcean(c) {
+  const len = 4, sr = c.sampleRate;
+  const buf = c.createBuffer(1, len * sr, sr);
+  const data = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < data.length; i++) {
+    const w = Math.random() * 2 - 1;
+    last = (last + 0.02 * w) / 1.02;
+    data[i] = last * 3.2;
+  }
+  const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620;
+  const g = c.createGain(); g.gain.value = 0.16 * bgmScale();
+  const lfo = c.createOscillator(); lfo.frequency.value = 0.09;
+  const lg = c.createGain(); lg.gain.value = 0.09 * bgmScale();
+  lfo.connect(lg); lg.connect(g.gain);
+  src.connect(lp); lp.connect(g); g.connect(c.destination);
+  src.start(); lfo.start();
+  noiseNode = src;
+  droneNodes = [lfo];
+}
+function startCosmos(c) {
+  [55, 82.4, 110].forEach((f, i) => {
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    const g = c.createGain(); g.gain.value = (0.05 - i * 0.012) * bgmScale();
+    const lfo = c.createOscillator(); lfo.frequency.value = 0.05 + i * 0.017;
+    const lg = c.createGain(); lg.gain.value = 0.02 * bgmScale();
+    lfo.connect(lg); lg.connect(g.gain);
+    o.connect(g); g.connect(c.destination);
+    o.start(); lfo.start();
+    droneNodes.push(o, lfo);
+  });
+}
+function playSceneBgm(id) {
+  const m = SCENE_MUSIC[id]; if (!m) return;
+  if (!bgmAudioEl) {
+    bgmAudioEl = new Audio();
+    bgmAudioEl.loop = true;
+    bgmAudioEl.preload = 'auto';
+  }
+  if (bgmAudioEl.dataset.scene !== id) {
+    bgmAudioEl.src = m.url;
+    bgmAudioEl.dataset.scene = id;
+  }
+  bgmAudioEl.volume = Math.max(0, Math.min(1, S.bgmVol == null ? 0.55 : S.bgmVol));
+  const p = bgmAudioEl.play();
+  if (p && p.catch) p.catch(() => { });
+}
+function playUploadedBgm() {
+  if (!bgmBlobUrl) return;
+  if (!bgmAudioEl) {
+    bgmAudioEl = new Audio();
+    bgmAudioEl.loop = true;
+  }
+  bgmAudioEl.dataset.scene = '';
+  bgmAudioEl.src = bgmBlobUrl;
+  bgmAudioEl.volume = Math.max(0, Math.min(1, S.bgmVol == null ? 0.55 : S.bgmVol));
+  const p = bgmAudioEl.play();
+  if (p && p.catch) p.catch(() => { });
+}
+function setBgmVol(v) {
+  S.bgmVol = v; save();
+  if (bgmAudioEl) bgmAudioEl.volume = v;
+  if (S.bgm === 'ocean' || S.bgm === 'cosmos' || S.bgm === 'nebula') { startMusic(); }
+}
+function setBgm(id) {
+  S.bgm = id; S.music = id !== 'off'; save(); renderTop(); startMusic();
+}
+
+/* ---- 媒体存储（IndexedDB，不受 localStorage 5MB 限制） ---- */
+const DB_NAME = 'djj19_media', STORE = 'kv';
+function idbOpen() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbSet(k, v) {
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const t = db.transaction(STORE, 'readwrite');
+    t.objectStore(STORE).put(v, k);
+    t.oncomplete = () => res(true); t.onerror = () => rej(t.error);
+  });
+}
+async function idbGet(k) {
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const t = db.transaction(STORE, 'readonly');
+    const q = t.objectStore(STORE).get(k);
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  });
+}
+async function idbDel(k) {
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const t = db.transaction(STORE, 'readwrite');
+    t.objectStore(STORE).delete(k);
+    t.oncomplete = () => res(true); t.onerror = () => rej(t.error);
+  });
+}
+function compressImage(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1920;
+      let w = img.width, h = img.height;
+      const r = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w * r); h = Math.round(h * r);
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      cv.toBlob(b => { URL.revokeObjectURL(url); b ? res(b) : rej(new Error('blob')); }, 'image/jpeg', 0.84);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+async function loadMedia() {
+  try {
+    const bg = await idbGet('bg');
+    if (bg) {
+      customBgUrl = URL.createObjectURL(bg);
+      const el2 = document.getElementById('customBg');
+      if (el2) el2.style.backgroundImage = 'url("' + customBgUrl + '")';
+    }
+  } catch (e) { }
+  try {
+    const au = await idbGet('bgm');
+    if (au && au.blob) { bgmBlobUrl = URL.createObjectURL(au.blob); bgmFileName = au.name || '我的音乐'; }
+  } catch (e) { }
+  applyTheme();
+  if (S.music) startMusic();
+}
+
+/* ---- 外观设置面板 ---- */
+function openStyle() {
+  const chips = THEMES.map(t => `<div class="theme-chip t-${t.id} ${S.theme === t.id ? 'on' : ''}" data-theme-id="${t.id}">${t.name}</div>`).join('')
+    + `<div class="theme-chip t-custom ${S.theme === 'custom' ? 'on' : ''}" data-theme-id="custom">${customBgUrl ? '我的背景' : '自定义背景'}</div>`;
+  const rows = BGMS.map(b => `<div class="music-row ${S.bgm === b.id ? 'on' : ''}" data-bgm="${b.id}">
+      <span>${b.id === 'off' ? '🔇' : (SCENE_MUSIC[b.id] ? '🎬' : (b.id === 'nebula' ? '✨' : b.id === 'ocean' ? '🌊' : '🌌'))}</span>
+      <span class="mname">${b.name} <span class="mtag">${b.tag}</span></span>
+      <span class="ptag" style="color:#5dffa8;font-size:12px">${S.bgm === b.id ? '播放中' : ''}</span>
+    </div>`).join('')
+    + `<div class="music-row ${S.bgm === 'upload' ? 'on' : ''}" data-bgm="upload" style="${bgmBlobUrl ? '' : 'opacity:.5'}">
+      <span>🎧</span><span class="mname">${bgmBlobUrl ? (bgmFileName || '我的音乐') : '还没有上传音乐'} <span class="mtag">本地文件</span></span>
+      ${S.bgm === 'upload' ? '<span style="color:#5dffa8;font-size:12px">播放中</span>' : ''}
+    </div>`;
+
+  openModal(`<div class="cm-head"><div class="ico">🎨</div><div><h3>外观与音乐</h3><div class="tag">SCENE &amp; SOUND</div></div></div>
+  <div class="set-block">
+    <h4>🪐 场景背景</h4>
+    <div class="sub">6 个豆豆故事场景已上线，选一个世界，闯关进度不会变。</div>
+    <div class="theme-row" id="themeRow">${chips}</div>
+    <div class="bg-prev" id="bgPrev" style="${customBgUrl ? 'background-image:url(&quot;' + customBgUrl + '&quot;);color:transparent;border-style:solid' : ''}">${customBgUrl ? '' : '还没有自定义背景图'}</div>
+    <div class="set-actions" style="margin-top:10px">
+      <button class="btn small primary" id="upBg">📷 上传我的背景</button>
+      <button class="btn small ghost" id="clearBg">🧹 清除自定义</button>
+    </div>
+  </div>
+  <div class="set-block">
+    <h4>🎵 背景音乐</h4>
+    <div class="sub">6 首专属场景曲会跟着背景自动切换，也可以单独挑一首。</div>
+    <div id="musicList">${rows}</div>
+    <div class="vol"><span>音量</span><input type="range" id="volRange" min="0" max="100" value="${Math.round((S.bgmVol == null ? 0.55 : S.bgmVol) * 100)}"><span id="volVal">${Math.round((S.bgmVol == null ? 0.55 : S.bgmVol) * 100)}</span></div>
+    <div class="set-actions" style="margin-top:10px">
+      <button class="btn small primary" id="upBgm">🎧 上传我的音乐</button>
+      <button class="btn small ghost" id="delBgm">删除上传的音乐</button>
+    </div>
+  </div>
+  <div class="set-block" style="margin-bottom:0">
+    <h4>🔊 声音</h4>
+    <div class="sub">豆豆用的是童声配音，不想听时可以关掉。</div>
+    <button class="btn small ${S.sound ? 'ghost' : 'primary'}" id="voiceToggle">${S.sound ? '关闭声音' : '打开声音'}</button>
+  </div>`);
+
+  $$('#themeRow .theme-chip').forEach(ch => {
+    ch.onclick = () => {
+      const id = ch.dataset.themeId;
+      if (id === 'custom' && !customBgUrl) { document.getElementById('bgFile').click(); return; }
+      setTheme(id); refreshStyleChips();
+    };
+  });
+  $$('#musicList .music-row').forEach(r => {
+    r.onclick = () => {
+      const id = r.dataset.bgm;
+      if (id === 'upload' && !bgmBlobUrl) { document.getElementById('bgmFile').click(); return; }
+      setBgm(id); openStyle();
+    };
+  });
+  const upBg = $('#upBg'); if (upBg) upBg.onclick = () => document.getElementById('bgFile').click();
+  const upBgm = $('#upBgm'); if (upBgm) upBgm.onclick = () => document.getElementById('bgmFile').click();
+  const clearBg = $('#clearBg');
+  if (clearBg) clearBg.onclick = async () => {
+    await idbDel('bg'); customBgUrl = null;
+    const el2 = document.getElementById('customBg'); if (el2) el2.style.backgroundImage = '';
+    if (S.theme === 'custom') { S.theme = 'nebula'; save(); }
+    applyTheme(); toast('已清除自定义背景'); openStyle();
+  };
+  const delBgm = $('#delBgm');
+  if (delBgm) delBgm.onclick = async () => {
+    await idbDel('bgm');
+    bgmBlobUrl = null; bgmFileName = '';
+    if (S.bgm === 'upload') { S.bgm = 'nebula'; save(); startMusic(); }
+    toast('已删除上传的音乐'); openStyle();
+  };
+  const vr = $('#volRange');
+  if (vr) {
+    vr.oninput = () => {
+      const v = parseInt(vr.value, 10) / 100;
+      $('#volVal').textContent = vr.value;
+      S.bgmVol = v;
+      if (bgmAudioEl) bgmAudioEl.volume = v;
+    };
+    vr.onchange = () => { save(); startMusic(); };
+  }
+  const vt = $('#voiceToggle');
+  if (vt) vt.onclick = () => { S.sound = !S.sound; save(); renderTop(); openStyle(); };
+}
+function refreshMusicRows() {
+  $$('#musicList .music-row').forEach(r => {
+    const on = r.dataset.bgm === S.bgm;
+    r.classList.toggle('on', on);
+    const t = r.querySelector('.ptag');
+    if (t) t.textContent = on ? '播放中' : '';
+  });
+}
+function refreshStyleChips() {
+  $$('#themeRow .theme-chip').forEach(ch => ch.classList.toggle('on', ch.dataset.themeId === S.theme));
+}
+
+/* ---------------- 语音：童声配音包 ---------------- */
+const VOICE_KEY = {
+  correct1: 'vCorrect1', correct2: 'vCorrect2', oops: 'vOops',
+  tip: 'vTip', hello: 'vHello', levelup: 'vLevelup', quiz: 'vQuiz',
+  enc1: 'vEnc1', enc2: 'vEnc2', enc3: 'vEnc3',
+  enc4: 'vEnc4', enc5: 'vEnc5', enc6: 'vEnc6'
+};
+const VOICE_TEXT = {
+  correct1: '太棒啦，你算对啦！', correct2: '哇，你真厉害！',
+  oops: '没关系，我们再想一想。', tip: '我教你一个小妙招哦。',
+  hello: '嗨，我是豆豆，我们一起玩乘法吧！',
+  levelup: '你升级啦，真了不起！', quiz: '看这道题，你会算吗？',
+  enc1: '这一题难不倒你！', enc2: '哇，你的小脑瓜转得真快！',
+  enc3: '简直是小神探，太厉害啦！', enc4: '连对啦，继续保持哦！',
+  enc5: '恭喜过关，你太棒啦！', enc6: '有点难对不对？我们再试一次。'
+};
+const PRAISE_VOICES = ['correct1', 'correct2', 'enc1', 'enc2', 'enc3', 'enc4'];
+let lastPraise = '';
+function praiseVoice() {
+  let k = pickOne(PRAISE_VOICES), guard = 0;
+  while (k === lastPraise && guard++ < 8) k = pickOne(PRAISE_VOICES);
+  lastPraise = k;
+  playVoice(k);
+}
+let curVoice = null;
+function playVoice(key, opt = {}) {
+  if (!S.sound) return;
+  const a = document.getElementById(VOICE_KEY[key] || '');
+  if (!a) return;
+  try {
+    if (curVoice && curVoice !== a) { curVoice.pause(); curVoice.currentTime = 0; }
+    a.currentTime = 0;
+    a.volume = opt.vol != null ? opt.vol : 0.95;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { });
+    curVoice = a;
+  } catch (e) { }
+}
+function stopVoice() {
+  if (curVoice) { try { curVoice.pause(); curVoice.currentTime = 0; } catch (e) { } curVoice = null; }
+}
+/* 兼容旧调用：把文字映射到最接近的一句童声 */
+function speak(text, opt = {}) {
+  if (opt.key) { playVoice(opt.key, opt); return; }
+  const t = String(text || '');
+  if (/升级|等级提升/.test(t)) return playVoice('levelup', opt);
+  if (/妙招|秘籍|提示|小窍门/.test(t)) return playVoice('tip', opt);
+  if (/没关系|再想|不要紧|错啦|差一点/.test(t)) return playVoice('oops', opt);
+  if (/真厉害|好厉害|哇/.test(t)) return playVoice('correct2', opt);
+  if (/太棒|算对|正确|答对|厉害/.test(t)) return playVoice('correct1', opt);
+  if (/看这道|多少|算一算|得出/.test(t)) return playVoice('quiz', opt);
+  if (/欢迎|一起玩|我是豆豆/.test(t)) return playVoice('hello', opt);
+}
+function initVoice() { /* 已改用本地童声配音，无需系统语音 */ }
+function voiceSelfTest() {
+  ['hello', 'correct1', 'correct2', 'oops', 'tip', 'quiz', 'levelup'].forEach(k => {
+    const a = document.getElementById(VOICE_KEY[k]);
+    if (a) { try { a.load(); } catch (e) { } }
+  });
+}
+
+/* 语音识别 */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+function startListen(onNum) {
+  if (!SR) { toast('这个浏览器不支持语音识别，用 Chrome 或 Edge 更好哦'); return; }
+  if (listening) { try { rec.stop(); } catch (e) { } return; }
+  const r = new SR(); rec = r;
+  r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = 4;
+  listening = true;
+  const mb = $('#micBtn'); if (mb) { mb.classList.add('listening'); mb.innerHTML = '🎙️ 正在听…'; }
+  r.onresult = e => {
+    const alts = Array.from(e.results[0]).map(x => x.transcript);
+    let num = null;
+    for (const t of alts) { num = cn2num(t); if (num != null) break; }
+    if (num != null) onNum(num);
+    else { toast('没听清数字，再说一次好吗？'); playVoice('oops'); }
+  };
+  r.onerror = () => { toast('没听到声音，点答案也可以哦'); };
+  r.onend = () => {
+    listening = false;
+    const mb = $('#micBtn'); if (mb) { mb.classList.remove('listening'); mb.innerHTML = '🎤 说出答案'; }
+  };
+  try { r.start(); } catch (e) { }
+}
+function cn2num(str) {
+  if (!str) return null;
+  str = String(str).replace(/[，。！？、\s]/g, '');
+  if (/^\d+$/.test(str)) return parseInt(str, 10);
+  const d = { 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  const clean = str.replace(/[^零一二两三四五六七八九十百]/g, '');
+  if (!clean) return null;
+  if (clean === '十') return 10;
+  let total = 0;
+  const bi = clean.indexOf('百');
+  if (bi >= 0) {
+    const before = clean.slice(0, bi);
+    total += (before ? (d[before] || 0) : 1) * 100;
+    let rest = clean.slice(bi + 1);
+    if (rest.startsWith('零')) rest = rest.slice(1);
+    const si = rest.indexOf('十');
+    if (si >= 0) {
+      const b2 = rest.slice(0, si);
+      total += (b2 ? (d[b2] || 0) : 1) * 10;
+      const o = rest.slice(si + 1);
+      if (o) total += d[o] || 0;
+    } else if (rest) {
+      total += d[rest] || 0;
+    }
+    return total || null;
+  }
+  const si = clean.indexOf('十');
+  if (si >= 0) {
+    const before = clean.slice(0, si);
+    total += (before ? (d[before] || 0) : 1) * 10;
+    const o = clean.slice(si + 1);
+    if (o) total += d[o] || 0;
+    return total;
+  }
+  return d[clean] != null ? d[clean] : null;
+}
+
+/* ---------------- 数字转中文 ---------------- */
+const CN = '零一二三四五六七八九';
+function cn(n) {
+  if (n === 10) return '十';
+  if (n < 10) return CN[n];
+  if (n < 20) return '十' + (n % 10 ? CN[n % 10] : '');
+  const t = Math.floor(n / 10), o = n % 10;
+  return CN[t] + '十' + (o ? CN[o] : '');
+}
+
+/* ---------------- 题目 ---------------- */
+function q(a, b, extra) {
+  return Object.assign({
+    a, b, ans: a * b, type: 'direct',
+    text: a + ' × ' + b,
+    spoken: cn(a) + '乘' + cn(b) + '等于多少？'
+  }, extra || {});
+}
+function qInv(a, b) {
+  return { a, b, ans: a, type: 'inverse', text: '？ × ' + b + ' = ' + (a * b), spoken: '几乘' + cn(b) + '等于' + (a * b) + '？' };
+}
+function qKou(a, b) {
+  const x = Math.min(a, b), y = Math.max(a, b);
+  return { a: x, b: y, ans: x * y, type: 'koujue', text: CN[x] + CN[y] + '（ ）', spoken: '口诀：' + CN[x] + CN[y] + '多少？' };
+}
+function makeOptions(ans) {
+  const set = new Set([ans]);
+  const cands = [ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10, ans + 9, ans - 11, ans + 20, ans - 20, ans + 5, ans - 5];
+  const s = String(ans);
+  if (s.length === 2) { const sw = parseInt(s[1] + s[0], 10); if (sw !== ans) cands.push(sw); }
+  for (const c of shuffle(cands)) {
+    if (c > 0 && !set.has(c)) { set.add(c); if (set.size === 4) break; }
+  }
+  let k = 3;
+  while (set.size < 4) { set.add(ans + k); k += 2; }
+  return shuffle(Array.from(set));
+}
+function withOptions(qq) { qq.options = makeOptions(qq.ans); return qq; }
+
+function genTable(n, lo, hi, count) {
+  count = count || 8;
+  const pool = range(lo, hi);
+  const ks = pool.length >= count ? sample(pool, count) : Array.from({ length: count }, () => pickOne(pool));
+  return ks.map(k => withOptions(q(n, k)));
+}
+function genMixed(count) {
+  const pool = [];
+  for (let a = 6; a <= 9; a++) for (let b = 2; b <= 9; b++) pool.push([a, b]);
+  return sample(pool, count || 8).map((p, i) => {
+    const qq = withOptions(q(p[0], p[1]));
+    return i % 2 === 0 ? withOptions(qKou(p[0], p[1])) : qq;
+  });
+}
+function genInverse(count) {
+  const pool = [];
+  for (let n = 6; n <= 9; n++) for (let k = 2; k <= 9; k++) pool.push([n, k]);
+  return sample(pool, count || 8).map(p => withOptions(qInv(p[1], p[0])));
+}
+function genKou(count) {
+  const pool = [];
+  for (let a = 6; a <= 9; a++) for (let b = 2; b <= 9; b++) pool.push([a, b]);
+  return sample(pool, count || 8).map(p => withOptions(qKou(p[0], p[1])));
+}
+function genBig(n, count) {
+  return genTable(n, 6, 19, count || 8);
+}
+function genTeen(lo, hi, count) {
+  const pool = [];
+  for (let a = lo; a <= hi; a++) for (let b = lo; b <= hi; b++) pool.push([a, b]);
+  return sample(pool, count || 8).map(p => withOptions(q(p[0], p[1])));
+}
+function genFinal() {
+  const pool = [];
+  for (let a = 11; a <= 19; a++) for (let b = 10; b <= 19; b++) pool.push([a, b]);
+  const qs = sample(pool, 6).map(p => withOptions(q(p[0], p[1])));
+  qs.push(withOptions(qInv(12, 13)));
+  qs.push(withOptions(q(19, 19)));
+  return shuffle(qs);
+}
+
+const LEVELS = [
+  { id: 'l1', ch: 0, name: '六的乘法', sub: '和 6 交个朋友', gen: () => genTable(6, 2, 9) },
+  { id: 'l2', ch: 0, name: '七的乘法', sub: '七上八下的节奏', gen: () => genTable(7, 2, 9) },
+  { id: 'l3', ch: 0, name: '八的乘法', sub: '翻倍再翻倍', gen: () => genTable(8, 2, 9) },
+  { id: 'l4', ch: 0, name: '九的乘法', sub: '补九术登场', gen: () => genTable(9, 2, 9) },
+  { id: 'l5', ch: 0, name: '六到九混合', sub: '看看谁最快', gen: () => genMixed(8) },
+  { id: 'l6', ch: 0, name: '逆向挑战', sub: '反过来也难不倒你', gen: () => genInverse(8) },
+  { id: 'l7', ch: 1, name: '乘十补零', sub: '最轻松的一关', gen: () => genTable(11, 10, 19, 8).map(x => withOptions(q(x.a, 10))) },
+  { id: 'l8', ch: 1, name: '乘十一·拉面', sub: '两边一拉，中间相加', gen: () => genTable(11, 6, 19, 8) },
+  { id: 'l9', ch: 1, name: '十二的乘法', sub: '十位帮个位', gen: () => genBig(12) },
+  { id: 'l10', ch: 1, name: '十三的乘法', sub: '拆开就好算', gen: () => genBig(13) },
+  { id: 'l11', ch: 1, name: '十四的乘法', sub: '继续拆分', gen: () => genBig(14) },
+  { id: 'l12', ch: 1, name: '十五的乘法', sub: '折半术来帮忙', gen: () => genBig(15) },
+  { id: 'l13', ch: 1, name: '十六的乘法', sub: '越算越顺', gen: () => genBig(16) },
+  { id: 'l14', ch: 1, name: '十七的乘法', sub: '大脑加速中', gen: () => genBig(17) },
+  { id: 'l15', ch: 1, name: '十八的乘法', sub: '二十减二', gen: () => genBig(18) },
+  { id: 'l16', ch: 1, name: '十九的乘法', sub: '二十减一', gen: () => genBig(19) },
+  { id: 'l17', ch: 2, name: '十几乘十几·上', sub: '头尾术初体验', gen: () => genTeen(11, 15, 8) },
+  { id: 'l18', ch: 2, name: '十几乘十几·下', sub: '挑战大数字', gen: () => genTeen(16, 19, 8) },
+  { id: 'l19', ch: 2, name: '十九乘十九', sub: '巅峰对决 361', gen: () => [withOptions(q(19, 19)), withOptions(q(19, 18)), withOptions(q(18, 19)), withOptions(q(19, 17)), withOptions(q(17, 19)), withOptions(q(19, 16)), withOptions(q(16, 19)), withOptions(q(19, 15))] },
+  { id: 'l20', ch: 2, name: '全表大乱斗', sub: '宇宙第一警探', gen: genFinal }
+];
+const CHAPTERS = [
+  { icon: '🌱', title: '第一章 · 九九热身', desc: '先把 6～9 的乘法练到脱口而出', from: 0, to: 5 },
+  { icon: '🚀', title: '第二章 · 大九九进阶', desc: '10～19 的乘法，一招一式拆给你看', from: 6, to: 15 },
+  { icon: '👑', title: '第三章 · 十几乘十几', desc: '最烧脑也最酷的巅峰对决', from: 16, to: 19 }
+];
+
+/* ---------------- 提示 ---------------- */
+function hintFor(qq) {
+  const a = qq.a, b = qq.b;
+  if (qq.type === 'inverse') return '想一想：' + b + ' 的乘法里，谁乘 ' + b + ' 会得到 ' + (a * b) + '？';
+  if (qq.type === 'koujue') return '先背背 ' + CN[Math.min(a, b)] + CN[Math.max(a, b)] + ' 的口诀，再把数字填进去。';
+  if (a === 10 || b === 10) return '补零术：乘 10，就在后面添一个 0。';
+  if (a === 11 && b < 10) return '把 ' + b + ' 写两遍，就是 ' + b + '' + b + '。';
+  if (b === 11 && a < 10) return '把 ' + a + ' 写两遍，就是 ' + a + '' + a + '。';
+  if ((a === 11 && b >= 11) || (b === 11 && a >= 11)) return '拉面术：把两位数拉开，中间填「头＋尾」，满十要进一。';
+  if (a >= 11 && a <= 19 && b >= 11 && b <= 19) return '头尾术：头×头、尾＋尾、尾×尾，再拼起来，满十进一。';
+  if (a === 19 || b === 19) { const n = a === 19 ? b : a; return '二十减一：先算 20×' + n + '，再减去 ' + n + '。'; }
+  if (a === 9 && b <= 9) return '补九术：十位是 ' + (b - 1) + '，个位是 ' + (9 - (b - 1)) + '。';
+  if (b === 9 && a <= 9) return '补九术：十位是 ' + (a - 1) + '，个位是 ' + (9 - (a - 1)) + '。';
+  if (a === 5 || b === 5) return '折半术：先乘 10，再除以 2。';
+  if (a >= 11 && b < 10) return '拆分术：' + a + '×' + b + ' = ' + (10 * b) + ' + ' + ((a - 10) * b) + '。';
+  if (b >= 11 && a < 10) return '拆分术：' + b + '×' + a + ' = ' + (10 * a) + ' + ' + ((b - 10) * a) + '。';
+  return '慢慢想，你一定可以！';
+}
+
+/* ---------------- 秘籍 ---------------- */
+const CODEX = [
+  {
+    key: 'zero', icon: '🔟', name: '补零术', title: '乘 10 秒答',
+    chant: '乘十不用算，末尾添个零。',
+    steps: [
+      { t: '遇到 7 × 10', v: '7 × 10' },
+      { t: '把 7 后面添一个 0', v: '7 → 70' },
+      { t: '答案就是', v: '70' }
+    ],
+    example: '16 × 10 = 160',
+    drill: () => [q(12, 10), q(17, 10), q(19, 10)]
+  },
+  {
+    key: 'nine', icon: '🌙', name: '补九术', title: '乘 9 的妙招',
+    chant: '十位少一，个位补九。',
+    steps: [
+      { t: '先看乘数 7', v: '9 × 7' },
+      { t: '十位 = 7 − 1', v: '6 _' },
+      { t: '个位 = 9 − 6', v: '6 3' },
+      { t: '答案', v: '63' }
+    ],
+    example: '9 × 8 = 72',
+    drill: () => [q(9, 6), q(9, 8), q(9, 9)]
+  },
+  {
+    key: 'eleven', icon: '🍜', name: '拉面术', title: '乘 11 的妙招',
+    chant: '两边一拉，中间相加。',
+    steps: [
+      { t: '把 13 拉开', v: '1 _ 3' },
+      { t: '中间填 1 + 3', v: '1 4 3' },
+      { t: '答案', v: '143' },
+      { t: '满十进一：19 × 11', v: '1 (10) 9 → 209' }
+    ],
+    example: '12 × 11 = 132',
+    drill: () => [q(12, 11), q(15, 11), q(19, 11)]
+  },
+  {
+    key: 'split', icon: '🧩', name: '拆分术', title: '两位数乘一位数',
+    chant: '十位分开算，最后加回来。',
+    steps: [
+      { t: '把 17 拆成 10 + 7', v: '17 = 10 + 7' },
+      { t: '10 × 8', v: '80' },
+      { t: '7 × 8', v: '56' },
+      { t: '相加', v: '80 + 56 = 136' }
+    ],
+    example: '14 × 6 = 84',
+    drill: () => [q(13, 7), q(16, 8), q(18, 6)]
+  },
+  {
+    key: 'nineteen', icon: '💫', name: '二十减一', title: '乘 19 的绝招',
+    chant: '先算二十倍，再减一个它。',
+    steps: [
+      { t: '把 19 看成 20', v: '19 × 7' },
+      { t: '20 × 7', v: '140' },
+      { t: '多算了一个 7，减掉', v: '140 − 7' },
+      { t: '答案', v: '133' }
+    ],
+    example: '19 × 12 = 228',
+    drill: () => [q(19, 6), q(19, 9), q(19, 12)]
+  },
+  {
+    key: 'headtail', icon: '👑', name: '头尾术', title: '十几乘十几',
+    chant: '头乘头，尾加尾，尾乘尾。',
+    steps: [
+      { t: '头 × 头：1 × 1', v: '1' },
+      { t: '尾 + 尾：4 + 3', v: '1 7' },
+      { t: '尾 × 尾：4 × 3', v: '1 7 12' },
+      { t: '满十进一', v: '182' }
+    ],
+    example: '19 × 19 = 361',
+    drill: () => [q(13, 12), q(16, 14), q(18, 17)]
+  },
+  {
+    key: 'half', icon: '🍊', name: '折半术', title: '乘 5 的捷径',
+    chant: '先乘十，再折半。',
+    steps: [
+      { t: '16 × 10', v: '160' },
+      { t: '再除以 2', v: '160 ÷ 2' },
+      { t: '答案', v: '80' }
+    ],
+    example: '18 × 5 = 90',
+    drill: () => [q(14, 5), q(17, 5), q(19, 5)]
+  },
+  {
+    key: 'double', icon: '⚡', name: '翻倍术', title: '乘 2、4、8',
+    chant: '乘二翻一翻，乘四翻两翻。',
+    steps: [
+      { t: '13 × 2', v: '26' },
+      { t: '再翻一倍', v: '26 × 2 = 52' },
+      { t: '所以 13 × 4', v: '52' },
+      { t: '乘 8 就翻三次', v: '13 × 8 = 104' }
+    ],
+    example: '17 × 2 = 34',
+    drill: () => [q(12, 4), q(15, 2), q(18, 8)]
+  },
+  {
+    key: 'swap', icon: '🔁', name: '交换术', title: '只背一半',
+    chant: '你乘我，我乘你，结果一模一样。',
+    steps: [
+      { t: '12 × 7', v: '84' },
+      { t: '交换位置', v: '7 × 12' },
+      { t: '结果不变', v: '84 = 84' },
+      { t: '大九九只需记一半', v: '省一半力' }
+    ],
+    example: '19 × 11 = 11 × 19 = 209',
+    drill: () => [q(19, 11), q(11, 19), q(17, 12)]
+  },
+  {
+    key: 'square', icon: '💎', name: '平方术', title: '对角线上的 19 颗',
+    chant: '自己乘自己，斜线记牢它。',
+    steps: [
+      { t: '星图的那条金斜线', v: '1 4 9 16 …' },
+      { t: '它们是自己乘自己', v: '7 × 7 = 49' },
+      { t: '交换术省不掉它们', v: '要单独背' },
+      { t: '最大的一颗星', v: '19 × 19 = 361' }
+    ],
+    example: '12 × 12 = 144',
+    drill: () => [q(11, 11), q(13, 13), q(15, 15)]
+  }
+];
+
+/* ---------------- 豆豆造型（配色皮肤） ---------------- */
+const SKINS = [
+  { id: 'lemon', name: '柠檬豆', price: 0, desc: '经典小太阳', c1: '#FFEED2', c2: '#FFB169', ear: '#FFD2A0', belly: '#FFF8EA', line: '#8A4B22', foot: '#F0A468', blush: '#FF8FA8', rarity: 'common' },
+  { id: 'mint', name: '薄荷豆', price: 30, desc: '清凉薄荷味', c1: '#DFFFF6', c2: '#63E2C3', ear: '#B4F5E4', belly: '#F2FFFB', line: '#1C6B57', foot: '#63C9AE', blush: '#FF9DBE', rarity: 'rare' },
+  { id: 'sakura', name: '樱花豆', price: 40, desc: '粉粉的春日', c1: '#FFE7F3', c2: '#FF9EC4', ear: '#FFCADF', belly: '#FFF6FB', line: '#8A3355', foot: '#F58BB0', blush: '#FF7AA8', rarity: 'rare' },
+  { id: 'sky', name: '星空豆', price: 60, desc: '银河的颜色', c1: '#E3EBFF', c2: '#7C9BFF', ear: '#BCCBFF', belly: '#F3F7FF', line: '#2A3E86', foot: '#7A93E8', blush: '#B79BFF', rarity: 'epic' },
+  { id: 'cream', name: '奶油豆', price: 90, desc: '软软香草味', c1: '#FFF9E6', c2: '#F2D08A', ear: '#FFE9BC', belly: '#FFFDF4', line: '#7C5A1E', foot: '#E3BE72', blush: '#FFB3B3', rarity: 'epic' }
+];
+/* ---------------- 豆豆形象（立绘形态） ---------------- */
+const BUDDIES = [
+  {
+    id: 'doudou', name: '星际警长·豆豆', desc: '首席搭档，星徽在胸口发光', price: 0, lv: 1, rarity: 'common', hue: '120,215,255', scene: 's1',
+    img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SHsEbk4Z8o3b5yx5XVycfvvdnEe'
+  },
+  {
+    id: 'milk', name: '奶豆·Q 版', desc: '软乎乎的初心形态，头上顶着小星星', price: 40, lv: 2, rarity: 'common', hue: '255,205,150', scene: 's2',
+    img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ASLjbZuORoUJ4jxs2gkclCYinTb'
+  },
+  {
+    id: 'ice', name: '冰蓝极光·豆豆', desc: '冰晶护目镜，寒气直冒三米', price: 60, lv: 3, rarity: 'rare', hue: '110,220,255', scene: 's3',
+    img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8kvbgv7SoBWv2x0gbAcYboknxc'
+  },
+  {
+    id: 'sakura', name: '樱花能量·豆豆', desc: '粉光环绕，甜度直接爆表', price: 80, lv: 5, rarity: 'rare', hue: '255,150,205', scene: 's4',
+    img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J78PbIZqFo99h0xHY3LcJ20wnji'
+  },
+  {
+    id: 'gold', name: '黄金勋章·豆豆', desc: '金披风加身，乘法王国的乘法官', price: 120, lv: 8, rarity: 'epic', hue: '255,190,75', scene: 's5',
+    img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XMJzb1GZ7olGXWxfktzcJVLtn3e'
+  },
+  {
+    id: 'dark', name: '暗夜光翼·豆豆', desc: '紫翼展开，夜行任务无敌', price: 160, lv: 10, rarity: 'legend', hue: '170,120,255', scene: 's6',
+    img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OWRYbFHUBohRZ0x9ex4ckYK5nzc'
+  }
+];
+function buddyOf(id) { return BUDDIES.find(b => b.id === id) || BUDDIES[0]; }
+function buddyHTML(mood) {
+  const b = buddyOf(S.buddy);
+  return `<div class="buddy" data-mood="${mood || 'happy'}" style="--hue:${b.hue}">
+    <img class="buddy-img" src="${b.img}" alt="${esc(b.name)}" draggable="false">
+  </div>`;
+}
+
+const RARITY = {
+  common: { name: '普通', rgb: '120,200,235' },
+  rare: { name: '稀有', rgb: '139,108,255' },
+  epic: { name: '史诗', rgb: '255,170,60' },
+  legend: { name: '传说', rgb: '255,95,168' }
+};
+function skinOf(id) { return SKINS.find(s => s.id === id) || SKINS[0]; }
+
+/* ---------------- 帽子 ---------------- */
+const HATS = [
+  { id: 'none', name: '本来面目', price: 0, desc: '清清爽爽最可爱', rarity: 'common' },
+  { id: 'police', name: '星际警长帽', price: 20, desc: '一枚星徽，威风凛凛', rarity: 'common' },
+  { id: 'cap', name: '星舰棒球帽', price: 30, desc: '出任务必备', rarity: 'common' },
+  { id: 'bow', name: '糖果蝴蝶结', price: 35, desc: '甜度直接拉满', rarity: 'rare' },
+  { id: 'flower', name: '春日花环', price: 40, desc: '把春天戴在头上', rarity: 'rare' },
+  { id: 'glasses', name: '霓虹酷镜', price: 50, desc: '全宇宙最酷的眼神', rarity: 'rare' },
+  { id: 'cat', name: '毛绒猫耳', price: 60, desc: '会忍不住想摸', rarity: 'rare' },
+  { id: 'crown', name: '黄金小皇冠', price: 90, desc: '乘法王国的王', rarity: 'epic' },
+  { id: 'wizard', name: '星语巫师帽', price: 130, desc: '帽尖藏着答案', rarity: 'epic' },
+  { id: 'helmet', name: '深空宇航盔', price: 150, desc: '真空里也能算题', rarity: 'epic' },
+  { id: 'halo', name: '星辉光环', price: 200, desc: '只有真·口诀大师才有', rarity: 'legend' }
+];
+const SNACKS = [
+  { id: 'bean', name: '能量豆', icon: '🫘', price: 5, exp: 10, desc: '回复一点元气' },
+  { id: 'candy', name: '星星糖', icon: '🍬', price: 10, exp: 25, desc: '大幅增加经验' }
+];
+
+/* ---------------- 文案 ---------------- */
+const PRAISE = [
+  '太准了！这一发正中靶心！',
+  '哇，你的大脑像装了涡轮增压！',
+  '又快又稳，豆豆警长给你敬礼！',
+  '这题你都能算对，太厉害啦！',
+  '连续答对，火力全开！',
+  '你刚才用的方法太聪明了！',
+  '漂亮！这枚星星归你啦！',
+  '稳住，你已经是乘法小达人了！'
+];
+const ENCOURAGE = [
+  '没关系，警探也是练出来的，再试一次！',
+  '差一点点就中了，看看提示，你一定行！',
+  '错误是宇宙给我们的线索，一起找找看！',
+  '别急，慢慢想，豆豆陪着你。',
+  '再试一次，你比刚才更接近答案了！'
+];
+const TIPS = [
+  '先热身 9×9，再去挑战 19×19，会更轻松哦！',
+  '遇到 19×7，先算 20×7，再减 7，超快！',
+  '十几乘十几，用头尾术：头×头、尾+尾、尾×尾。',
+  '答错不扣钱，大胆试，错误也是线索！',
+  '每答对一题都有金币，攒够就能解锁我的新形态啦！',
+  '乘 11 有个拉面术：两边一拉，中间相加。',
+  '连续答对会有额外金币奖励，冲呀！',
+  '去秘籍宝典看看，10 条规律能省一半力气！'
+];
+
+/* ---------------- 豆豆形象 ---------------- */
+let svgUid = 0;
+function flowerShape(x, y, r, petal, core) {
+  let out = '';
+  for (let i = 0; i < 5; i++) {
+    const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+    out += `<circle cx="${(x + Math.cos(a) * r * 0.62).toFixed(1)}" cy="${(y + Math.sin(a) * r * 0.62).toFixed(1)}" r="${(r * 0.5).toFixed(1)}" fill="${petal}"/>`;
+  }
+  out += `<circle cx="${x}" cy="${y}" r="${(r * 0.4).toFixed(1)}" fill="${core}"/>`;
+  return out;
+}
+function hatSVG(id, uid, sk) {
+  uid = uid || ('x' + (++svgUid));
+  const lc = sk ? sk.line : '#8A4B22';
+  const e1 = sk ? sk.c1 : '#FFE3C4';
+  const e2 = sk ? sk.c2 : '#FFB169';
+  switch (id) {
+    case 'police': return `<g>
+      <defs>
+        <linearGradient id="hp_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B82FF"/><stop offset="1" stop-color="#16357F"/></linearGradient>
+        <linearGradient id="hg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#E0A92A"/></linearGradient>
+      </defs>
+      <ellipse cx="120" cy="88" rx="64" ry="15" fill="#0B1734" opacity=".5"/>
+      <path d="M56 82 Q120 102 184 82 L184 74 Q120 94 56 74 Z" fill="#0E1B3E" opacity=".85"/>
+      <path d="M72 78 Q84 40 120 34 Q156 40 168 78 Q120 60 72 78 Z" fill="url(#hp_${uid})" stroke="#13275E" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M89 66 Q104 46 120 41" stroke="#ffffff" stroke-width="3.4" opacity=".4" fill="none" stroke-linecap="round"/>
+      <path d="M70 79 Q120 98 170 79" stroke="url(#hg_${uid})" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M120 48 l9 5.4 v9.6 l-9 7.4 -9 -7.4 v-9.6 z" fill="url(#hg_${uid})" stroke="#B8860B" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M120 55.4 l1.5 3.2 3.4 .5 -2.5 2.4 .6 3.4 -3 -1.6 -3 1.6 .6 -3.4 -2.5 -2.4 3.4 -.5 z" fill="#FFFCEB"/>
+    </g>`;
+    case 'cap': return `<g>
+      <defs><linearGradient id="cp_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3BF2DA"/><stop offset="1" stop-color="#0F9E96"/></linearGradient></defs>
+      <ellipse cx="120" cy="90" rx="50" ry="12" fill="#0A3B3A" opacity=".45"/>
+      <path d="M78 82 Q88 44 120 38 Q152 44 162 82 Q120 64 78 82 Z" fill="url(#cp_${uid})" stroke="#0B7A72" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M120 82 q52 4 66 20 q-46 6 -66 -8 z" fill="#14B8AB" stroke="#0B7A72" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M92 62 Q106 48 120 45" stroke="#fff" stroke-width="3.4" opacity=".45" fill="none" stroke-linecap="round"/>
+      <circle cx="120" cy="47" r="7.5" fill="#FFD54A" stroke="#E0A92A" stroke-width="2"/>
+      <path d="M120 42.5 l1.3 2.8 3 .4 -2.2 2.1 .5 3 -2.6 -1.4 -2.6 1.4 .5 -3 -2.2 -2.1 3 -.4 z" fill="#B8860B"/>
+    </g>`;
+    case 'bow': return `<g>
+      <defs><linearGradient id="bw_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA8D0"/><stop offset="1" stop-color="#FF4E97"/></linearGradient></defs>
+      <path d="M150 70 C174 48 198 56 196 70 C198 84 174 92 150 70 Z" fill="url(#bw_${uid})" stroke="#C22B6E" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M150 70 C126 48 102 56 104 70 C102 84 126 92 150 70 Z" fill="url(#bw_${uid})" stroke="#C22B6E" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M142 78 q-8 12 -3 20" stroke="#FF4E97" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M158 78 q8 12 3 18" stroke="#FF7FB5" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="150" cy="70" r="9.5" fill="#FFD1E6" stroke="#C22B6E" stroke-width="3"/>
+      <path d="M122 64 q14 -8 26 -2" stroke="#fff" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>
+    </g>`;
+    case 'glasses': return `<g>
+      <defs><linearGradient id="gl_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2440" stop-opacity=".85"/><stop offset="1" stop-color="#3B1E6B" stop-opacity=".85"/></linearGradient></defs>
+      <rect x="58" y="100" width="54" height="36" rx="17" fill="url(#gl_${uid})" stroke="#7C5CFF" stroke-width="4"/>
+      <rect x="128" y="100" width="54" height="36" rx="17" fill="url(#gl_${uid})" stroke="#7C5CFF" stroke-width="4"/>
+      <path d="M112 112 h16" stroke="#7C5CFF" stroke-width="5" stroke-linecap="round"/>
+      <path d="M58 108 l-11 -7 M182 108 l11 -7" stroke="#7C5CFF" stroke-width="5" stroke-linecap="round"/>
+      <path d="M68 108 l15 -2 M138 108 l15 -2" stroke="#8FE9FF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <path d="M70 128 l10 -6 M140 128 l10 -6" stroke="#4DE3FF" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    </g>`;
+    case 'flower': return `<g>
+      <path d="M66 90 Q120 40 174 90" stroke="#3FA76A" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="84" cy="70" rx="10" ry="4.2" fill="#57C97F" transform="rotate(-28 84 70)"/>
+      <ellipse cx="156" cy="70" rx="10" ry="4.2" fill="#57C97F" transform="rotate(28 156 70)"/>
+      ${flowerShape(70, 86, 11, '#FF8FB1', '#FFD54A')}
+      ${flowerShape(96, 62, 12, '#FFD1E6', '#FFB020')}
+      ${flowerShape(120, 50, 10, '#C7B3FF', '#FFD54A')}
+      ${flowerShape(146, 62, 12, '#FFB3C7', '#FFB020')}
+      ${flowerShape(172, 86, 11, '#FFE08A', '#FF8FB1')}
+    </g>`;
+    case 'cat': return `<g>
+      <defs><linearGradient id="ca_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e1}"/><stop offset="1" stop-color="${e2}"/></linearGradient></defs>
+      <path d="M80 74 L60 26 Q84 30 98 52 Z" fill="url(#ca_${uid})" stroke="${lc}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M160 74 L180 26 Q156 30 142 52 Z" fill="url(#ca_${uid})" stroke="${lc}" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M82 62 L72 38 Q84 41 92 54 Z" fill="#FFB3C7"/>
+      <path d="M158 62 L168 38 Q156 41 148 54 Z" fill="#FFB3C7"/>
+    </g>`;
+    case 'crown': return `<g>
+      <defs><linearGradient id="cg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#FFD54A"/><stop offset="1" stop-color="#E0A92A"/></linearGradient></defs>
+      <path d="M80 78 L86 38 L106 60 L120 30 L134 60 L154 38 L160 78 Z" fill="url(#cg_${uid})" stroke="#B8860B" stroke-width="3.2" stroke-linejoin="round"/>
+      <rect x="78" y="73" width="84" height="14" rx="6" fill="url(#cg_${uid})" stroke="#B8860B" stroke-width="3"/>
+      <circle cx="120" cy="52" r="6.5" fill="#FF3D6E" stroke="#B0183F" stroke-width="1.8"/>
+      <circle cx="95" cy="46" r="4.4" fill="#4DE3FF" stroke="#12708A" stroke-width="1.4"/>
+      <circle cx="145" cy="46" r="4.4" fill="#4DE3FF" stroke="#12708A" stroke-width="1.4"/>
+      <circle cx="88" cy="80" r="3" fill="#FFF6CC"/><circle cx="104" cy="80" r="3" fill="#FFF6CC"/><circle cx="120" cy="80" r="3" fill="#FFF6CC"/><circle cx="136" cy="80" r="3" fill="#FFF6CC"/><circle cx="152" cy="80" r="3" fill="#FFF6CC"/>
+      <path d="M96 70 Q108 54 118 42" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>
+    </g>`;
+    case 'wizard': return `<g>
+      <defs><linearGradient id="wg_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A6FF"/><stop offset=".55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#3A1E6E"/></linearGradient></defs>
+      <path d="M72 84 C86 56 108 30 132 16 C136 34 152 62 168 84 Z" fill="url(#wg_${uid})" stroke="#2E1558" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M132 16 q12 -6 16 6" stroke="#FFD54A" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="120" cy="87" rx="58" ry="12" fill="#2E1558"/>
+      <ellipse cx="120" cy="83" rx="58" ry="12" fill="#4B2A8A" stroke="#2E1558" stroke-width="3"/>
+      <rect x="74" y="69" width="92" height="11" rx="4" fill="#FFD54A" opacity=".95"/>
+      <circle cx="102" cy="52" r="3" fill="#FFF3C4"/><circle cx="124" cy="38" r="3.6" fill="#FFF3C4"/><circle cx="140" cy="56" r="2.6" fill="#FFF3C4"/>
+      <path d="M96 74 Q104 52 118 34" stroke="#fff" stroke-width="3" opacity=".28" fill="none" stroke-linecap="round"/>
+    </g>`;
+    case 'helmet': return `<g>
+      <defs><linearGradient id="hm_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF6FF" stop-opacity=".58"/><stop offset="1" stop-color="#38D9FF" stop-opacity=".26"/></linearGradient></defs>
+      <path d="M62 92 C62 34 178 34 178 92 Z" fill="url(#hm_${uid})" stroke="#7FEFFF" stroke-width="4"/>
+      <path d="M90 62 Q104 46 122 42" stroke="#fff" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/>
+      <path d="M84 74 Q100 56 120 50" stroke="#fff" stroke-width="2.4" opacity=".45" fill="none" stroke-linecap="round"/>
+      <circle cx="120" cy="66" r="11" fill="#FFD54A" opacity=".92" stroke="#E0A92A" stroke-width="2"/>
+      <ellipse cx="120" cy="94" rx="60" ry="13" fill="#7C5CFF" stroke="#4A32B0" stroke-width="3"/>
+      <ellipse cx="120" cy="90" rx="52" ry="9" fill="#9E86FF" opacity=".45"/>
+    </g>`;
+    case 'halo': return `<g>
+      <defs><linearGradient id="hl_${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".5" stop-color="#FFFCEB"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs>
+      <ellipse cx="120" cy="36" rx="50" ry="14" fill="none" stroke="url(#hl_${uid})" stroke-width="8" opacity=".45"/>
+      <ellipse cx="120" cy="34" rx="48" ry="13" fill="none" stroke="url(#hl_${uid})" stroke-width="6"/>
+      <ellipse cx="120" cy="34" rx="48" ry="13" fill="none" stroke="#FFFDF0" stroke-width="1.6" opacity=".8"/>
+      <circle cx="76" cy="30" r="2.6" fill="#FFF3C4"/><circle cx="164" cy="30" r="2.6" fill="#FFF3C4"/><circle cx="120" cy="14" r="2.2" fill="#FFF3C4"/>
+    </g>`;
+    default: return '';
+  }
+}
+
+function mascotSVG(mood, hat, skinId) {
+  mood = mood || 'happy';
+  hat = hat || S.hat || 'none';
+  const sk = skinOf(skinId || S.skin);
+  const uid = 'u' + (++svgUid);
+  let mouth = `<path d="M108 150 Q120 159 132 150" fill="none" stroke="#8A3B2A" stroke-width="4" stroke-linecap="round"/>`;
+  if (mood === 'happy') mouth = `<path d="M103 146 Q120 166 137 146 Z" fill="#8A3B2A"/><ellipse cx="120" cy="157" rx="8" ry="4.5" fill="#FF7A9A"/>`;
+  if (mood === 'sad') mouth = `<path d="M108 157 Q120 147 132 157" fill="none" stroke="#8A3B2A" stroke-width="4" stroke-linecap="round"/>`;
+  if (mood === 'wow') mouth = `<ellipse cx="120" cy="154" rx="8" ry="10" fill="#8A3B2A"/><ellipse cx="120" cy="158" rx="4" ry="3" fill="#FF7A9A"/>`;
+  return `<svg class="mascot-svg" viewBox="0 0 240 240" data-mood="${mood}" data-hat="${hat}" data-skin="${sk.id}" aria-hidden="true">
+  <defs>
+    <linearGradient id="bodyG_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk.c1}"/><stop offset="1" stop-color="${sk.c2}"/></linearGradient>
+    <linearGradient id="blastG_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#38D9FF"/></linearGradient>
+    <radialGradient id="glowG_${uid}"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="120" cy="220" rx="72" ry="10" fill="#000" opacity=".26"/>
+  <circle cx="72" cy="68" r="27" fill="${sk.ear}" stroke="${sk.line}" stroke-width="5"/>
+  <circle cx="168" cy="68" r="27" fill="${sk.ear}" stroke="${sk.line}" stroke-width="5"/>
+  <circle cx="72" cy="68" r="13" fill="#FFB3C7"/>
+  <circle cx="168" cy="68" r="13" fill="#FFB3C7"/>
+  <line x1="120" y1="54" x2="120" y2="32" stroke="${sk.line}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="24" r="15" fill="url(#glowG_${uid})"/>
+  <path d="M120 12 l4 8.2 8.8 1.3 -6.4 6.2 1.5 8.8 -7.9 -4.2 -7.9 4.2 1.5 -8.8 -6.4 -6.2 8.8 -1.3 z" fill="#FFD54A" stroke="#E0A92A" stroke-width="2"/>
+  <path d="M120 52 C170 52 202 88 202 136 C202 184 168 212 120 212 C72 212 38 184 38 136 C38 88 70 52 120 52 Z" fill="url(#bodyG_${uid})" stroke="${sk.line}" stroke-width="5"/>
+  <ellipse cx="120" cy="184" rx="50" ry="24" fill="${sk.belly}" opacity=".72"/>
+  <path d="M44 142 C28 152 28 174 48 178" fill="none" stroke="${sk.line}" stroke-width="13" stroke-linecap="round"/>
+  <path d="M196 142 C212 152 212 174 192 178" fill="none" stroke="${sk.line}" stroke-width="13" stroke-linecap="round"/>
+  <g transform="translate(186,154) rotate(-6)">
+    <rect x="0" y="0" width="38" height="19" rx="9.5" fill="url(#blastG_${uid})" stroke="#5B3FD0" stroke-width="2.5"/>
+    <rect x="7" y="15" width="11" height="15" rx="5" fill="#7C5CFF"/>
+    <rect x="34" y="5.5" width="19" height="8" rx="4" fill="#38D9FF"/>
+    <circle cx="55" cy="9.5" r="6" fill="#FFF6B0"/>
+    <circle cx="55" cy="9.5" r="12" fill="#38D9FF" opacity=".3"/>
+    <path d="M12 1 L18 -8 L24 1 Z" fill="#FF5FA8"/>
+    <circle cx="14" cy="9.5" r="3.5" fill="#FFF" opacity=".75"/>
+  </g>
+  <g class="eye">
+    <ellipse cx="90" cy="118" rx="21" ry="23" fill="#fff"/>
+    <ellipse cx="150" cy="118" rx="21" ry="23" fill="#fff"/>
+    <circle cx="92" cy="121" r="11" fill="#2B1B3D"/><circle cx="152" cy="121" r="11" fill="#2B1B3D"/>
+    <circle cx="88" cy="115" r="4.5" fill="#fff"/><circle cx="148" cy="115" r="4.5" fill="#fff"/>
+    <circle cx="97" cy="127" r="2.5" fill="#fff" opacity=".9"/><circle cx="157" cy="127" r="2.5" fill="#fff" opacity=".9"/>
+  </g>
+  <ellipse cx="64" cy="146" rx="13" ry="7" fill="${sk.blush}" opacity=".55"/>
+  <ellipse cx="176" cy="146" rx="13" ry="7" fill="${sk.blush}" opacity=".55"/>
+  ${mouth}
+  <path d="M120 182 l3.4 6.8 7.4 1.1 -5.4 5.2 1.3 7.4 -6.7 -3.5 -6.7 3.5 1.3 -7.4 -5.4 -5.2 7.4 -1.1 z" fill="#FFD54A"/>
+  <ellipse cx="94" cy="210" rx="17" ry="8" fill="${sk.foot}"/>
+  <ellipse cx="146" cy="210" rx="17" ry="8" fill="${sk.foot}"/>
+  ${hatSVG(hat, uid, sk)}
+</svg>`;
+}
+
+/* ---------------- 通用 UI ---------------- */
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+let modalLock = false;
+function openModal(html) { $('#modalBox').innerHTML = html; $('#modal').classList.add('show'); modalLock = false; }
+function openModalLock(html) { openModal(html); modalLock = true; }
+function closeModal() { if (modalLock) return; $('#modal').classList.remove('show'); $('#modalBox').innerHTML = ''; }
+function renderTop() {
+  $('#coinNum').textContent = S.coins;
+  $('#lvNum').textContent = expLevel();
+  $('#musicBtn').classList.toggle('off', !S.music);
+  $('#soundBtn').classList.toggle('off', !S.sound);
+}
+function renderMascot() {
+  const box = $('#mascotBox'); if (box) box.innerHTML = buddyHTML('happy');
+  const sm = $('#shopMascot'); if (sm) sm.innerHTML = buddyHTML('happy');
+  const bub = $('#bubble');
+  if (bub) bub.innerHTML = '<b>' + buddyOf(S.buddy).name + '</b> 已上线！' + pickOne(['今天也一起算题吧！', '换个形态，脑子更灵光！', '这个形态我超喜欢！']);
+}
+function totalStars() { return Object.values(S.stars).reduce((a, b) => a + b, 0); }
+function starStr(n) { return [1, 2, 3].map(i => `<span class="${i <= n ? '' : 'off'}">★</span>`).join(''); }
+function showView(name) {
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'home') renderHome();
+  if (name === 'map') renderMap();
+  if (name === 'codex') renderCodex();
+  if (name === 'shop') renderShop();
+  if (name === 'ach') renderAch();
+  if (name === 'maze' && !MZ) initMaze();
+}
+
+/* ---------------- 首页 ---------------- */
+function nextLevelIndex() {
+  for (let i = 0; i < LEVELS.length; i++) {
+    if (!S.completed.includes(LEVELS[i].id) && i < S.unlocked) return i;
+  }
+  return Math.min(S.unlocked - 1, LEVELS.length - 1);
+}
+function renderHome() {
+  $('#homeCoins').textContent = S.coins;
+  $('#homeStars').textContent = totalStars();
+  $('#homeDone').textContent = S.completed.length + '/' + LEVELS.length;
+  $('#mascotBox').innerHTML = buddyHTML('happy');
+  const doneAll = S.completed.length >= LEVELS.length;
+  const tip = doneAll ? '你把全部 20 关都打通啦！<b>宇宙第一警探</b>就是 YOU！' : pickOne(TIPS);
+  $('#bubble').innerHTML = tip;
+}
+function greet() {
+  const h = new Date().getHours();
+  if (h < 6) return '夜深啦';
+  if (h < 12) return '早上好';
+  if (h < 14) return '中午好';
+  if (h < 18) return '下午好';
+  return '晚上好';
+}
+
+/* ---------------- 地图 ---------------- */
+function renderMap() {
+  const host = $('#mapList'); host.innerHTML = '';
+  CHAPTERS.forEach(ch => {
+    const sec = el('section', 'chapter card');
+    const list = LEVELS.slice(ch.from, ch.to + 1);
+    const done = list.filter(l => S.completed.includes(l.id)).length;
+    sec.innerHTML = `<div class="ch-head">
+      <div class="ch-ico">${ch.icon}</div>
+      <div><h3>${ch.title}</h3><p>${ch.desc}</p></div>
+      <div class="ch-prog">${done} / ${list.length}</div>
+    </div>`;
+    const grid = el('div', 'lv-grid');
+    list.forEach(lv => {
+      const idx = LEVELS.indexOf(lv);
+      const locked = idx >= S.unlocked;
+      const completed = S.completed.includes(lv.id);
+      const stars = S.stars[lv.id] || 0;
+      const b = el('button', 'lv' + (locked ? ' locked' : '') + (completed ? ' done' : ''));
+      b.innerHTML = `${locked ? '<span class="lock">🔒</span>' : ''}
+        ${(!locked && !completed && idx === S.unlocked - 1) ? '<span class="newtag">下一关</span>' : ''}
+        <div class="lv-num">LEVEL ${idx + 1}</div>
+        <span class="lv-name">${lv.name}</span>
+        <span class="lv-stars">${starStr(stars)}</span>`;
+      b.onclick = () => {
+        if (locked) { toast('先通过上一关，豆豆陪你一起！'); speak('先通过上一关，我们一步一步来！'); return; }
+        sfx('click'); startLevel(lv.id);
+      };
+      grid.appendChild(b);
+    });
+    sec.appendChild(grid);
+    host.appendChild(sec);
+  });
+}
+
+/* ---------------- 答题 ---------------- */
+let Q = null;
+function startLevel(id) {
+  const lv = LEVELS.find(l => l.id === id);
+  if (!lv) return;
+  Q = { lv, qs: lv.gen(), i: 0, first: 0, coins: 0, streak: 0, tries: 0, locked: false, done: false, drill: false };
+  showView('quiz');
+  renderQuiz();
+}
+function currentQ() { return Q ? Q.qs[Q.i] : null; }
+function renderQuiz() {
+  const qq = currentQ();
+  if (!qq) return;
+  Q.locked = false; Q.tries = 0; Q.hint = false;
+  $('#quizProg').style.width = ((Q.i + 1) / Q.qs.length * 100) + '%';
+  $('#quizStreak').textContent = '🔥 ' + Q.streak;
+  $('#quizCoinNum').textContent = Q.coins;
+  $('#quizMascot').innerHTML = buddyHTML(Q.streak >= 3 ? 'wow' : 'happy');
+  $('#qTag').textContent = '第 ' + (Q.i + 1) + ' / ' + Q.qs.length + ' 题 · ' + Q.lv.name;
+  $('#qText').textContent = qq.type === 'direct' ? qq.text + ' = ?' : qq.text;
+  const sub = $('#qSub');
+  sub.className = 'qsub';
+  sub.textContent = qq.type === 'koujue' ? '把口诀补完整，点出答案' : (qq.type === 'inverse' ? '想一想：括号里填几？' : '点一点答案，或者按麦克风说出来');
+  const box = $('#answers'); box.innerHTML = '';
+  qq.options.forEach((v, i) => {
+    const b = el('button', 'ans');
+    b.innerHTML = `<span class="letter">${'ABCD'[i]}</span><span>${v}</span>`;
+    b.onclick = () => pickAnswer(v, b);
+    box.appendChild(b);
+  });
+  setTimeout(() => { if (Q && !Q.locked && !Q.done) speak(qq.spoken); }, 320);
+}
+function koujueLine(qq) {
+  if (!qq || qq.type === 'inverse') return null;
+  if (qq.a > 9 || qq.b > 9) return null;
+  const x = Math.min(qq.a, qq.b), y = Math.max(qq.a, qq.b);
+  return CN[x] + CN[y] + cn(qq.ans);
+}
+function pickAnswer(v, btn) {
+  if (!Q || Q.locked || Q.done) return;
+  const qq = currentQ();
+  if (v === qq.ans) {
+    Q.locked = true;
+    btn.classList.add('correct');
+    laserTo(btn, true);
+    burstAt(btn);
+    sfx('laser');
+    setTimeout(() => sfx('correct'), 70);
+    const firstTry = Q.tries === 0;
+    if (firstTry) Q.first++;
+    let gain = firstTry ? 2 : 0;
+    if (firstTry && Q.streak >= 2) gain += 1;
+    if (gain > 0) { Q.coins += gain; addCoins(gain); floatCoin(btn, '+' + gain + ' 🪙'); }
+    Q.streak++;
+    S.bestStreak = Math.max(S.bestStreak, Q.streak);
+    addExp(firstTry ? 8 : 4);
+    const kj = koujueLine(qq);
+    const praise = pickOne(PRAISE);
+    $('#qSub').className = 'qsub good';
+    $('#qSub').textContent = kj ? ('「' + kj + '」 ' + praise) : praise;
+    if (Q.streak >= 3 && Q.streak % 3 === 0) playVoice('enc4'); else praiseVoice();
+    $('#quizStreak').textContent = '🔥 ' + Q.streak;
+    $('#quizCoinNum').textContent = Q.coins;
+    save();
+    setTimeout(nextQ, 1300);
+  } else {
+    Q.tries++;
+    Q.streak = 0;
+    $('#quizStreak').textContent = '🔥 0';
+    btn.classList.add('wrong');
+    laserTo(btn, false);
+    sfx('wrong');
+    $('#qSub').className = 'qsub bad';
+    $('#qSub').textContent = pickOne(ENCOURAGE);
+    playVoice(Math.random() < 0.5 ? 'oops' : 'enc6');
+    setTimeout(() => { btn.classList.remove('wrong'); btn.classList.add('dim'); }, 520);
+    setTimeout(() => {
+      if (Q && !Q.locked && !Q.done && currentQ() === qq) showHint(true);
+    }, 1500);
+  }
+}
+function showHint(auto) {
+  if (!Q || Q.locked || Q.done) return;
+  Q.hint = true;
+  const h = hintFor(currentQ());
+  $('#qSub').className = 'qsub hint';
+  $('#qSub').textContent = '💡 ' + h;
+  playVoice('tip');
+  if (!auto) sfx('click');
+}
+function nextQ() {
+  if (!Q || Q.done) return;
+  if (Q.i >= Q.qs.length - 1) { finishLevel(); return; }
+  Q.i++;
+  renderQuiz();
+}
+function finishLevel() {
+  if (!Q || Q.done) return;
+  Q.done = true;
+  const total = Q.qs.length, first = Q.first;
+  const stars = first === total ? 3 : (first >= Math.ceil(total * 0.75) ? 2 : 1);
+  const bonus = 8 + stars * 2;
+  addCoins(bonus);
+  addExp(15 + stars * 3);
+  sfx('win');
+  confetti(56);
+  if (!Q.drill) {
+    S.stars[Q.lv.id] = Math.max(S.stars[Q.lv.id] || 0, stars);
+    if (!S.completed.includes(Q.lv.id)) S.completed.push(Q.lv.id);
+    const idx = LEVELS.indexOf(Q.lv);
+    S.unlocked = Math.max(S.unlocked, Math.min(LEVELS.length, idx + 2));
+    save();
+    checkAch();
+  }
+  openResult(stars, bonus, first, total, Q.drill);
+}
+function openResult(stars, bonus, first, total, isDrill) {
+  const acc = Math.round(first / total * 100);
+  const idx = isDrill ? -1 : LEVELS.indexOf(Q.lv);
+  const hasNext = !isDrill && idx >= 0 && idx + 1 < LEVELS.length && idx + 1 <= S.unlocked - 1;
+  openModalLock(`<div class="result">
+    <div class="rstars">${[1, 2, 3].map(i => `<span style="display:inline-block;animation:pop .65s ${i * 0.13}s both;${i > stars ? 'opacity:.16;filter:grayscale(1);' : ''}">★</span>`).join('')}</div>
+    <h3>${isDrill ? '秘籍小练完成！' : (stars === 3 ? '完美通关！' : '关卡完成！')}</h3>
+    <p class="muted" style="margin-top:6px">${stars === 3 ? '全对！你就是宇宙第一警探！' : '答对 ' + first + ' / ' + total + ' 题，每一次练习都算数！'}</p>
+    <div class="rrow">
+      <div class="rbox"><span>金币</span>+${bonus}</div>
+      <div class="rbox"><span>正确率</span>${acc}%</div>
+      <div class="rbox"><span>最高连对</span>${S.bestStreak}</div>
+    </div>
+    <div class="cm-actions" style="justify-content:center">
+      <button class="btn primary" id="rNext">${hasNext ? '下一关 →' : (isDrill ? '回到秘籍' : '再练一次')}</button>
+      <button class="btn ghost" id="rMap">${isDrill ? '回到秘籍' : '返回星图'}</button>
+    </div>
+  </div>`);
+  $('#rNext').onclick = () => {
+    sfx('click'); modalLock = false; closeModal();
+    if (isDrill) { showView('codex'); return; }
+    if (hasNext) startLevel(LEVELS[idx + 1].id);
+    else startLevel(Q.lv.id);
+  };
+  $('#rMap').onclick = () => {
+    sfx('click'); modalLock = false; closeModal();
+    showView(isDrill ? 'codex' : 'map');
+  };
+  setTimeout(() => {
+    const busy = curVoice && !curVoice.paused && !curVoice.ended;
+    if (!busy) playVoice('enc5');
+  }, 1200);
+}
+
+/* ---------------- 特效 ---------------- */
+function burstAt(node) {
+  const r = node.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const colors = ['#4de3ff', '#ff5fa8', '#ffd54a', '#5dffa8', '#a78bfa'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('i');
+    p.className = 'spark';
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.background = colors[i % colors.length];
+    const a = Math.random() * Math.PI * 2, d = 34 + Math.random() * 80;
+    p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+    p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+function laserTo(btn, ok) {
+  const m = $('#quizMascot');
+  if (!m || !btn) return;
+  const mr = m.getBoundingClientRect(), br = btn.getBoundingClientRect();
+  const x1 = mr.left + mr.width * 0.82, y1 = mr.top + mr.height * 0.62;
+  const x2 = br.left + br.width / 2, y2 = br.top + br.height / 2;
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.sqrt(dx * dx + dy * dy);
+  const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+  const beam = document.createElement('div');
+  beam.className = 'laser';
+  beam.style.cssText = `left:${x1}px;top:${y1}px;width:${len}px;--ang:${ang}deg;background:linear-gradient(90deg,${ok ? '#4de3ff,#ff5fa8' : '#ff8a8a,#ff3b5c'});box-shadow:0 0 16px ${ok ? '#4de3ff' : '#ff5fa8'},0 0 40px rgba(77,227,255,.35)`;
+  document.body.appendChild(beam);
+  setTimeout(() => beam.remove(), 430);
+}
+function floatCoin(node, text) {
+  const r = node.getBoundingClientRect();
+  const d = document.createElement('div');
+  d.className = 'coinfloat';
+  d.textContent = text;
+  d.style.left = (r.left + r.width / 2 - 18) + 'px';
+  d.style.top = (r.top - 6) + 'px';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1000);
+}
+function confetti(n) {
+  const colors = ['#4de3ff', '#ff5fa8', '#ffd54a', '#5dffa8', '#a78bfa', '#ff9f43'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    c.style.animationDelay = (Math.random() * .5) + 's';
+    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4600);
+  }
+}
+function addExp(n) {
+  const before = expLevel();
+  S.exp += n; save();
+  const after = expLevel();
+  if (after > before) {
+    sfx('levelup');
+    toast('🎉 豆豆升级到 Lv.' + after + '！奖励 10 金币');
+    addCoins(10);
+    speak('哇，你升级啦！豆豆变得更厉害了！');
+  }
+}
+
+/* ---------------- 勋章 ---------------- */
+const ACH = [
+  { id: 'first', icon: '🌟', name: '初次出击', desc: '完成第一关', test: () => S.completed.length >= 1 },
+  { id: 'streak', icon: '🔥', name: '火力全开', desc: '一次连对 8 题', test: () => S.bestStreak >= 8 },
+  { id: 'rich', icon: '💰', name: '小富翁', desc: '累计获得 100 金币', test: () => S.totalCoins >= 100 },
+  { id: 'codex', icon: '📖', name: '秘籍大师', desc: '研读全部 10 条秘籍', test: () => S.readCodex.length >= 10 },
+  { id: 'ch1', icon: '🌱', name: '九九通关', desc: '通过第一章全部关卡', test: () => [0, 1, 2, 3, 4, 5].every(i => S.completed.includes(LEVELS[i].id)) },
+  { id: 'all', icon: '👑', name: '宇宙警探', desc: '通过全部 20 关', test: () => LEVELS.every(l => S.completed.includes(l.id)) }
+];
+function checkAch() {
+  ACH.forEach(a => {
+    if (!S.ach.includes(a.id) && a.test()) {
+      S.ach.push(a.id); save();
+      setTimeout(() => { toast('🏅 获得勋章：' + a.name); sfx('win'); }, 700);
+    }
+  });
+}
+function renderAch() {
+  const g = $('#achGrid'); g.innerHTML = '';
+  ACH.forEach(a => {
+    const on = S.ach.includes(a.id);
+    const d = el('div', 'ach' + (on ? ' on' : ''));
+    d.innerHTML = `<div class="ai">${a.icon}</div><h4>${a.name}</h4><p>${a.desc}</p>`;
+    g.appendChild(d);
+  });
+}
+
+/* ---------------- 秘籍宝典 ---------------- */
+/* ================= 口诀星图 ================= */
+function openMatrix(N) {
+  N = N || 19;
+  let head = '<tr><th>×</th>' + Array.from({ length: N }, (_, i) => `<th>${i + 1}</th>`).join('') + '</tr>';
+  let body = '';
+  for (let i = 1; i <= N; i++) {
+    let row = `<tr><th>${i}</th>`;
+    for (let j = 1; j <= N; j++) {
+      row += `<td data-a="${i}" data-b="${j}" class="${i === j ? 'sq' : ''}">${i * j}</td>`;
+    }
+    body += row + '</tr>';
+  }
+  const sq = Array.from({ length: N }, (_, i) => (i + 1) * (i + 1));
+  openModal(`<div class="cm-head"><div class="ico">🧮</div><div><h3>口诀星图 · ${N} × ${N}</h3><div class="tag">MULTIPLICATION MAP</div></div></div>
+  <div class="set-actions" style="margin-bottom:4px">
+    <button class="btn small ${N === 9 ? 'primary' : 'ghost'}" id="mxA">9 × 9</button>
+    <button class="btn small ${N === 19 ? 'primary' : 'ghost'}" id="mxB">19 × 19</button>
+  </div>
+  <p class="muted" style="font-size:12.5px;line-height:1.7;margin-top:6px">
+    金色斜线是<b style="color:#ffe08a">平方数</b>：${sq.join('、')}，共 ${N} 颗，交换术省不掉，要单独背。<br>
+    点任意一个格子，它的「兄弟格」会一起亮起来 —— 因为 a × b = b × a，一张表其实只要背一半。
+  </p>
+  <div class="mtx-wrap"><table class="mtx">${head}${body}</table></div>
+  <div class="mtx-tip" id="mxTip">点一个格子试试 👆</div>
+  <div class="cm-actions" style="justify-content:center"><button class="btn ghost" id="mxClose">关闭星图</button></div>`);
+  $('#mxClose').onclick = () => { sfx('click'); closeModal(); };
+  $('#mxA').onclick = () => { sfx('click'); openMatrix(9); };
+  $('#mxB').onclick = () => { sfx('click'); openMatrix(19); };
+  const tip = $('#mxTip');
+  $$('.mtx td').forEach(td => {
+    td.onclick = () => {
+      const a = +td.dataset.a, b = +td.dataset.b, v = a * b;
+      $$('.mtx td').forEach(x => x.classList.remove('hl'));
+      td.classList.add('hl');
+      const twin = document.querySelector(`.mtx td[data-a="${b}"][data-b="${a}"]`);
+      if (twin && twin !== td) twin.classList.add('hl');
+      sfx('click');
+      tip.innerHTML = a === b
+        ? `<b>${a} × ${b} = ${v}</b> 是平方数，只有这一颗，没有兄弟格，必须自己记住。`
+        : `<b>${a} × ${b} = ${v}</b>，而 <b>${b} × ${a} = ${v}</b> —— 两个格子，一个答案，所以只要背一半。`;
+    };
+  });
+}
+
+function renderCodex() {
+  const host = $('#codexList'); host.innerHTML = '';
+  CODEX.forEach(c => {
+    const read = S.readCodex.includes(c.key);
+    const card = el('button', 'codex-card');
+    card.innerHTML = `<span class="${read ? 'read' : 'unread'}">${read ? '已研读' : '未读'}</span>
+      <div class="cc-ico">${c.icon}</div><h3>${c.name}</h3><div class="chant">${c.chant}</div>`;
+    card.onclick = () => { sfx('click'); openCodex(c.key); };
+    host.appendChild(card);
+  });
+}
+function openCodex(key) {
+  const c = CODEX.find(x => x.key === key);
+  if (!c) return;
+  if (!S.readCodex.includes(key)) { S.readCodex.push(key); save(); checkAch(); }
+  openModal(`<div class="codex-modal">
+    <button class="modal-close" id="cxClose" aria-label="关闭">✕</button>
+    <div class="cm-head"><div class="ico">${c.icon}</div><div><div class="tag">秘籍 · ${c.name}</div><h3>${c.title}</h3></div></div>
+    <div class="chant-big">「${c.chant}」</div>
+    <div class="steps">${c.steps.map((s, i) => `<div class="step" data-i="${i}"><span class="sn">${i + 1}</span><span class="st">${s.t}</span><span class="sv">${s.v}</span></div>`).join('')}</div>
+    <div class="card" style="padding:14px 18px;border-radius:16px;margin-top:12px">📌 例子：${c.example}</div>
+    <div class="cm-actions">
+      <button class="btn primary small" id="codexDrill">🎯 用这招练 3 题</button>
+      <button class="btn ghost small" id="codexVoice">🔊 再听一遍</button>
+    </div>
+  </div>`);
+  $$('#modalBox .step').forEach((s, i) => setTimeout(() => s.classList.add('on'), 380 + i * 560));
+  const say = c.chant + '。' + c.steps.slice(0, 4).map(s => s.t).join('。');
+  playVoice('tip');
+  $('#codexVoice').onclick = () => { sfx('click'); playVoice('tip'); };
+  $('#cxClose').onclick = () => { sfx('click'); closeModal(); };
+  $('#codexDrill').onclick = () => { sfx('click'); modalLock = false; closeModal(); startDrill(c); };
+}
+function startDrill(c) {
+  Q = {
+    lv: { id: 'drill-' + c.key, name: '秘籍小练', sub: '用「' + c.name + '」练一练' },
+    qs: sample(c.drill(), 3).map(withOptions),
+    i: 0, first: 0, coins: 0, streak: 0, tries: 0, locked: false, done: false, drill: true
+  };
+  showView('quiz');
+  renderQuiz();
+}
+
+/* ---------------- 商店 ---------------- */
+function shopCard(opt) {
+  const d = el('div', 'shop-item' + (opt.owned ? ' owned' : '') + (opt.equipped ? ' equipped' : '') + (opt.locked ? ' locked' : ''));
+  d.style.setProperty('--rc', RARITY[opt.rarity || 'common'].rgb);
+  d.innerHTML = `<div class="glow"></div>
+    <div class="rar">${RARITY[opt.rarity || 'common'].name}</div>
+    <div class="prev">${opt.prev}</div>
+    <h4>${opt.name}</h4>
+    <div class="desc">${opt.desc || ''}</div>
+    <div class="price">${opt.price === 0 ? (opt.owned ? '默认形态' : '免费领取') : opt.price + ' 🪙'}</div>`;
+  const btn = el('button', 'btn small ' + (opt.equipped ? 'primary' : (opt.owned ? 'ghost' : 'primary')),
+    opt.equipped ? '✓ 正在使用' : (opt.owned ? '换上' : '解锁'));
+  btn.onclick = opt.onBuy;
+  d.appendChild(btn);
+  return d;
+}
+function renderShop() {
+  $('#shopMascot').innerHTML = buddyHTML('happy');
+  $('#shopExpBar').style.width = expPct() + '%';
+  const need = Math.max(0, 80 - (S.exp - (expLevel() - 1) * 80));
+  $('#shopExpText').textContent = 'Lv.' + expLevel() + ' · 距离下一级还差 ' + need + ' 经验';
+  const coinEl = $('#shopCoin'), lvEl = $('#shopLv'), hcEl = $('#shopHatCount');
+  if (coinEl) coinEl.textContent = S.coins;
+  if (lvEl) lvEl.textContent = expLevel();
+  if (hcEl) hcEl.textContent = S.buddies.length + '/' + BUDDIES.length;
+  const hello = $('#shopHello');
+  if (hello) hello.textContent = buddyOf(S.buddy).name + ' · Lv.' + expLevel();
+
+  /* 形态舱 */
+  const bg = $('#buddyGrid');
+  if (bg) {
+    bg.innerHTML = '';
+    const lv = expLevel();
+    BUDDIES.forEach(b => {
+      const owned = S.buddies.includes(b.id);
+      const eq = S.buddy === b.id;
+      const lvOk = lv >= b.lv;
+      const preview = `<div class="buddy-prev"><img src="${b.img}" alt="${esc(b.name)}" loading="lazy" draggable="false">` +
+        (!lvOk ? `<div class="buddy-lock">🔒<b>Lv.${b.lv} 解锁</b></div>` : '') + `</div>`;
+      const sceneName = (THEMES.find(t => t.id === b.scene) || {}).name || '';
+      const card = shopCard({
+        prev: preview, name: b.name,
+        desc: b.desc + (lvOk ? '' : ` · 需 Lv.${b.lv}`) + (sceneName ? ` · 🎬${sceneName}` : ''),
+        price: b.price, rarity: b.rarity, owned, equipped: eq, locked: !lvOk,
+        onBuy: () => {
+          if (!lvOk) { voiceTip('这个形态要到 Lv.' + b.lv + ' 才会解锁，先去答题升级吧！'); sfx('wrong'); return; }
+          if (!owned) {
+            if (S.coins < b.price) { voiceTip('金币不够，先去答题赚一点吧！'); sfx('wrong'); return; }
+            addCoins(-b.price); S.buddies.push(b.id); S.buddy = b.id; save();
+            sfx('coin'); confetti(22); toast('🛰️ 解锁「' + b.name + '」！');
+            playVoice('correct2');
+          } else { S.buddy = b.id; save(); sfx('click'); }
+          if (b.scene) {
+            setTheme(b.scene);
+            toast('🌍 世界和配乐一起换成「' + sceneName + '」');
+          }
+          renderShop(); renderMascot();
+        }
+      });
+      bg.appendChild(card);
+    });
+  }
+
+  /* 补给 */
+  const sg = $('#snackGrid');
+  sg.innerHTML = '';
+  SNACKS.forEach(s => {
+    const d = el('div', 'snack');
+    d.innerHTML = `<div class="si">${s.icon}</div><div><h4>${s.name}</h4><p>${s.desc} · +${s.exp} 经验</p></div>`;
+    const btn = el('button', 'btn small primary', s.price + ' 🪙');
+    btn.onclick = () => {
+      if (S.coins < s.price) { voiceTip('金币不够，先去答题赚一点吧！'); sfx('wrong'); return; }
+      addCoins(-s.price); addExp(s.exp); sfx('coin');
+      toast(s.icon + ' 豆豆吃得好开心！');
+      playVoice('correct2');
+      renderShop();
+    };
+    d.appendChild(btn);
+    sg.appendChild(d);
+  });
+}
+function voiceTip(msg) {
+  toast(msg);
+  playVoice('tip');
+}
+
+/* ---------------- 迷宫 ---------------- */
+let MZ = null;
+function initMaze() {
+  const C = 13, R = 9;
+  const g = Array.from({ length: R }, () => Array(C).fill(1));
+  const stack = [[1, 1]];
+  g[1][1] = 0;
+  const dirs = [[2, 0], [-2, 0], [0, 2], [0, -2]];
+  while (stack.length) {
+    const top = stack[stack.length - 1];
+    const x = top[0], y = top[1];
+    const opts = dirs.map(d => [x + d[0], y + d[1], d[0], d[1]])
+      .filter(o => o[0] > 0 && o[0] < C - 1 && o[1] > 0 && o[1] < R - 1 && g[o[1]][o[0]] === 1);
+    if (opts.length) {
+      const o = pickOne(opts);
+      g[y + o[3] / 2][x + o[2] / 2] = 0;
+      g[o[1]][o[0]] = 0;
+      stack.push([o[0], o[1]]);
+    } else stack.pop();
+  }
+  const prev = {}; const qq = [[1, 1]]; const seen = new Set(['1,1']);
+  while (qq.length) {
+    const cur = qq.shift();
+    if (cur[0] === C - 2 && cur[1] === R - 2) break;
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
+      const nx = cur[0] + d[0], ny = cur[1] + d[1], k = nx + ',' + ny;
+      if (nx >= 0 && nx < C && ny >= 0 && ny < R && g[ny][nx] === 0 && !seen.has(k)) {
+        seen.add(k); prev[k] = [cur[0], cur[1]]; qq.push([nx, ny]);
+      }
+    });
+  }
+  const path = [];
+  let cur = [C - 2, R - 2];
+  while (cur) { path.push(cur); cur = prev[cur[0] + ',' + cur[1]]; }
+  path.reverse();
+  const gates = [0.28, 0.55, 0.82].map(p => path[Math.floor(path.length * p)])
+    .filter(p => p && !(p[0] === 1 && p[1] === 1) && !(p[0] === C - 2 && p[1] === R - 2))
+    .map(p => ({ x: p[0], y: p[1], open: false }));
+  MZ = { C, R, g, gates, px: 1, py: 1, done: false };
+  renderMaze();
+}
+function renderMaze() {
+  const host = $('#mazeGrid');
+  host.style.position = 'relative';
+  host.style.gridTemplateColumns = 'repeat(' + MZ.C + ',1fr)';
+  host.innerHTML = '';
+  for (let y = 0; y < MZ.R; y++) {
+    for (let x = 0; x < MZ.C; x++) {
+      const c = el('div', 'cell');
+      if (MZ.g[y][x] === 1) c.classList.add('wall');
+      const gate = MZ.gates.find(g => g.x === x && g.y === y && !g.open);
+      if (gate) { c.classList.add('gate'); c.innerHTML = '<span class="em">🔒</span>'; }
+      if (x === MZ.C - 2 && y === MZ.R - 2) { c.classList.add('exit'); c.innerHTML = '<span class="em">📦</span>'; }
+      host.appendChild(c);
+    }
+  }
+  const p = el('div', 'maze-player', '🛸');
+  host.appendChild(p);
+  positionPlayer();
+}
+function positionPlayer() {
+  const p = $('.maze-player');
+  if (!p || !MZ) return;
+  const host = $('#mazeGrid');
+  const rect = host.getBoundingClientRect();
+  if (!rect.width) return;
+  const gap = 3;
+  const cw = (rect.width - (MZ.C - 1) * gap) / MZ.C;
+  const chh = (rect.height - (MZ.R - 1) * gap) / MZ.R;
+  p.style.left = (MZ.px * (cw + gap)) + 'px';
+  p.style.top = (MZ.py * (chh + gap)) + 'px';
+  p.style.width = cw + 'px';
+  p.style.height = chh + 'px';
+  p.style.fontSize = (cw * 0.72) + 'px';
+}
+function movePlayer(dx, dy) {
+  if (!MZ || MZ.done) return;
+  if ($('#modal').classList.contains('show')) return;
+  const nx = MZ.px + dx, ny = MZ.py + dy;
+  if (nx < 0 || nx >= MZ.C || ny < 0 || ny >= MZ.R || MZ.g[ny][nx] === 1) { sfx('bump'); return; }
+  const gate = MZ.gates.find(g => g.x === nx && g.y === ny && !g.open);
+  if (gate) { openGate(gate); return; }
+  MZ.px = nx; MZ.py = ny;
+  positionPlayer();
+  if (nx === MZ.C - 2 && ny === MZ.R - 2) mazeWin();
+}
+function openGate(gate) {
+  const lv = LEVELS[Math.min(S.unlocked - 1, LEVELS.length - 1)];
+  const qq = withOptions(lv.gen()[0]);
+  openModal(`<div class="codex-modal">
+    <button class="modal-close" id="gateX" aria-label="关闭">✕</button>
+    <div class="cm-head"><div class="ico">🔒</div><div><div class="tag">迷宫金锁</div><h3>答对才能开门</h3></div></div>
+    <div class="mini-quiz">
+      <div class="mq">${qq.type === 'direct' ? qq.text + ' = ?' : qq.text}</div>
+      <div class="mopts">${qq.options.map(v => `<button data-v="${v}">${v}</button>`).join('')}</div>
+      <div class="mhint" id="mHint"></div>
+    </div>
+    <div class="cm-actions"><button class="btn ghost small" id="gateClose">先绕一绕</button></div>
+  </div>`);
+  speak(qq.spoken);
+  $$('#modalBox .mopts button').forEach(b => {
+    b.onclick = () => {
+      const v = parseInt(b.dataset.v, 10);
+      if (v === qq.ans) {
+        b.classList.add('ok');
+        gate.open = true;
+        sfx('gate'); addCoins(5); addExp(6);
+        $('#mHint').textContent = '🎉 门开啦！+5 金币';
+        playVoice('correct1');
+        setTimeout(() => { modalLock = false; closeModal(); renderMaze(); }, 950);
+      } else {
+        b.classList.add('no'); sfx('wrong');
+        $('#mHint').textContent = '💡 ' + hintFor(qq);
+        playVoice('oops');
+        setTimeout(() => b.classList.remove('no'), 500);
+      }
+    };
+  });
+  $('#gateClose').onclick = () => { sfx('click'); modalLock = false; closeModal(); };
+  $('#gateX').onclick = () => { sfx('click'); modalLock = false; closeModal(); };
+}
+function mazeWin() {
+  MZ.done = true;
+  sfx('win'); confetti(46);
+  addCoins(20); addExp(15);
+  openModalLock(`<div class="result">
+    <div style="font-size:62px">📦</div>
+    <h3>宝藏到手！</h3>
+    <p class="muted" style="margin-top:6px">你穿过迷宫，找到了星际宝箱！</p>
+    <div class="rrow">
+      <div class="rbox"><span>金币</span>+20</div>
+      <div class="rbox"><span>经验</span>+15</div>
+    </div>
+    <div class="cm-actions" style="justify-content:center">
+      <button class="btn primary" id="againMaze">🧩 再闯一个</button>
+      <button class="btn ghost" id="homeMaze">🏠 回首页</button>
+    </div>
+  </div>`);
+  speak('哇，你找到宝藏啦！奖励二十金币！');
+  $('#againMaze').onclick = () => { sfx('click'); modalLock = false; closeModal(); MZ = null; initMaze(); };
+  $('#homeMaze').onclick = () => { sfx('click'); modalLock = false; closeModal(); showView('home'); };
+}
+
+/* ---------------- 初始化 ---------------- */
+function init() {
+  const sf = $('#stars');
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('i');
+    const sz = 1 + Math.random() * 2.2;
+    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${sz}px;height:${sz}px;animation-delay:${Math.random() * 5}s;opacity:${.2 + Math.random() * .7}`;
+    sf.appendChild(s);
+  }
+  initVoice();
+  renderTop();
+  renderHome();
+  checkAch();
+  applyTheme();
+  loadMedia();
+
+  $('#continueBtn').onclick = () => { sfx('click'); startLevel(LEVELS[nextLevelIndex()].id); };
+  $('#heroCodex').onclick = () => { sfx('click'); showView('codex'); };
+  $('#tileCodex').onclick = () => { sfx('click'); showView('codex'); };
+  $('#tileMaze').onclick = () => { sfx('click'); showView('maze'); };
+  $('#tileShop').onclick = () => { sfx('click'); showView('shop'); };
+  $('#tileAch').onclick = () => { sfx('click'); showView('ach'); };
+  $('#homeBtn').onclick = () => { sfx('click'); showView('home'); };
+  $('.brand').onclick = () => { sfx('click'); showView('home'); };
+  $('#quizBack').onclick = () => { sfx('click'); showView('map'); };
+  $('#mazeBack').onclick = () => { sfx('click'); showView('home'); };
+  $('#newMazeBtn').onclick = () => { sfx('click'); MZ = null; initMaze(); };
+  $('#musicBtn').onclick = () => {
+    S.music = !S.music; save(); renderTop();
+    if (S.music) { startMusic(); playVoice('correct1'); } else { stopMusic(); }
+  };
+  $('#styleBtn').onclick = () => { sfx('click'); openStyle(); };
+  $('#mtx9').onclick = () => { sfx('click'); openMatrix(9); };
+  $('#mtx19').onclick = () => { sfx('click'); openMatrix(19); };
+  $('#bgFile').onchange = async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      toast('正在处理图片…');
+      const blob = await compressImage(f);
+      await idbSet('bg', blob);
+      if (customBgUrl) { try { URL.revokeObjectURL(customBgUrl); } catch (er) { } }
+      customBgUrl = URL.createObjectURL(blob);
+      const el2 = document.getElementById('customBg');
+      if (el2) el2.style.backgroundImage = 'url("' + customBgUrl + '")';
+      S.theme = 'custom'; save(); applyTheme();
+      toast('🎉 背景换好啦！'); sfx('coin');
+      openStyle();
+    } catch (err) { toast('这张图读不出来，换一张试试'); }
+    e.target.value = '';
+  };
+  $('#bgmFile').onchange = async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.size > 20 * 1024 * 1024) { toast('音乐太大啦，选 20MB 以内的文件'); e.target.value = ''; return; }
+    try {
+      await idbSet('bgm', { blob: f, name: f.name });
+      if (bgmBlobUrl) { try { URL.revokeObjectURL(bgmBlobUrl); } catch (er) { } }
+      bgmBlobUrl = URL.createObjectURL(f);
+      bgmFileName = f.name;
+      S.bgm = 'upload'; S.music = true; save(); renderTop(); startMusic();
+      toast('🎧 音乐换好啦！'); sfx('coin');
+      openStyle();
+    } catch (err) { toast('这个音乐文件读不出来，换一首试试'); }
+    e.target.value = '';
+  };
+  $('#soundBtn').onclick = () => {
+    S.sound = !S.sound; save(); renderTop();
+    if (S.sound) { sfx('click'); playVoice('correct1'); if (S.music) startMusic(); } else { stopMusic(); }
+  };
+  $('#micBtn').onclick = () => {
+    if (!Q || Q.locked || Q.done) return;
+    startListen(num => {
+      const qq = currentQ();
+      if (!qq) return;
+      const idx = qq.options.indexOf(num);
+      if (idx >= 0) {
+        const btn = $$('#answers .ans')[idx];
+        if (btn) pickAnswer(num, btn);
+      } else {
+        toast('没有 ' + num + ' 这个选项，再听一遍题吧');
+        playVoice('oops');
+      }
+    });
+  };
+  $('#hintBtn').onclick = () => showHint(false);
+  $('#replayBtn').onclick = () => { if (Q) speak(currentQ().spoken); };
+
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => {
+    if ($('#modal').classList.contains('show')) return;
+    if ($('#view-quiz').classList.contains('active') && /^[1-4]$/.test(e.key)) {
+      const btns = $$('#answers .ans');
+      const b = btns[parseInt(e.key, 10) - 1];
+      if (b) { e.preventDefault(); b.click(); }
+      return;
+    }
+    if (!$('#view-maze').classList.contains('active')) return;
+    const map = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+    const d = map[e.key];
+    if (d) { e.preventDefault(); movePlayer(d[0], d[1]); }
+  });
+  $$('#dpad [data-d]').forEach(b => {
+    b.onclick = () => { const d = b.dataset.d.split(','); movePlayer(parseInt(d[0], 10), parseInt(d[1], 10)); };
+  });
+  window.addEventListener('resize', () => { if (MZ && $('#view-maze').classList.contains('active')) positionPlayer(); });
+
+  const unlock = () => { audio(); if (S.music) startMusic(); document.removeEventListener('pointerdown', unlock); };
+  document.addEventListener('pointerdown', unlock);
+
+  setTimeout(() => {
+    if (S.completed.length === 0) speak('嗨，我是豆豆警长！准备好了吗？我们先把九九乘法练熟，再去挑战十九乘十九！');
+    else speak(greet() + '，欢迎回来！豆豆警长等你很久啦！');
+  }, 900);
+}
+init();
+</script>
+</body>
+</html>

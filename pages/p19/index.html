@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审题批注符号卡 · 留痕训练单</title>
+<style>
+  :root{
+    --ink:#2b2418; --ink2:#6b5d45; --line:#d9c9a8; --soft:#fff6e6;
+    --orange:#e8830c; --teal:#0d9488; --green:#16a34a; --red:#ef4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:#f3ecdd; color:var(--ink); padding:24px; line-height:1.6;
+  }
+  .toolbar{max-width:900px;margin:0 0 20px auto;display:flex;gap:12px;align-items:center}
+  .toolbar .tip{color:var(--ink2);font-size:14px}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;
+    background:var(--orange);color:#fff;padding:12px 22px;border-radius:14px}
+  .page{
+    max-width:900px;margin:0 auto 26px;background:#fff;border-radius:22px;
+    box-shadow:0 10px 30px rgba(120,72,20,.15);padding:34px 36px;
+  }
+  h1{font-size:26px;margin-bottom:4px}
+  .sub{color:var(--ink2);font-size:14px;margin-bottom:20px}
+  h2{font-size:19px;margin:22px 0 12px;padding-left:10px;border-left:5px solid var(--orange)}
+
+  /* 符号卡 */
+  .sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sym{display:flex;gap:14px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;align-items:flex-start}
+  .sym .mark{font-size:20px;font-weight:800;color:var(--orange);width:58px;text-align:center;flex:none;white-space:nowrap}
+  .sym b{display:block;font-size:16px;margin-bottom:2px}
+  .sym span{font-size:14px;color:var(--ink2)}
+
+  /* 三问 */
+  .ask{display:flex;gap:14px;flex-wrap:wrap}
+  .ask .q{flex:1;min-width:200px;background:var(--soft);border-radius:16px;padding:16px}
+  .ask .q .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    text-align:center;line-height:26px;font-weight:700;margin-right:8px}
+  .ask .q b{font-size:16px}
+
+  /* 家长话术 */
+  .coach{background:#f0faf4;border:2px dashed var(--green);border-radius:16px;padding:18px}
+  .coach ul{margin-left:20px}
+  .coach li{margin:8px 0;font-size:15px}
+  .coach .bad{color:var(--red)}
+  .coach .good{color:var(--green);font-weight:700}
+
+  /* 训练单 */
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .sheet-head .meta{font-size:14px;color:var(--ink2)}
+  .item{border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+  .item .item-top{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700}
+  .item .item-top .no{color:var(--orange)}
+  .row{margin:10px 0}
+  .row .lab{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:5px}
+  .line{border-bottom:1.5px solid var(--line);min-height:26px}
+  .box{border:1.5px solid var(--line);border-radius:12px;min-height:54px}
+  .chk{display:flex;gap:20px;font-size:14px;color:var(--ink2);margin-top:8px}
+  .chk label{cursor:pointer}
+
+  .note{font-size:13px;color:var(--ink2);margin-top:10px}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .toolbar{display:none}
+    .page{box-shadow:none;border-radius:0;margin:0;max-width:100%;padding:18px 22px;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+    .item{break-inside:avoid}
+  }
+  @page{size:A4;margin:14mm}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="tip">打印建议：A4 纸，第 1 页裁成符号卡贴铅笔盒，第 2 页可多印几份当训练单。</span>
+  <button class="btn" onclick="window.print()">🖨️ 打印 / 保存 PDF</button>
+</div>
+
+<!-- 第 1 页：符号卡 + 三问 + 家长话术 -->
+<section class="page">
+  <h1>审题小暗号 · 提笔就标</h1>
+  <div class="sub">读题时一边读一边标，把脑子里的条件请回到纸上。符号就这一套，每道题都用它。</div>
+
+  <h2>一、六个固定暗号</h2>
+  <div class="sym-grid">
+    <div class="sym"><div class="mark">○</div><div><b>圈一圈</b><span>圈出数字、单位和关键词：一共、还剩、倍、至少、最多、平均……</span></div></div>
+    <div class="sym"><div class="mark">＿＿</div><div><b>画横线</b><span>横线画出最后要求的问题：到底让我们求什么。</span></div></div>
+    <div class="sym"><div class="mark">①②③</div><div><b>编序号</b><span>题目给的条件逐条编号，一条一条看，不漏掉。</span></div></div>
+    <div class="sym"><div class="mark">？</div><div><b>打问号</b><span>没读懂、拿不准的地方打个问号，先问清楚再做。</span></div></div>
+    <div class="sym"><div class="mark">✏️</div><div><b>画简图</b><span>用线段图、箭头、小示意图把数量关系画出来。</span></div></div>
+    <div class="sym"><div class="mark">✓</div><div><b>写题号</b><span>草稿按题号分栏写，复查时能顺着题号找到过程。</span></div></div>
+  </div>
+
+  <h2>二、动笔前先小声说三句（出声思维）</h2>
+  <div class="ask">
+    <div class="q"><span class="n">1</span><b>题目告诉了我什么？</b></div>
+    <div class="q"><span class="n">2</span><b>要我求什么？</b></div>
+    <div class="q"><span class="n">3</span><b>先算什么，再算什么？</b></div>
+  </div>
+  <div class="note">三句说不出来，就先别动笔——说明题意还没弄懂，回到题目再读一遍。</div>
+
+  <h2>三、给家长的加油站（替代表扬和发火）</h2>
+  <div class="coach">
+    <ul>
+      <li>看到干净卷子，先别说 <span class="bad">"你怎么又不看题！"</span>，换成 <span class="good">"我们一起把关键词请出来。"</span></li>
+      <li>表扬要具体到动作：<span class="good">"这道题条件标得很清楚"</span>，比笼统的"真棒"更有效。</li>
+      <li>错题先分两类：<b>没读懂 / 漏条件</b> → 回去补批注；<b>算错</b> → 再练计算。两类分开改。</li>
+      <li>不追求卷面好看，先做到"题目上有标记"。画错没关系，留痕比整洁重要。</li>
+      <li>平时作业就练：每题至少做到"圈关键词 + 横线画问题"，练熟了考试才会自动做。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 第 2 页：留痕训练单 -->
+<section class="page">
+  <div class="sheet-head">
+    <h1 style="font-size:22px">分步留痕训练单</h1>
+    <div class="meta">姓名 ______　日期 ______　第 ______ 页</div>
+  </div>
+  <div class="sub">每道题先在纸上留痕，再列式。写完对照复查：条件都用上了吗？</div>
+
+  <div class="item">
+    <div class="item-top"><span class="no">第 1 题</span><span>题号：______</span></div>
+    <div class="row"><div class="lab">已知条件（编号写下来）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">圈出的关键词</div><div class="line"></div></div>
+    <div class="row"><div class="lab">要求的问题</div><div class="line"></div></div>
+    <div class="row"><div class="lab">我的思路（先……再……）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">列式 / 答案</div><div class="line"></div></div>
+    <div class="chk"><label><input type="checkbox"> 条件都用到了</label><label><input type="checkbox"> 单位写对了</label><label><input type="checkbox"> 答案回头看了问题</label></div>
+  </div>
+
+  <div class="item">
+    <div class="item-top"><span class="no">第 2 题</span><span>题号：______</span></div>
+    <div class="row"><div class="lab">已知条件（编号写下来）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">圈出的关键词</div><div class="line"></div></div>
+    <div class="row"><div class="lab">要求的问题</div><div class="line"></div></div>
+    <div class="row"><div class="lab">我的思路（先……再……）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">列式 / 答案</div><div class="line"></div></div>
+    <div class="chk"><label><input type="checkbox"> 条件都用到了</label><label><input type="checkbox"> 单位写对了</label><label><input type="checkbox"> 答案回头看了问题</label></div>
+  </div>
+
+  <div class="item">
+    <div class="item-top"><span class="no">第 3 题</span><span>题号：______</span></div>
+    <div class="row"><div class="lab">已知条件（编号写下来）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">圈出的关键词</div><div class="line"></div></div>
+    <div class="row"><div class="lab">要求的问题</div><div class="line"></div></div>
+    <div class="row"><div class="lab">我的思路（先……再……）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">列式 / 答案</div><div class="line"></div></div>
+    <div class="chk"><label><input type="checkbox"> 条件都用到了</label><label><input type="checkbox"> 单位写对了</label><label><input type="checkbox"> 答案回头看了问题</label></div>
+  </div>
+
+  <div class="item">
+    <div class="item-top"><span class="no">第 4 题</span><span>题号：______</span></div>
+    <div class="row"><div class="lab">已知条件（编号写下来）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">圈出的关键词</div><div class="line"></div></div>
+    <div class="row"><div class="lab">要求的问题</div><div class="line"></div></div>
+    <div class="row"><div class="lab">我的思路（先……再……）</div><div class="box"></div></div>
+    <div class="row"><div class="lab">列式 / 答案</div><div class="line"></div></div>
+    <div class="chk"><label><input type="checkbox"> 条件都用到了</label><label><input type="checkbox"> 单位写对了</label><label><input type="checkbox"> 答案回头看了问题</label></div>
+  </div>
+
+  <div class="note">使用方法：平时作业或闯关游戏里的题，抄到对应栏目里；坚持两周，"提笔就标"会慢慢变成习惯。</div>
+</section>
+
+</body>
+</html>

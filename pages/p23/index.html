@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单词拳皇 Word Fighter</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 0%, #1b2350 0%, #0b0e1a 60%, #05060b 100%);
+    color: #e8ecff; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 720px; padding: 40px 36px; border-radius: 20px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(120,150,255,.25);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(6px); text-align: center;
+  }
+  h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: 2px;
+       background: linear-gradient(90deg,#7fb0ff,#c68cff,#ffcf6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #8f9cc4; font-size: 14px; margin-bottom: 30px; }
+  .btn {
+    display: inline-block; padding: 16px 44px; border-radius: 12px; text-decoration: none;
+    font-size: 19px; font-weight: 700; color: #0a1020; letter-spacing: 1px;
+    background: linear-gradient(135deg,#ffd76b,#ff9a3c); box-shadow: 0 10px 24px rgba(255,160,60,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255,160,60,.5); }
+  .tips { margin-top: 28px; text-align: left; font-size: 13.5px; line-height: 1.9; color: #9aa6cc;
+          border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; }
+  .tips b { color: #cfd8ff; }
+  code { background: rgba(120,150,255,.14); padding: 2px 7px; border-radius: 5px; color: #bcd0ff; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>单 词 拳 皇</h1>
+    <div class="sub">WORD FIGHTER · 双人答题格斗 · 局域网版</div>
+    <a class="btn" href="单词拳皇.html">进入游戏 ▶</a>
+    <div class="tips">
+      <b>玩法</b>：答对出招 15 点伤害，答错被反击掉 8 点血；能量攒满 3 格放必杀 30 点。<br>
+      <b>模式</b>：单人闯关（VS AI）/ 双人同屏抢答，7 种题型，35 关教材编排。<br>
+      <b>局域网</b>：同一 WiFi 下的手机、平板、其他电脑，浏览器输入本机地址即可游玩。<br>
+      <b>离线</b>：游戏本身不联网也能玩；在线排行榜在断网时自动退化成本机榜。
+    </div>
+  </div>
+</body>
+</html>

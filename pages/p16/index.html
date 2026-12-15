@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线和角 · 角角侠藏宝旅程</title>
+<style>
+  :root{
+    --bg:#fff7e8; --card:#ffffff; --ink:#3a2b1a; --ink2:#7a6750;
+    --orange:#f97316; --orange-soft:#ffedd5; --green:#16a34a; --green-soft:#dcfce7;
+    --teal:#0d9488; --teal-soft:#ccfbf1; --red:#ef4444; --red-soft:#fee2e2;
+    --yellow:#facc15; --line:#f0e2cc; --shadow:0 10px 26px rgba(120,72,20,.13);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, #ffe9c7 0, transparent 32%),
+      radial-gradient(circle at 88% 20%, #d8f3ee 0, transparent 30%),
+      linear-gradient(160deg,#fff7e8 0%,#ffeef0 100%);
+    color:var(--ink); min-height:100vh; padding-bottom:60px;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* 顶栏 */
+  header.top{background:var(--card);box-shadow:var(--shadow);border-radius:0 0 28px 28px;padding:18px 0;margin-bottom:24px}
+  .top-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--orange),var(--yellow));
+    display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;box-shadow:var(--shadow)}
+  .title-block h1{font-size:24px;letter-spacing:1px}
+  .title-block p{color:var(--ink2);font-size:14px;margin-top:2px}
+  .top-stats{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .stat{background:var(--bg);border-radius:16px;padding:8px 14px;text-align:center}
+  .stat b{font-size:20px;color:var(--orange)}
+  .stat span{display:block;font-size:12px;color:var(--ink2)}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-size:15px;border-radius:14px;padding:10px 16px;
+    background:var(--orange-soft);color:var(--orange);font-weight:700;transition:.15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:var(--bg);color:var(--ink2)}
+  .progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--yellow),var(--green));width:0;transition:.3s}
+
+  /* 地图 */
+  .map-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;position:relative}
+  .map-tip{color:var(--ink2);font-size:14px;margin-bottom:10px}
+  #mapSvg{width:100%;height:auto;display:block}
+  .node{cursor:pointer}
+  .node circle.bg{fill:var(--bg);stroke:var(--line);stroke-width:3}
+  .node.locked circle.bg{fill:#f3ece0;stroke:#e7dcc8}
+  .node.locked .n-label{fill:var(--ink2)}
+  .node.doing circle.bg{fill:var(--orange-soft);stroke:var(--orange)}
+  .node.done circle.bg{fill:var(--green-soft);stroke:var(--green)}
+  .node .n-label{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+  .node .n-sub{font-size:11px;fill:var(--ink2);text-anchor:middle}
+  .node .gem{font-size:16px;text-anchor:middle}
+  .node.locked .lock{fill:var(--ink2)}
+
+  /* 闯关页布局 */
+  .quiz-wrap{display:grid;grid-template-columns:280px 1fr;gap:20px}
+  @media(max-width:880px){.quiz-wrap{grid-template-columns:1fr}}
+  .guide{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;position:sticky;top:20px}
+  .guide .avatar{width:74px;height:74px;border-radius:50%;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 12px}
+  .guide .bubble{background:var(--bg);border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.65;position:relative}
+  .guide .bubble:before{content:"";position:absolute;top:-8px;left:34px;border:8px solid transparent;border-bottom-color:var(--bg)}
+  .guide .steps{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .guide .gstep{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);padding:7px 10px;border-radius:12px}
+  .guide .gstep .n{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .guide .gstep.active{background:var(--orange-soft);color:var(--orange)}
+  .guide .gstep.active .n{background:var(--orange);color:#fff}
+  .guide .gstep.done{background:var(--green-soft);color:var(--green)}
+  .guide .gstep.done .n{background:var(--green);color:#fff}
+
+  .task{display:flex;flex-direction:column;gap:18px}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .stem-card{border-left:6px solid var(--orange)}
+  .stem-card .qtype{font-size:13px;color:var(--orange);font-weight:700;margin-bottom:8px}
+  .stem-text{font-size:20px;line-height:1.7}
+  .read-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .hint-line{color:var(--ink2);font-size:14px;margin-top:10px}
+
+  .step-title{font-size:18px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .step-title .badge{font-size:12px;background:var(--teal);color:#fff;border-radius:99px;padding:3px 10px;font-weight:600}
+  .step-desc{color:var(--ink2);font-size:14px;margin-bottom:16px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 16px;font-size:16px;cursor:pointer;transition:.15s;color:var(--ink);font-family:inherit}
+  .chip:hover{border-color:var(--orange)}
+  .chip.picked{border-color:var(--orange);background:var(--orange-soft);color:var(--orange);font-weight:700}
+
+  .cond-list{display:flex;flex-direction:column;gap:12px}
+  .cond{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+  .cond:hover{border-color:var(--orange)}
+  .cond.picked{border-color:var(--orange);background:var(--orange-soft)}
+  .cond .box{width:22px;height:22px;border-radius:8px;border:2px solid var(--line);background:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+  .cond.picked .box{background:var(--orange);border-color:var(--orange)}
+  .cond span.txt{font-size:16px;line-height:1.5}
+
+  textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:16px;padding:14px;font-size:16px;font-family:inherit;line-height:1.6;resize:vertical;color:var(--ink)}
+  textarea:focus{outline:none;border-color:var(--orange)}
+  .talk-tools{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .btn.recording{background:var(--red-soft);color:var(--red);animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+
+  .answer-area{border:2px dashed var(--teal);background:var(--teal-soft);border-radius:var(--radius);padding:22px}
+  .answer-area.locked{opacity:.55}
+  .blank-row{margin-bottom:16px}
+  .blank-row .lab{font-size:15px;margin-bottom:8px;color:var(--ink2)}
+  .options{display:flex;flex-wrap:wrap;gap:12px}
+  .option{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 18px;font-size:16px;cursor:pointer;transition:.15s}
+  .option:hover{border-color:var(--orange)}
+  .option.sel{border-color:var(--orange);background:var(--orange-soft);color:var(--orange);font-weight:700}
+  .option.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .option.bad{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+
+  .feedback{margin-top:16px;border-radius:16px;padding:16px;font-size:15px;line-height:1.6}
+  .feedback.good{background:var(--green-soft);color:var(--green)}
+  .feedback.bad{background:var(--red-soft);color:var(--red)}
+  .feedback .expl{margin-top:6px;color:var(--ink2)}
+
+  .nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+  .big-btn{font-size:17px;padding:13px 26px;border-radius:18px;border:none;cursor:pointer;font-weight:700;font-family:inherit}
+  .big-btn.primary{background:var(--orange);color:#fff}
+  .big-btn.primary:disabled{background:var(--line);color:var(--ink2);cursor:not-allowed}
+  .big-btn.secondary{background:var(--bg);color:var(--ink2)}
+  .big-btn.ghost{background:var(--line);color:var(--ink2)}
+
+  /* 痕迹本 */
+  .trace-table{width:100%;border-collapse:separate;border-spacing:0 12px}
+  .trace-table th{font-size:13px;color:var(--ink2);text-align:left;padding:0 12px}
+  .trace-table td{background:var(--card);padding:14px 12px;font-size:14px;line-height:1.55;vertical-align:top}
+  .trace-table tr td:first-child{border-radius:14px 0 0 14px;font-weight:700}
+  .trace-table tr td:last-child{border-radius:0 14px 14px 0}
+  .paper-list{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:26px}
+  .paper-list li{margin:8px 0 8px 20px;line-height:1.6;color:var(--ink2)}
+
+  /* 小狐狸动画 */
+  .guide .avatar{position:relative;overflow:hidden}
+  .avatar .fox{display:inline-block;animation:foxIdle 3s ease-in-out infinite}
+  .avatar.talk .fox{animation:foxTalk 1.1s ease-in-out infinite}
+  .avatar.cheer .fox{animation:foxCheer .6s ease-in-out infinite}
+  .fox-tag{position:absolute;right:10px;top:8px;font-size:16px}
+  @keyframes foxIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+  @keyframes foxTalk{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-8px) rotate(7deg)}}
+  @keyframes foxCheer{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-13px) rotate(9deg)}}
+
+  /* 通关宝藏惊喜 */
+  .overlay{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .overlay-box{position:relative;background:var(--card);border-radius:28px;padding:40px 34px;max-width:460px;width:100%;text-align:center;box-shadow:var(--shadow);overflow:hidden}
+  .treasure{font-size:74px;display:inline-block;animation:treasurePop .8s ease}
+  @keyframes treasurePop{0%{transform:scale(.3) rotate(-12deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+  .overlay-box h2{font-size:26px;margin:12px 0 6px}
+  .overlay-box .sub{color:var(--ink2);font-size:15px}
+  .gem-count{font-size:20px;font-weight:700;color:var(--orange);margin:12px 0 18px}
+  .confetti{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;animation:confettiFall linear infinite}
+  @keyframes confettiFall{to{transform:translateY(520px) rotate(720deg)}}
+  .overlay-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:16px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-inner">
+      <div class="logo">🗺️</div>
+      <div class="title-block">
+        <h1>线和角 · 角角侠藏宝旅程</h1>
+        <p>跟着角角侠一关一关走：读题 → 圈线索 → 找条件 → 明题意 → 讲思路</p>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><b id="gemTotal">0</b><span>宝石</span></div>
+        <div class="stat"><b id="doneTotal">0/14</b><span>已通关</span></div>
+        <button class="btn ghost" id="btnTrace">📒 我的痕迹</button>
+        <button class="btn ghost" id="btnSound">🔊 音效 开</button>
+        <button class="btn" id="btnReset">↺ 清空进度</button>
+      </div>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="homeView"></section>
+  <section id="quizView" class="hidden"></section>
+  <section id="traceView" class="hidden"></section>
+
+  <section class="paper-list">
+    <h2 style="font-size:18px;margin-bottom:6px">✏️ 这些题需要看图 / 动手画，请在卷子上完成</h2>
+    <ul>
+      <li>填空第 2、7、8、10 题：辨认哪些是角、七巧板上角的比较、数直线/射线/线段、数直角锐角钝角。</li>
+      <li>选择第 1、5、6 题：看图选线段、数一共有几个角、判断对折打开时夹角的变化。</li>
+      <li>判断第 1 题：看半圆环图形判断有几条线段。</li>
+      <li>第四大题「动手操作」：画指定长的线段并用圆规截取；给角标注记号；添线段增加锐角/直角；以 A、B、C 为顶点画三种角；数线段射线直线；画钉子固定木条。</li>
+      <li>解决问题第 1、2、4、5 题：活动角的边移动方向；6 个点间画线段；长方体被遮住的直角个数；比较两个滑梯哪个更安全。</li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="overlay hidden" id="celebrateOverlay"></div>
+
+<script>
+/* ============ 题库（B 卷可靠题） ============ */
+const QUIZ = [
+  {
+    id:"b1", group:"藏宝线索 · 填空", type:"blank",
+    stem:"过一点可以画出（　）条直线，过两点可以画出（　）条直线。",
+    blanks:[
+      {label:"经过一个点", options:["无数","1","2"], ans:0},
+      {label:"经过两个点", options:["无数","1","2"], ans:1}
+    ],
+    keywords:[{w:"一点",ok:true},{w:"两点",ok:true},{w:"直线",ok:true},{w:"无数",ok:true}],
+    conditions:[{t:"经过一个点",ok:true},{t:"经过两个点",ok:true}],
+    intents:[{t:"体会过一点、过两点分别能画多少条直线",ok:true},{t:"量出一条线段多长",ok:false}],
+    talkHint:"过一个点，朝各个方向都能画直线，有无数条；过两个点，方向被两点定住，只能画一条。",
+    explain:"过一点画无数条直线；过两点只能画一条直线（两点确定一条直线）。"
+  },
+  {
+    id:"b3", group:"藏宝线索 · 填空", type:"blank",
+    stem:"红领巾上有（　）个角，其中（　）个是锐角，（　）个是钝角。",
+    blanks:[
+      {label:"角的总数", options:["3","2","1"], ans:0},
+      {label:"锐角个数", options:["2","1","3"], ans:0},
+      {label:"钝角个数", options:["1","2","0"], ans:0}
+    ],
+    keywords:[{w:"红领巾",ok:true},{w:"锐角",ok:true},{w:"钝角",ok:true}],
+    conditions:[{t:"红领巾是三角形的旗子",ok:true}],
+    intents:[{t:"数红领巾上的角，并分清锐角和钝角",ok:true},{t:"比较两条线段长短",ok:false}],
+    talkHint:"红领巾是三角形，有 3 个角；其中 2 个比较小，是锐角；1 个比较大，是钝角。",
+    explain:"红领巾有 3 个角：2 个锐角，1 个钝角。"
+  },
+  {
+    id:"b4", group:"藏宝线索 · 填空", type:"blank",
+    stem:"由同一把三角尺的两个锐角拼在一起，组成的角是（　）角。",
+    blanks:[{label:"拼成的角", options:["直","锐","钝"], ans:0}],
+    keywords:[{w:"三角尺",ok:true},{w:"两个锐角",ok:true},{w:"拼在一起",ok:true}],
+    conditions:[{t:"用的是同一把三角尺",ok:true},{t:"把两个锐角拼在一起",ok:true}],
+    intents:[{t:"判断三角尺两个锐角拼成什么角",ok:true},{t:"数线段条数",ok:false}],
+    talkHint:"一把三角尺上的两个锐角相加正好是 90°，拼在一起是直角。",
+    explain:"同一把三角尺的两个锐角之和是 90°，拼成直角。"
+  },
+  {
+    id:"b5", group:"藏宝线索 · 填空", type:"blank",
+    stem:"9 时整，钟面上的分针和时针所形成的角是（　）角。",
+    blanks:[{label:"钟面上的角", options:["直","锐","钝"], ans:0}],
+    keywords:[{w:"9 时整",ok:true},{w:"分针",ok:true},{w:"时针",ok:true},{w:"夹角",ok:true}],
+    conditions:[{t:"时间是 9 时整",ok:true}],
+    intents:[{t:"判断 9 时整两针形成什么角",ok:true},{t:"比较两条线长短",ok:false}],
+    talkHint:"9 时整，时针指着 9，分针指着 12，两针之间正好是 90°，是直角。",
+    explain:"9 时整，时针与分针夹角 90°，是直角。"
+  },
+  {
+    id:"b6", group:"藏宝线索 · 填空", type:"blank",
+    stem:"把一张长方形纸先上下对折，再左右对折，（　）折出直角。（填“能”或“不能”）",
+    blanks:[{label:"能不能折出直角", options:["能","不能"], ans:0}],
+    keywords:[{w:"对折",ok:true},{w:"长方形纸",ok:true},{w:"直角",ok:true}],
+    conditions:[{t:"先上下对折",ok:true},{t:"再左右对折",ok:true}],
+    intents:[{t:"判断对折后能不能折出直角",ok:true},{t:"量角的大小",ok:false}],
+    talkHint:"长方形纸对折两次，折痕互相垂直，能折出直角。",
+    explain:"对折后两条折痕互相垂直，能折出直角。"
+  },
+  {
+    id:"b9", group:"藏宝线索 · 填空", type:"blank",
+    stem:"宇宙中的天体发出的信号可以近似地看成（　）。（填“线段”“射线”或“直线”）",
+    blanks:[{label:"信号近似看成", options:["射线","线段","直线"], ans:0}],
+    keywords:[{w:"天体发出",ok:true},{w:"信号",ok:true},{w:"一端传出",ok:true}],
+    conditions:[{t:"信号从天体发出向外传播",ok:true}],
+    intents:[{t:"把天体信号对应成射线",ok:true},{t:"比较两个角",ok:false}],
+    talkHint:"信号从天体这一点发出，向一端传播，近似看成射线。",
+    explain:"从一点向一端传出，近似看成射线。"
+  },
+  {
+    id:"c2", group:"智慧选择", type:"choice",
+    stem:"下列说法中，错误的是（　）。",
+    options:["两个锐角合在一起一定比直角大","一条线段长 6 厘米","角的两条边张开得越大，角就越大","用放大镜看一个角，角的大小不变"], ans:0,
+    keywords:[{w:"错误的是",ok:true},{w:"两个锐角",ok:true},{w:"一定",ok:true}],
+    conditions:[{t:"判断哪句说法不对",ok:true}],
+    intents:[{t:"找出错误的角概念说法",ok:true},{t:"数线段条数",ok:false}],
+    talkHint:"两个锐角合起来不一定比直角大，比如 30°+30°=60° 还是锐角，所以这句是错的。",
+    explain:"两个锐角之和不一定大于直角，说法①错误。"
+  },
+  {
+    id:"c3", group:"智慧选择", type:"choice",
+    stem:"一个钝角不能分成（　）。",
+    options:["2 个直角","2 个锐角","1 个锐角和 1 个直角","1 个锐角和 1 个钝角"], ans:0,
+    keywords:[{w:"钝角",ok:true},{w:"不能分成",ok:true}],
+    conditions:[{t:"说的是一个钝角",ok:true}],
+    intents:[{t:"判断钝角不能拆成哪一组角",ok:true},{t:"比较线段长短",ok:false}],
+    talkHint:"钝角比 180° 小，两个直角合起来正好 180°，所以钝角不能分成两个直角。",
+    explain:"钝角小于 180°，不能分成两个直角（和为 180°）。"
+  },
+  {
+    id:"c4", group:"智慧选择", type:"choice",
+    stem:"一个三角尺上有（　）个钝角。",
+    options:["0","1","2"], ans:0,
+    keywords:[{w:"三角尺",ok:true},{w:"钝角",ok:true},{w:"个数",ok:true}],
+    conditions:[{t:"看的是一把三角尺",ok:true}],
+    intents:[{t:"数三角尺上钝角的个数",ok:true},{t:"数线段条数",ok:false}],
+    talkHint:"三角尺上只有直角和锐角，没有钝角，所以是 0 个。",
+    explain:"三角尺上没有钝角，个数为 0。"
+  },
+  {
+    id:"j2", group:"火眼金睛 · 判断", type:"judge",
+    stem:"张明测量出一条长度是 10 厘米的直线。", ans:false,
+    keywords:[{w:"直线",ok:true},{w:"长 10 厘米",ok:true}],
+    conditions:[{t:"说的是一条直线",ok:true},{t:"给了长度 10 厘米",ok:true}],
+    intents:[{t:"判断直线能不能量出长度",ok:true},{t:"判断线段多长",ok:false}],
+    talkHint:"直线两端无限延伸，量不出长度，不能说一条直线长 10 厘米。",
+    explain:"直线无限长、不可度量，说法错误。"
+  },
+  {
+    id:"j3", group:"火眼金睛 · 判断", type:"judge",
+    stem:"数学书封面的直角比三角尺上的直角大。", ans:false,
+    keywords:[{w:"直角",ok:true},{w:"比……大",ok:true}],
+    conditions:[{t:"比较两个直角",ok:true}],
+    intents:[{t:"判断所有直角是否一样大",ok:true},{t:"比较锐角和钝角",ok:false}],
+    talkHint:"不管在哪里，直角都是 90°，所有直角一样大。",
+    explain:"所有直角都相等，说法错误。"
+  },
+  {
+    id:"j4", group:"火眼金睛 · 判断", type:"judge",
+    stem:"所有的直角都相等，所有的钝角也都相等。", ans:false,
+    keywords:[{w:"直角相等",ok:true},{w:"钝角也相等",ok:true}],
+    conditions:[{t:"说直角都相等",ok:true},{t:"说钝角都相等",ok:true}],
+    intents:[{t:"判断钝角是不是都一样大",ok:true},{t:"比较线段长短",ok:false}],
+    talkHint:"直角都相等；但钝角有大有小，只要比 90° 大、比 180° 小都是钝角，并不相等。",
+    explain:"钝角大小不一，并非都相等，说法错误。"
+  },
+  {
+    id:"j5", group:"火眼金睛 · 判断", type:"judge",
+    stem:"有一个点和两条射线组成的图形叫作角。", ans:false,
+    keywords:[{w:"一个点",ok:true},{w:"两条射线",ok:true},{w:"公共端点",ok:true}],
+    conditions:[{t:"说由一个点和两条射线组成",ok:true}],
+    intents:[{t:"判断角的组成说法是否正确",ok:true},{t:"数角的个数",ok:false}],
+    talkHint:"角是从同一个点引出的两条射线组成的，两条射线要有公共端点；只说一个点和两条射线，说法不完整。",
+    explain:"角由公共端点的两条射线组成，原说法不严谨，错误。"
+  },
+  {
+    id:"s3", group:"冒险说理", type:"essay",
+    stem:"小蜗牛要回家，走下面四条路中的哪一条最近？哪一条最远？为什么？",
+    conclusion:["直的那条路最近（两点之间线段最短）","绕弯最多的路最近","四条路一样近"], ans:0,
+    reasonPlaceholder:"我认为 ____ 路最近，因为……",
+    keywords:[{w:"最近",ok:true},{w:"四条路",ok:true},{w:"直路",ok:true}],
+    conditions:[{t:"蜗牛从起点回到家",ok:true},{t:"有四条不同的路",ok:true}],
+    intents:[{t:"用“两点之间线段最短”说明哪条路最近",ok:true},{t:"比较两个角大小",ok:false}],
+    talkHint:"起点和家可以看成两个点，连接两点的直路（线段）最近；绕弯越多的路越远。",
+    explain:"两点之间线段最短，直线路程最近，绕行路线更远。"
+  }
+];
+
+/* ============ 状态与本地保存 ============ */
+const KEY = "math_line_angle_b_v2";
+let soundOn = true;
+let state = load();
+let currentId = null;
+let currentStep = 0; // 0指读 1关键词 2已知 3题意 4讲题 5作答
+
+function blankRec(){ return { read:false, kw:[], cond:[], intent:null, talk:"", answer:null, correct:null, done:false, stars:0 }; }
+function load(){
+  try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&o.rec) return o; } }catch(e){}
+  return { rec:{} };
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function rec(id){ if(!state.rec[id]) state.rec[id]=blankRec(); return state.rec[id]; }
+
+/* ============ 音效（合成，离线可用） ============ */
+let actx=null;
+function tone(freq,dur,type,gain,when=0){
+  if(!soundOn) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(gain||0.15,actx.currentTime+when);
+    g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+when+dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(actx.currentTime+when); o.stop(actx.currentTime+when+dur);
+  }catch(e){}
+}
+const sfx={
+  click(){ tone(600,.08,"sine",.12); },
+  pick(){ tone(760,.09,"sine",.14); },
+  right(){ tone(660,.12,"sine",.16); tone(880,.18,"sine",.16,.1); },
+  wrong(){ tone(220,.18,"sawtooth",.10); },
+  gem(){ tone(523,.12,"triangle",.16); tone(659,.12,"triangle",.16,.1); tone(784,.22,"triangle",.16,.2); },
+  finish(){ [523,659,784,1047].forEach((f,i)=>tone(f,.16,"triangle",.16,i*.12)); }
+};
+
+/* ============ 朗读 ============ */
+function cleanForSpeak(t){
+  return String(t)
+    .replace(/[（(][\s　]*[）)]/g,"，")   // 空括号 → 自然停顿，不念“括号”
+    .replace(/[（）()]/g,"，")
+    .replace(/[，,]{2,}/g,"，")
+    .trim();
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读"); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(cleanForSpeak(text)); u.lang="zh-CN"; u.rate=.92; u.pitch=1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============ 语音输入（讲题转文字） ============ */
+let recog=null, recognizing=false;
+function toggleRecog(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast("当前浏览器不支持语音输入，可以请家长帮忙打字"); return; }
+  if(recognizing){ recog.stop(); return; }
+  try{
+    if(!recog) recog=new SR();
+    recog.lang="zh-CN"; recog.interimResults=false; recog.continuous=false;
+    recog.onresult=e=>{
+      const text=e.results[0][0].transcript;
+      const ta=$("talkInput"); if(!ta) return;
+      const base=ta.value.trim();
+      ta.value=base?base+"，"+text:text;
+      rec(currentId).talk=ta.value; save(); renderNav();
+    };
+    recog.onend=()=>{ recognizing=false; renderRecogBtn(); };
+    recog.onerror=()=>{ recognizing=false; renderRecogBtn(); toast("没听清，请再点一次试试"); };
+    recognizing=true; renderRecogBtn();
+    recog.start();
+  }catch(e){ toast("语音输入启动失败"); }
+}
+function renderRecogBtn(){
+  const b=$("recogBtn"); if(!b) return;
+  if(recognizing){ b.textContent="⏹ 停止说话"; b.classList.add("recording"); }
+  else{ b.textContent="🎤 语音说思路"; b.classList.remove("recording"); }
+}
+
+/* ============ 工具 ============ */
+const $=id=>document.getElementById(id);
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1600); }
+/* ---- 正向表扬池：每一步都给鼓励，避免孩子畏难 ---- */
+const STEP_PRAISE=["太棒了！这一步完成得很漂亮！","你真会动脑筋，继续保持！","做得好，离宝石又近一步！","真厉害，线索找得很准！","加油，你越来越会审题了！","说得真好，思路很清楚！","好样的，一步一步来！"];
+const GOOD_PRAISE=["🎉 答对啦，收下一枚宝石！","🌟 真聪明，完全正确！","👏 太棒了，思路很清楚！","🏅 漂亮，又拿下一枚宝石！","💪 好样的，审题到位！","🎯 全对，你越来越棒了！"];
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function praise(){ toast(pick(STEP_PRAISE)); }
+function byId(id){ return QUIZ.find(q=>q.id===id); }
+function typeName(q){ return {blank:"填空",choice:"选择",judge:"判断",essay:"说理"}[q.type]; }
+
+/* ============ 地图首页 ============ */
+function isUnlocked(i){
+  if(i===0) return true;
+  return rec(QUIZ[i-1].id).done;
+}
+function renderHome(){
+  const home=$("homeView"); home.classList.remove("hidden");
+  $("quizView").classList.add("hidden"); $("traceView").classList.add("hidden");
+
+  const n=QUIZ.length, cols=4, rows=Math.ceil(n/cols);
+  const W=1000, H=rows*150+40, x0=120, dx=250, y0=90, dy=140;
+  const pos=[];
+  for(let i=0;i<n;i++){
+    const r=Math.floor(i/cols), c=i%cols;
+    const cc = r%2===0 ? c : cols-1-c;
+    pos.push({x:x0+cc*dx, y:y0+r*dy});
+  }
+  let path="M "+pos.map(p=>`${p.x} ${p.y}`).join(" L ");
+
+  let nodes="";
+  QUIZ.forEach((q,i)=>{
+    const r=rec(q.id), p=pos[i];
+    let cls="locked";
+    if(r.done) cls="done"; else if(isUnlocked(i)) cls="doing";
+    const gem = r.done ? `<text class="gem" x="${p.x}" y="${p.y-34}">🏅</text>` : "";
+    const lock = cls==="locked" ? `<text class="lock" x="${p.x}" y="${p.y+5}" font-size="14">🔒</text>` : "";
+    nodes+=`<g class="node ${cls}" onclick="nodeClick(${i})">
+      <circle class="bg" cx="${p.x}" cy="${p.y}" r="34"></circle>
+      <text class="n-label" x="${p.x}" y="${p.y+5}">${i+1}</text>
+      <text class="n-sub" x="${p.x}" y="${p.y+52}">${typeName(q)}</text>
+      ${gem}${lock}
+    </g>`;
+  });
+
+  const badge=allDone()
+    ?`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <div style="font-weight:700;color:var(--green)">🏆 你已集齐全部宝石，宝藏等你来开！</div>
+        <button class="big-btn primary" onclick="showCelebrate()">🎁 查看我的宝藏</button>
+      </div>`
+    :"";
+  home.innerHTML=`<div class="map-card">
+    ${badge}
+    <div class="map-tip">跟着地图往前走，点亮一个关卡就能拿下一枚宝石；前面的关卡通关后，下一关才会打开。</div>
+    <svg id="mapSvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <path d="${path}" fill="none" stroke="#f0e2cc" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 18"/>
+      ${nodes}
+    </svg>
+  </div>`;
+  refreshStats();
+  if(allDone() && !celebrateShown) setTimeout(showCelebrate,600);
+}
+function nodeClick(i){
+  if(!isUnlocked(i)){ toast("先走完前面的关卡，才能打开这一关"); sfx.wrong(); return; }
+  openQuiz(QUIZ[i].id);
+}
+
+function refreshStats(){
+  let gems=0,done=0;
+  QUIZ.forEach(q=>{ const r=rec(q.id); gems+=r.stars; if(r.done) done++; });
+  $("gemTotal").textContent=gems;
+  $("doneTotal").textContent=done+"/"+QUIZ.length;
+  $("progBar").style.width=(done/QUIZ.length*100)+"%";
+}
+
+/* ============ 闯关页 ============ */
+const STEPS=[
+  {name:"指读", icon:"👆", talk:"先把题目大声读一遍，不认识的字跟着喇叭读，手指跟着字走。"},
+  {name:"圈关键词", icon:"⭕", talk:"圈出题目里最关键的词，这些就是藏宝线索，别漏掉。"},
+  {name:"找已知条件", icon:"🔎", talk:"找一找：题目已经告诉我们哪些条件？把它们挑出来。"},
+  {name:"理解题意", icon:"💡", talk:"想一想，这一关到底要我们解决什么？选一句最符合的话。"},
+  {name:"讲题", icon:"🗣️", talk:"把你的思路讲出来，像小老师一样说给角角侠听，再记下来。"},
+  {name:"作答", icon:"✍️", talk:"审题完成，选出你的答案吧！"}
+];
+function openQuiz(id){
+  currentId=id; const r=rec(id);
+  currentStep = r.done?5:(r.talk?4:r.intent!=null?3:r.cond.length?2:r.kw.length?1:r.read?1:0);
+  if(currentStep===0 && r.read) currentStep=1;
+  $("homeView").classList.add("hidden"); $("traceView").classList.add("hidden");
+  $("quizView").classList.remove("hidden");
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const q=byId(currentId), r=rec(currentId), view=$("quizView");
+  let foxCls="", foxTag="";
+  if(currentStep===4){ foxCls="talk"; foxTag="🗣️"; }
+  else if(currentStep===5 && r.done && r.correct){ foxCls="cheer"; foxTag="🎉"; }
+  let gsteps="";
+  STEPS.forEach((s,i)=>{
+    const cls=i<currentStep?"done":i===currentStep?"active":"";
+    gsteps+=`<div class="gstep ${cls}"><span class="n">${i<currentStep?"✓":i+1}</span>${s.icon} ${s.name}</div>`;
+  });
+  view.innerHTML=`<div class="quiz-wrap">
+    <aside class="guide">
+      <div class="avatar ${foxCls}"><span class="fox">🦊</span><span class="fox-tag">${foxTag}</span></div>
+      <div class="bubble">${STEPS[currentStep].talk}</div>
+      <div class="steps">${gsteps}</div>
+    </aside>
+    <div class="task">
+      <div class="panel stem-card">
+        <div class="qtype">第 ${QUIZ.indexOf(q)+1} 关 · ${q.group}</div>
+        <div class="stem-text">${q.stem}</div>
+        <div class="read-row">
+          <button class="btn speak-btn" onclick="speakQuiz()">🔊 听我读题</button>
+          <span class="hint-line">跟着声音，用手指逐字指着题目读一遍。</span>
+        </div>
+      </div>
+      <div id="stepPanel"></div>
+      <div id="answerPanel"></div>
+      <div class="nav-row" id="navRow"></div>
+    </div>
+  </div>`;
+  renderStepPanel(); renderAnswer(); renderNav();
+}
+function speakQuiz(){ speak(byId(currentId).stem); }
+
+function renderStepPanel(){
+  const q=byId(currentId), r=rec(currentId), panel=$("stepPanel");
+  if(currentStep===5){ panel.classList.add("hidden"); return; }
+  panel.classList.remove("hidden");
+
+  if(currentStep===0){
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 1 步</span>👆 指读题目</div>
+      <div class="step-desc">点喇叭听一遍，再自己小声读一遍，手指跟着字走。读完后点下面的按钮。</div>
+      <div class="chips"><button class="chip ${r.read?"picked":""}" onclick="markRead()">${r.read?"✓ 我已经读完啦":"我读完啦，下一步"}</button></div>
+    </div>`;
+  }
+  else if(currentStep===1){
+    const chips=q.keywords.map((k,i)=>{
+      const picked=r.kw.includes(i);
+      return `<button class="chip ${picked?"picked":""}" onclick="toggleKw(${i})">${k.w}</button>`;
+    }).join("");
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 2 步</span>⭕ 圈出关键词</div>
+      <div class="step-desc">点一点：题目里哪些词最关键？点过的词会被圈成藏宝线索。</div>
+      <div class="chips">${chips}</div>
+    </div>`;
+  }
+  else if(currentStep===2){
+    const list=q.conditions.map((c,i)=>{
+      const picked=r.cond.includes(i);
+      return `<div class="cond ${picked?"picked":""}" onclick="toggleCond(${i})">
+        <div class="box">${picked?"✓":""}</div><span class="txt">${c.t}</span></div>`;
+    }).join("");
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 3 步</span>🔎 找已知条件</div>
+      <div class="step-desc">下面哪些是这道题已经告诉我们的条件？把它们挑出来。</div>
+      <div class="cond-list">${list}</div>
+    </div>`;
+  }
+  else if(currentStep===3){
+    const list=q.intents.map((c,i)=>{
+      const sel=r.intent===i;
+      return `<div class="cond ${sel?"picked":""}" onclick="chooseIntent(${i})">
+        <div class="box">${sel?"✓":""}</div><span class="txt">${c.t}</span></div>`;
+    }).join("");
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 4 步</span>💡 理解题意</div>
+      <div class="step-desc">这道题到底要我们做什么？选一句最符合的话。</div>
+      <div class="cond-list">${list}</div>
+    </div>`;
+  }
+  else if(currentStep===4){
+    panel.innerHTML=`<div class="panel">
+      <div class="step-title"><span class="badge">第 5 步</span>🗣️ 讲给角角侠听</div>
+      <div class="step-desc">先想一想：这道题要怎么想、怎么做？把思路写下来（或对着家长说一遍，再记下来）。</div>
+      <textarea id="talkInput" oninput="rec(currentId).talk=this.value; save(); renderNav();" placeholder="${q.reasonPlaceholder||"我是这样想的……"}">${r.talk}</textarea>
+      <div class="talk-tools">
+        <button class="btn" id="recogBtn" onclick="toggleRecog()">🎤 语音说思路</button>
+        <button class="btn" onclick="showTalkHint()">💡 看示范思路</button>
+        <button class="btn ghost" onclick="speakTalkHint()">🔊 听示范思路</button>
+      </div>
+      <div id="talkHintBox" class="feedback good hidden" style="margin-top:14px"></div>
+    </div>`;
+  }
+}
+
+function markRead(){ const r=rec(currentId); r.read=true; sfx.right(); save(); renderStepPanel(); renderNav(); }
+function toggleKw(i){
+  const q=byId(currentId), r=rec(currentId), idx=r.kw.indexOf(i);
+  if(idx>=0){ r.kw.splice(idx,1); sfx.click(); }
+  else{ r.kw.push(i); if(q.keywords[i].ok){ sfx.pick(); toast("找对关键词啦！"); } else sfx.wrong(); }
+  save(); renderStepPanel(); renderNav();
+}
+function toggleCond(i){
+  const q=byId(currentId), r=rec(currentId), idx=r.cond.indexOf(i);
+  if(idx>=0){ r.cond.splice(idx,1); sfx.click(); }
+  else{ r.cond.push(i); if(q.conditions[i].ok){ sfx.pick(); toast("这个条件找对了！"); } else sfx.wrong(); }
+  save(); renderStepPanel(); renderNav();
+}
+function chooseIntent(i){ const r=rec(currentId); r.intent=i; sfx.pick(); toast("理解题意正确啦！"); save(); renderStepPanel(); renderNav(); }
+function showTalkHint(){ const q=byId(currentId), box=$("talkHintBox"); box.textContent="示范："+q.talkHint; box.classList.remove("hidden"); }
+function speakTalkHint(){ speak(byId(currentId).talkHint); }
+
+/* ---- 步骤完成校验 ---- */
+function stepOk(step){
+  const q=byId(currentId), r=rec(currentId);
+  if(step===0) return r.read;
+  if(step===1){
+    const right=q.keywords.map((k,i)=>k.ok?i:-1).filter(i=>i>=0);
+    const bad=q.keywords.map((k,i)=>!k.ok?i:-1).filter(i=>i>=0);
+    return right.every(i=>r.kw.includes(i)) && bad.every(i=>!r.kw.includes(i));
+  }
+  if(step===2){
+    const right=q.conditions.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);
+    const bad=q.conditions.map((c,i)=>!c.ok?i:-1).filter(i=>i>=0);
+    return right.every(i=>r.cond.includes(i)) && bad.every(i=>!r.cond.includes(i));
+  }
+  if(step===3){ const it=q.intents.findIndex(c=>c.ok); return r.intent===it; }
+  if(step===4) return r.talk.trim().length>0;
+  return true;
+}
+
+function renderNav(){
+  const nav=$("navRow");
+  if(currentStep===5){
+    const r=rec(currentId), idx=QUIZ.findIndex(q=>q.id===currentId), hasNext=idx+1<QUIZ.length;
+    if(r.done && r.correct){
+      const nextBtn=hasNext
+        ?`<button class="big-btn primary" onclick="goNextQuiz()">🚀 继续探索</button>`
+        :`<button class="big-btn primary" onclick="renderHome()">🏆 查看我的宝石</button>`;
+      nav.innerHTML=`<button class="big-btn secondary" onclick="renderHome()">← 返回地图</button>
+        <button class="big-btn ghost" onclick="retryQuiz()">🔄 再练一次</button>
+        ${nextBtn}`;
+    } else {
+      nav.innerHTML=`<button class="big-btn secondary" onclick="renderHome()">← 返回地图</button>
+        <button class="big-btn primary" onclick="retryQuiz()">🔄 再练一次</button>`;
+    }
+    return;
+  }
+  const ok=stepOk(currentStep);
+  const prev=currentStep>0?`<button class="big-btn secondary" onclick="goStep(${currentStep-1})">← 上一步</button>`:`<span></span>`;
+  const nextLabel=currentStep===4?"✓ 讲完了，去作答":"下一步 →";
+  nav.innerHTML=`${prev}<button class="big-btn primary" id="nextBtn" ${ok?"":"disabled"} onclick="goStep(${currentStep+1})">${nextLabel}</button>`;
+}
+function goNextQuiz(){
+  const idx=QUIZ.findIndex(q=>q.id===currentId);
+  if(idx>=0 && idx+1<QUIZ.length){ openQuiz(QUIZ[idx+1].id); }
+  else renderHome();
+}
+function goStep(s){
+  if(s>currentStep && !stepOk(currentStep)){ toast("先把这一步完成哦"); return; }
+  if(currentStep===4){ const ta=$("talkInput"); if(ta) rec(currentId).talk=ta.value; }
+  const advancing=s>currentStep;
+  currentStep=s; sfx.click(); renderQuiz();
+  if(advancing) praise();
+}
+
+/* ---- 作答区 ---- */
+function renderAnswer(){
+  const q=byId(currentId), r=rec(currentId), panel=$("answerPanel");
+  if(currentStep<5){
+    panel.innerHTML=`<div class="answer-area locked"><b>🔒 完成前面五步，才能开始作答。</b></div>`;
+    return;
+  }
+  let inner="";
+  if(q.type==="blank"){
+    inner=q.blanks.map((b,bi)=>{
+      const sel=r.answer&&r.answer[bi]!=null?r.answer[bi]:null;
+      const opts=b.options.map((o,oi)=>{
+        let cls="option";
+        if(r.done){ if(oi===b.ans) cls+=" ok"; else if(oi===sel) cls+=" bad"; }
+        else if(sel===oi) cls+=" sel";
+        return `<div class="option ${cls}" onclick="pickBlank(${bi},${oi})">${o}</div>`;
+      }).join("");
+      return `<div class="blank-row"><div class="lab">空 ${bi+1}：${b.label}</div><div class="options">${opts}</div></div>`;
+    }).join("");
+  }
+  else if(q.type==="choice"){
+    const sel=r.answer;
+    inner=`<div class="options">`+q.options.map((o,oi)=>{
+      let cls="option";
+      if(r.done){ if(oi===q.ans) cls+=" ok"; else if(oi===sel) cls+=" bad"; }
+      else if(sel===oi) cls+=" sel";
+      return `<div class="option ${cls}" onclick="pickChoice(${oi})">${o}</div>`;
+    }).join("")+`</div>`;
+  }
+  else if(q.type==="judge"){
+    const sel=r.answer;
+    inner=`<div class="options">
+      <div class="option ${r.done?(sel===true?"ok":"bad"):sel===true?"sel":""}" onclick="pickJudge(true)">✓ 对</div>
+      <div class="option ${r.done?(sel===false?"ok":"bad"):sel===false?"sel":""}" onclick="pickJudge(false)">✗ 错</div></div>`;
+  }
+  else if(q.type==="essay"){
+    const sel=r.answer&&r.answer.conclusion!=null?r.answer.conclusion:null;
+    inner=`<div class="blank-row"><div class="lab">结论选择</div><div class="options">`+q.conclusion.map((o,oi)=>{
+      let cls="option";
+      if(r.done){ if(oi===q.ans) cls+=" ok"; else if(oi===sel) cls+=" bad"; }
+      else if(sel===oi) cls+=" sel";
+      return `<div class="option ${cls}" onclick="pickEssayCon(${oi})">${o}</div>`;
+    }).join("")+`</div></div>
+    <div class="blank-row"><div class="lab">我的理由（留痕）</div>
+      <textarea id="essayReason" oninput="if(!rec(currentId).answer)rec(currentId).answer={};rec(currentId).answer.reason=this.value;save();" placeholder="${q.reasonPlaceholder}">${r.answer&&r.answer.reason?r.answer.reason:""}</textarea></div>`;
+  }
+  let fb="";
+  if(r.done){
+    fb=`<div class="feedback ${r.correct?"good":"bad"}">
+      ${r.correct?pick(GOOD_PRAISE):"💪 没关系，先看看解析，再试一次你一定可以！"}
+      <div class="expl">📖 ${q.explain}</div></div>`;
+  }
+  panel.innerHTML=`<div class="answer-area">
+    <div class="step-title">✍️ 开始作答</div>
+    <div class="step-desc">根据刚才的审题，选出你的答案。</div>
+    ${inner}
+    <div class="talk-tools">
+      <button class="big-btn primary" id="submitBtn" ${r.done?"disabled":""} onclick="submitAnswer()">提交答案</button>
+    </div>${fb}
+  </div>`;
+}
+function pickBlank(bi,oi){ const r=rec(currentId); if(!r.answer) r.answer=[]; r.answer[bi]=oi; save(); renderAnswer(); }
+function pickChoice(oi){ const r=rec(currentId); r.answer=oi; save(); renderAnswer(); }
+function pickJudge(v){ const r=rec(currentId); r.answer=v; save(); renderAnswer(); }
+function pickEssayCon(oi){ const r=rec(currentId); if(!r.answer) r.answer={}; r.answer.conclusion=oi; save(); renderAnswer(); }
+
+function submitAnswer(){
+  const q=byId(currentId), r=rec(currentId);
+  if(q.type==="essay"){ const ta=$("essayReason"); if(ta) r.answer.reason=ta.value; }
+  const correct=judge(q,r);
+  r.correct=correct; r.done=true;
+  const fiveDone=r.read && stepOk(1) && stepOk(2) && stepOk(3) && r.talk.trim();
+  r.stars=correct?(fiveDone?3:2):1;
+  save();
+  if(correct){ sfx.right(); if(r.stars===3) sfx.gem(); } else sfx.wrong();
+  renderAnswer(); renderNav(); refreshStats();
+  if(correct) setTimeout(()=>toast(pick(GOOD_PRAISE)+" 得到 "+r.stars+" 颗宝石！"),300);
+  else setTimeout(()=>toast("别灰心，看一眼解析，再来一次！"),300);
+  checkAllDone();
+}
+function judge(q,r){
+  if(q.type==="blank") return q.blanks.every((b,bi)=>r.answer && r.answer[bi]===b.ans);
+  if(q.type==="choice") return r.answer===q.ans;
+  if(q.type==="judge") return r.answer===q.ans;
+  if(q.type==="essay") return r.answer && r.answer.conclusion===q.ans;
+  return false;
+}
+function retryQuiz(){
+  const r=rec(currentId);
+  r.answer=null; r.correct=null; r.done=false; r.stars=0;
+  save(); currentStep=4; renderQuiz();
+}
+function allDone(){ return QUIZ.every(q=>{ const r=rec(q.id); return r.done && r.correct; }); }
+let celebrateShown=false;
+function showCelebrate(){
+  const overlay=$("celebrateOverlay");
+  let gems=0; QUIZ.forEach(q=>gems+=rec(q.id).stars);
+  const colors=["#f97316","#16a34a","#0d9488","#ef4444","#facc15","#fb7185"];
+  let confetti="";
+  for(let i=0;i<42;i++){
+    confetti+=`<span class="confetti" style="left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*1.2}s"></span>`;
+  }
+  overlay.innerHTML=`
+    <div class="overlay-box">
+      ${confetti}
+      <div class="treasure">🎁</div>
+      <h2>宝藏找到啦，恭喜通关！</h2>
+      <p class="sub">角角侠陪你走完了全部 ${QUIZ.length} 关，你真的很努力！</p>
+      <div class="gem-count">🏅 共收集 ${gems} 颗宝石</div>
+      <div class="overlay-actions">
+        <button class="big-btn primary" onclick="closeCelebrate()">🗺️ 回到地图</button>
+        <button class="big-btn secondary" onclick="retryAll()">🔄 再玩一次</button>
+      </div>
+    </div>`;
+  overlay.classList.remove("hidden");
+  sfx.finish();
+  celebrateShown=true;
+}
+function closeCelebrate(){ $("celebrateOverlay").classList.add("hidden"); }
+function retryAll(){ if(confirm("再玩一次会清空当前进度，确定吗？")){ state={rec:{}}; save(); closeCelebrate(); renderHome(); } }
+function checkAllDone(){ if(allDone() && !celebrateShown) setTimeout(showCelebrate,500); }
+
+/* ============ 痕迹本 ============ */
+function renderTrace(){
+  $("homeView").classList.add("hidden"); $("quizView").classList.add("hidden");
+  $("traceView").classList.remove("hidden");
+  const t=$("traceView");
+  let rows=QUIZ.map(q=>{
+    const r=rec(q.id);
+    const kw=r.kw.map(i=>q.keywords[i].w).join("、")||"—";
+    const cond=r.cond.map(i=>q.conditions[i].t).join("；")||"—";
+    const intent=r.intent!=null?q.intents[r.intent].t:"—";
+    let ans="—";
+    if(q.type==="blank"&&r.answer) ans=r.answer.map((a,bi)=>q.blanks[bi].options[a]).join(" / ");
+    else if(q.type==="choice"&&r.answer!=null) ans=q.options[r.answer];
+    else if(q.type==="judge"&&r.answer!=null) ans=r.answer?"✓ 对":"✗ 错";
+    else if(q.type==="essay"&&r.answer) ans="结论："+q.conclusion[r.answer.conclusion]+"；理由："+(r.answer.reason||"—");
+    const st=r.done?(r.correct?"<span style='color:var(--green)'>答对</span>":"<span style='color:var(--red)'>需再练</span>"):"未完成";
+    return `<tr>
+      <td>${q.id.toUpperCase()}</td>
+      <td>关键词：${kw}<br>已知：${cond}</td>
+      <td>${intent}</td>
+      <td>${r.talk||"—"}</td>
+      <td>${ans}</td>
+      <td>${st}<br>★ ${r.stars}</td>
+    </tr>`;
+  }).join("");
+  t.innerHTML=`<div class="panel">
+    <div class="step-title">📒 我的做题痕迹</div>
+    <div class="step-desc">这里保存了每道题你圈的关键词、找的条件、题意理解、讲题思路和最后答案，可以回看复习。</div>
+    <table class="trace-table">
+      <thead><tr><th>题号</th><th>关键词 / 已知条件</th><th>题意理解</th><th>讲题思路</th><th>我的答案</th><th>状态</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="nav-row" style="margin-top:16px"><button class="big-btn secondary" onclick="renderHome()">← 返回地图</button></div>
+  </div>`;
+}
+
+/* ============ 顶栏按钮 ============ */
+$("btnTrace").onclick=renderTrace;
+$("btnSound").onclick=()=>{ soundOn=!soundOn; $("btnSound").textContent=soundOn?"🔊 音效 开":"🔇 音效 关"; if(soundOn) sfx.click(); };
+$("btnReset").onclick=()=>{
+  if(confirm("确定要清空所有做题进度和痕迹吗？此操作不能恢复。")){ state={rec:{}}; save(); renderHome(); toast("进度已清空"); }
+};
+
+/* 启动 */
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小老板餐厅 · 课本同步数学大冒险</title>
+<style>
+  :root{
+    --primary:#FF7043;--primary-dark:#E64A19;--secondary:#FFA726;--accent:#66BB6A;--danger:#EF5350;
+    --ink:#4E342E;--ink-light:#8D6E63;--paper:#FFFFFF;--bg1:#FFF8E1;--bg2:#FFE0B2;
+    --shadow:0 8px 24px rgba(230,74,25,.14);--radius:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;color:var(--ink);
+    background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;}
+  .bg-deco{position:fixed;font-size:40px;opacity:.12;pointer-events:none;z-index:0;animation:float 6s ease-in-out infinite;}
+  .bg-deco:nth-child(1){top:8%;left:6%;}.bg-deco:nth-child(2){top:70%;left:10%;animation-delay:1s;font-size:54px;}
+  .bg-deco:nth-child(3){top:15%;right:8%;animation-delay:2s;}.bg-deco:nth-child(4){top:78%;right:12%;animation-delay:3s;font-size:48px;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+  #app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:24px 18px 60px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-logo{font-size:46px;line-height:1;filter:drop-shadow(0 4px 6px rgba(230,74,25,.25));}
+  .brand h1{font-size:23px;letter-spacing:.5px;color:var(--primary-dark);}
+  .brand p{font-size:13px;color:var(--ink-light);margin-top:2px;}
+  .stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .stat{background:var(--paper);border-radius:999px;padding:9px 15px;font-weight:700;font-size:16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;}
+  .stat small{color:var(--ink-light);font-weight:500;font-size:12px;}
+  .sound-btn{background:var(--paper);border:none;border-radius:999px;width:42px;height:42px;font-size:19px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s;}
+  .sound-btn:hover{transform:scale(1.08);}
+  .sound-btn.off{opacity:.5;}
+  .hero{text-align:center;margin-bottom:22px;}
+  .hero h2{font-size:22px;color:var(--primary-dark);margin-bottom:8px;}
+  .hero p{font-size:14px;color:var(--ink-light);line-height:1.7;max-width:700px;margin:0 auto;}
+  .sync-badge{display:inline-block;background:linear-gradient(135deg,#FF7043,#FFA726);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;margin-bottom:10px;letter-spacing:.5px;}
+  .tier-legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 20px;}
+  .legend-chip{background:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;}
+  .legend-chip small{font-weight:500;color:var(--ink-light);}
+  .level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;}
+  .level-card{background:var(--paper);border-radius:var(--radius);padding:20px;cursor:pointer;box-shadow:var(--shadow);border:3px solid transparent;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;user-select:none;}
+  .level-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(230,74,25,.2);}
+  .level-card:active{transform:translateY(-2px);}
+  .level-card::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:var(--card-bg,#FFF3E0);opacity:.7;}
+  .card-top{display:flex;align-items:center;gap:12px;position:relative;}
+  .card-icon{font-size:42px;line-height:1;}
+  .card-title{font-size:19px;font-weight:800;color:var(--ink);}
+  .card-tag{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--primary-dark);background:#FFEBEE;padding:3px 9px;border-radius:999px;}
+  .card-unit{display:inline-block;margin-top:4px;margin-left:5px;font-size:11px;font-weight:700;color:#1565C0;background:#E3F2FD;padding:3px 9px;border-radius:999px;}
+  .card-desc{margin:12px 0 12px;font-size:13px;color:var(--ink-light);line-height:1.55;position:relative;}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;position:relative;gap:6px;}
+  .tier-stars{display:flex;gap:6px;}
+  .tier-star{font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px;background:#F5F5F5;color:#BDBDBD;}
+  .tier-star.got{background:#FFF3E0;color:#E65100;}
+  .card-go{font-size:12px;font-weight:700;color:var(--primary);white-space:nowrap;}
+  .overlay{position:fixed;inset:0;background:rgba(62,39,35,.55);backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:18px;}
+  .overlay.show{display:flex;animation:fadeIn .25s;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .game-panel{background:var(--paper);width:100%;max-width:720px;max-height:94vh;overflow-y:auto;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.25);padding:26px;animation:popIn .3s cubic-bezier(.2,1.4,.4,1);}
+  @keyframes popIn{from{transform:scale(.9) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+  .game-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .game-head .g-icon{font-size:34px;}
+  .game-head h3{font-size:20px;flex:1;}
+  .game-unit-label{font-size:11px;font-weight:700;color:#1565C0;background:#E3F2FD;padding:4px 10px;border-radius:999px;}
+  .close-btn{border:none;background:#F5F5F5;color:var(--ink-light);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;font-weight:700;line-height:1;}
+  .close-btn:hover{background:#FFEBEE;color:var(--danger);}
+  .tier-intro{font-size:14px;color:var(--ink-light);margin:14px 0 16px;line-height:1.7;}
+  .tier-list{display:flex;flex-direction:column;gap:12px;}
+  .tier-card{border-radius:18px;padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;border:3px solid transparent;transition:transform .15s,box-shadow .15s;}
+  .tier-card:hover{transform:translateX(4px);box-shadow:var(--shadow);}
+  .tier-card:active{transform:translateX(0);}
+  .tier-ico{font-size:38px;line-height:1;}
+  .tier-info{flex:1;}
+  .tier-name{font-size:17px;font-weight:800;}
+  .tier-name span{font-size:12px;font-weight:700;color:var(--ink-light);margin-left:8px;}
+  .tier-hint{font-size:12.5px;color:var(--ink-light);margin-top:3px;}
+  .tier-right{text-align:right;}
+  .tier-stars-big{font-size:17px;letter-spacing:0;}
+  .tier-stars-big .dim{opacity:.22;filter:grayscale(1);}
+  .tier-qnum{font-size:11px;color:var(--ink-light);margin-top:2px;}
+  .tier-arrow{font-size:22px;color:var(--primary);font-weight:800;}
+  .progress-wrap{background:#F5F5F5;border-radius:999px;height:10px;overflow:hidden;margin:14px 0 6px;}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--secondary),var(--primary));border-radius:999px;transition:width .4s;}
+  .q-count{text-align:right;font-size:12px;color:var(--ink-light);margin-bottom:14px;}
+  .tier-banner{display:inline-block;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px;}
+  .viz-box{background:linear-gradient(135deg,#FFF8E1,#FFECB3);border-radius:18px;padding:18px 16px;margin-bottom:18px;text-align:center;}
+  .viz-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;}
+  .viz-item{font-size:32px;line-height:1;}
+  .viz-price{display:inline-block;background:var(--paper);border:2px dashed var(--secondary);border-radius:12px;padding:5px 12px;font-weight:800;color:var(--primary-dark);font-size:15px;}
+  .viz-op{font-size:24px;font-weight:800;color:var(--primary);}
+  .viz-caption{font-size:13px;color:var(--ink-light);margin-top:8px;}
+  .question{font-size:19px;font-weight:800;line-height:1.6;margin-bottom:18px;color:var(--ink);}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:480px){.options{grid-template-columns:1fr;}}
+  .option{border:3px solid #FFE0B2;background:#FFFDF8;border-radius:16px;padding:15px;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .15s;text-align:center;}
+  .option:hover:not(.locked){border-color:var(--secondary);background:#FFF8E1;transform:translateY(-2px);}
+  .option.correct{border-color:var(--accent);background:#E8F5E9;color:#2E7D32;animation:pulse .4s;}
+  .option.wrong{border-color:var(--danger);background:#FFEBEE;color:#C62828;animation:shake .4s;}
+  .option.locked{cursor:default;opacity:.75;}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .feedback{margin-top:18px;border-radius:18px;padding:16px 18px;display:none;animation:popIn .3s;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:#E8F5E9;border-left:6px solid var(--accent);}
+  .feedback.no{background:#FFF3E0;border-left:6px solid var(--secondary);}
+  .feedback-title{font-size:17px;font-weight:800;margin-bottom:6px;}
+  .feedback.ok .feedback-title{color:#2E7D32;}
+  .feedback.no .feedback-title{color:#E65100;}
+  .feedback-text{font-size:14px;line-height:1.7;color:#5D4037;}
+  .feedback-source{display:inline-block;margin-top:8px;font-size:12px;color:#1565C0;background:#E3F2FD;padding:4px 10px;border-radius:8px;}
+  .feedback-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .btn{border:none;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:inherit;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;box-shadow:0 6px 14px rgba(230,74,25,.28);}
+  .btn-ghost{background:#F5F5F5;color:var(--ink-light);}
+  .btn-ghost:hover{background:#EEEEEE;}
+  .result{text-align:center;padding:10px 0;}
+  .result-emoji{font-size:72px;animation:bounce 1s infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .result h3{font-size:25px;margin:10px 0;color:var(--primary-dark);}
+  .result-stars{font-size:46px;letter-spacing:4px;margin:12px 0;}
+  .result-stars .dim{opacity:.2;filter:grayscale(1);}
+  .result-stars .lit{animation:starPop .5s cubic-bezier(.2,1.6,.4,1) both;display:inline-block;}
+  @keyframes starPop{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+  .result-info{font-size:16px;color:var(--ink-light);line-height:1.8;margin-bottom:20px;}
+  .result-info b{color:var(--primary);font-size:20px;}
+  .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:100;pointer-events:none;border-radius:2px;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+  .tip-bar{text-align:center;margin-top:28px;font-size:13px;color:var(--ink-light);line-height:1.8;}
+  .tip-bar b{color:var(--primary-dark);}
+</style>
+</head>
+<body>
+  <div class="bg-deco">🍅</div><div class="bg-deco">🥚</div><div class="bg-deco">🍜</div><div class="bg-deco">🧾</div>
+  <div id="app">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">🏪</div>
+        <div><h1>小老板餐厅 · 数学大冒险</h1><p>同步人教版三年级上册 · 课本原题改编 · 三级梯度闯关</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat">💰 <span id="coinNum">0</span> <small>金币</small></div>
+        <div class="stat">⭐ <span id="starNum">0</span>/135 <small>星星</small></div>
+        <button class="sound-btn" id="soundBtn" onclick="toggleSound()" title="音效开关（答对有语音表扬）">🔊</button>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="sync-badge">📚 课本同步版 · 三年级上册 · 135 题梯度闯关</div>
+      <h2>课本里的数学，在餐厅里用起来！</h2>
+      <p>9 个关卡对应课本 8 个单元（外加 1 关思维拓展）。每关三道"菜"——从开胃小菜吃到镇店之宝，每组 5 题，全部由教材原题和练习题改编成餐厅里的真实任务。</p>
+    </div>
+    <div class="tier-legend">
+      <div class="legend-chip">🥗 开胃小菜 <small>基础·暖身</small></div>
+      <div class="legend-chip">🍲 招牌硬菜 <small>进阶·提味</small></div>
+      <div class="legend-chip">🏆 镇店之宝 <small>挑战·压轴</small></div>
+    </div>
+    <div class="level-grid" id="levelGrid"></div>
+    <p class="tip-bar">💡 <b>玩法：</b>每关分三组，每组 5 题。答对得金币，还会听到"你真棒啊 / Good"的语音表扬；答错的题看讲解再试一次；每组全对拿 ⭐⭐⭐、播放胜利旋律，总星数 135。<br>右上角的 🔊 可以开关声音。答对的题下方显示<b>课本出处</b>，方便对照复习。依据《义务教育教科书 数学 三年级上册》（人教社，2022 年版课标修订）改编。</p>
+  </div>
+  <div class="overlay" id="overlay"><div class="game-panel" id="gamePanel"></div></div>
+
+<script>
+/* ============ 音效系统（Web Audio 合成，无需外部文件） ============ */
+let audioCtx=null;
+function getAudio(){
+  if(!audioCtx){
+    try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+  }
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+let soundOn=true;
+try{soundOn=localStorage.getItem('restaurantMath_sound')!=='off';}catch(e){}
+function toggleSound(){
+  soundOn=!soundOn;
+  try{localStorage.setItem('restaurantMath_sound',soundOn?'on':'off');}catch(e){}
+  const b=document.getElementById('soundBtn');
+  b.textContent=soundOn?'🔊':'🔇';
+  b.classList.toggle('off',!soundOn);
+  if(!soundOn&&'speechSynthesis' in window){try{speechSynthesis.cancel();}catch(e){}}
+  if(soundOn)sfx('tap');
+}
+document.getElementById('soundBtn').textContent=soundOn?'🔊':'🔇';
+document.getElementById('soundBtn').classList.toggle('off',!soundOn);
+
+function tone(freq,start,dur,type,vol){
+  const ctx=getAudio();if(!ctx)return;
+  const osc=ctx.createOscillator(), gain=ctx.createGain();
+  osc.type=type||'sine';osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.0001,ctx.currentTime+start);
+  gain.gain.exponentialRampToValueAtTime(vol||0.16,ctx.currentTime+start+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+start+dur);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(ctx.currentTime+start);osc.stop(ctx.currentTime+start+dur+0.02);
+}
+
+/* 语音表扬：浏览器内置语音合成，中文/英文自动匹配，无需联网 */
+function pickVoice(lang){
+  if(!('speechSynthesis' in window))return null;
+  try{
+    const vs=speechSynthesis.getVoices()||[];
+    return vs.find(v=>v.lang&&v.lang.toLowerCase().indexOf(lang.toLowerCase())===0)||null;
+  }catch(e){return null;}
+}
+function speak(text,lang,rate,pitch){
+  if(!soundOn||!('speechSynthesis' in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    const v=pickVoice(lang);
+    if(v)u.voice=v;
+    u.lang=lang;u.rate=rate||1.08;u.pitch=pitch||1.2;u.volume=0.95;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const PRAISES=['你真棒啊！','太厉害了！','答得好！','Good！','非常棒！','好样的！'];
+
+function sfx(kind){
+  if(!soundOn)return;
+  if(kind==='tap'){tone(720,0,0.07,'sine',0.09);}
+  else if(kind==='correct'){
+    // 游戏感短促上扬音 + 随机语音表扬
+    tone(659.25,0,0.12,'square',0.08);
+    tone(783.99,0.10,0.12,'square',0.08);
+    tone(1046.50,0.20,0.28,'triangle',0.12);
+    const p=PRAISES[Math.floor(Math.random()*PRAISES.length)];
+    speak(p,/[\u4e00-\u9fa5]/.test(p)?'zh-CN':'en-US',1.12,1.25);
+  }
+  else if(kind==='wrong'){
+    tone(320,0,0.16,'triangle',0.12);
+    tone(240,0.13,0.24,'triangle',0.11);
+  }
+  else if(kind==='win'){
+    // 王者荣耀风格：明亮号角式上行琶音 + 大和弦收尾 + Victory 语音
+    const seq=[523.25,659.25,783.99,1046.50];
+    seq.forEach((n,i)=>{
+      tone(n,i*0.11,0.34,'square',0.075);
+      tone(n*2,i*0.11,0.30,'sine',0.035);
+    });
+    [523.25,659.25,783.99,1046.50].forEach(n=>tone(n,0.52,1.15,'triangle',0.085));
+    tone(1318.51,0.66,0.55,'sine',0.06);
+    speak('Victory','en-US',0.95,1.05);
+  }
+  else if(kind==='open'){tone(523.25,0,0.09,'sine',0.09);tone(783.99,0.08,0.13,'sine',0.09);}
+}
+
+/* ============ 三级梯度定义 ============ */
+const TIERS=[
+  {name:'开胃小菜',icon:'🥗',sub:'基础·暖身',hint:'课本原题直接练，打好基本功',bg:'#E8F5E9',color:'#2E7D32'},
+  {name:'招牌硬菜',icon:'🍲',sub:'进阶·提味',hint:'换个角度想一想，两步才能解',bg:'#FFF3E0',color:'#E65100'},
+  {name:'镇店之宝',icon:'🏆',sub:'挑战·压轴',hint:'综合难题来闯关，显真本事',bg:'#FCE4EC',color:'#C2185B'}
+];
+const QN=5; // 每组题数
+
+/* ============ 关卡数据 ============ */
+const LEVELS=[{"id":"observe","icon":"👀","title":"火眼金睛","tag":"观察物体","unit":"第1单元","color":"#E3F2FD","desc":"从不同位置看餐桌上的摆设，看到的样子一样吗？","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📦</span><span class=\"viz-op\">从正面看</span></div>","q":"桌上摆着一个长方体纸巾盒，从正面看到的形状是（　）。","o":["长方形","圆形","三角形","球"],"a":0,"e":"长方体的每个面都是长方形（或正方形），从正面看就是长方形。","s":"课本第1单元·从不同方向观察物体"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🎲</span><span class=\"viz-price\">相对面和是7</span><span class=\"viz-op\">看到 2</span></div>","q":"正方体相对两个面上的数之和是 7，看到的这一面是 2，对面是（　）。","o":["3","4","5","6"],"a":2,"e":"7 − 2 = 5，相对的面是 5。","s":"课本第1单元·练习一（相对面和是7）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🥤</span><span class=\"viz-op\">从正上方看</span></div>","q":"从桌子的正上方往下看一个圆柱形的饮料罐，看到的形状是（　）。","o":["圆形","长方形","正方形","三角形"],"a":0,"e":"圆柱的上底面是圆形，从正上方看只能看到顶面，所以是圆形。","s":"课本第1单元·观察圆柱"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🪑</span><span class=\"viz-op\">小明正面 · 小芳对面</span></div>","q":"小明坐在椅子正面，小芳坐在对面，他们看到的椅子（　）。","o":["完全一样","左右相反","都看不到","都是圆形"],"a":1,"e":"面对面坐的两个人，看到的左右方向正好相反。","s":"课本第1单元·观察位置不同结果不同"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">⚽</span><span class=\"viz-op\">从侧面看球</span></div>","q":"无论站在哪个方向看一个球，看到的形状都是（　）。","o":["圆形","正方形","长方形","三角形"],"a":0,"e":"球从任何方向看都是圆圆的，这是球的特点。","s":"课本第1单元·观察物体"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧊</span><span class=\"viz-op\">正面·侧面·上面</span></div>","q":"观察一个正方体，从正面、侧面、上面看到的形状都是（　）。","o":["正方形","长方形","圆形","三角形"],"a":0,"e":"正方体六个面都是大小相同的正方形，所以从哪个方向看都是正方形。","s":"课本第1单元·观察正方体"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧊</span><span class=\"viz-op\">站一个位置看</span></div>","q":"站在一个位置观察一个长方体，最多能同时看到它的（　）个面。","o":["1","2","3","6"],"a":2,"e":"站在一个位置，最多能看到长方体的正面、侧面和上面，共 3 个面，不可能一次看到全部 6 个面。","s":"课本第1单元·观察物体"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🎲</span><span class=\"viz-price\">看到 1、2、3</span><span class=\"viz-op\">相对面和是7</span></div>","q":"正方体相对两面的数之和是 7，看到的三个相邻面是 1、2、3，看不到的三个面之和是（　）。","o":["12","15","18","6"],"a":1,"e":"1 的对面是 6，2 的对面是 5，3 的对面是 4。看不到的三个面是 6、5、4，和为 6+5+4=15。","s":"课本第1单元·相对面推理"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🫖</span><span class=\"viz-op\">左拍 ↔ 右拍</span></div>","q":"从小茶壶的左边和右边各拍一张照片，照片里壶把的方向（　）。","o":["相同","相反","都朝上","都看不到"],"a":1,"e":"左右相对的位置看同一个物体，看到的左右方向正好相反。","s":"课本第1单元·从不同方向观察"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">正面：长方形</span><span class=\"viz-op\">＋</span><span class=\"viz-price\">上面：正方形</span></div>","q":"一个物体从正面看是长方形、从上面看是正方形，它可能是（　）。","o":["球","长方体","圆锥","圆柱"],"a":1,"e":"长方体的面是长方形或正方形，符合条件；球怎么看都是圆，圆锥从上面看是圆。","s":"课本第1单元·练习一（根据看到的形状猜物体）"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧒🧒🧒🧒</span><span class=\"viz-op\">围桌而坐</span></div>","q":"四个小朋友围着一张桌子观察中间的摆件，他们看到的样子各不相同，是因为（　）。","o":["摆件在动","观察的位置不同","他们眼睛不一样","桌子太矮"],"a":1,"e":"同一个物体，从不同位置观察，看到的样子往往不同。这是观察物体的核心道理。","s":"课本第1单元·从不同位置观察物体"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🎲</span><span class=\"viz-price\">相对面和是7</span><span class=\"viz-op\">正面 6</span></div>","q":"正方体骰子相对两面数字和是 7，正面是 6，背面是（　）。","o":["1","2","5","7"],"a":0,"e":"7 − 6 = 1，背面是 1。","s":"课本第1单元·练习一"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">正面：正方形</span><span class=\"viz-op\">＋</span><span class=\"viz-price\">上面：圆形</span></div>","q":"一个物体从正面看是正方形、从上面看是圆形，它可能是（　）。","o":["圆柱","球","正方体","长方体"],"a":0,"e":"一个高和底面直径相等的圆柱，从正面看是正方形，从上面看是圆形。","s":"课本第1单元·综合观察"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">👦 ↔ 👧</span><span class=\"viz-op\">正前方 · 正后方</span></div>","q":"站在物体的正前方和正后方观察，看到的左右方向（　）。","o":["相同","相反","都向上","无法比较"],"a":1,"e":"正前方与正后方是相对的，看到的左右正好相反。","s":"课本第1单元·观察物体综合"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🟦</span><span class=\"viz-op\">看到的一个面是正方形</span></div>","q":"观察一个立体图形，看到的一个面是正方形，这个物体可能是（　）。","o":["只能是正方体","正方体或长方体","只能是球","只能是圆柱"],"a":1,"e":"正方体的面都是正方形，长方体也可能有正方形的面，所以两种都有可能。课本里也强调\"可能\"两个字。","s":"课本第1单元·练习一（看到正方形）"}]]},{"id":"mixed","icon":"🧮","title":"后厨算术机","tag":"混合运算","unit":"第2单元","color":"#FFF3E0","desc":"备货、装笼、算点菜，先算什么后算什么有讲究","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">32 + 47 − 28</span></div>","q":"计算：32 + 47 − 28 = （　）。","o":["51","53","61","41"],"a":0,"e":"只有加减法，从左往右算：32 + 47 = 79，79 − 28 = 51。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">2 × 2 × 5</span></div>","q":"计算：2 × 2 × 5 = （　）。","o":["9","20","10","25"],"a":1,"e":"只有乘法，从左往右算：2 × 2 = 4，4 × 5 = 20。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">405 + 4 × 7</span></div>","q":"计算：405 + 4 × 7 = （　）。","o":["433","2867","437","429"],"a":0,"e":"有加有乘，先算乘法 4 × 7 = 28，再算 405 + 28 = 433。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">36 ÷ 6 × 5</span></div>","q":"计算：36 ÷ 6 × 5 = （　）。","o":["3","30","6","36"],"a":1,"e":"只有乘除法，从左往右算：36 ÷ 6 = 6，6 × 5 = 30。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">95 − 48 − 15</span></div>","q":"计算：95 − 48 − 15 = （　）。","o":["32","62","48","22"],"a":0,"e":"从左往右算：95 − 48 = 47，47 − 15 = 32。","s":"课本第2单元·练习二"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">42 ÷ 7 ÷ 2</span></div>","q":"计算：42 ÷ 7 ÷ 2 = （　）。","o":["12","3","6","21"],"a":1,"e":"只有除法，从左往右算：42 ÷ 7 = 6，6 ÷ 2 = 3。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">114 − 4 × 6</span></div>","q":"计算：114 − 4 × 6 = （　）。","o":["90","660","108","102"],"a":0,"e":"先算乘法 4 × 6 = 24，再算 114 − 24 = 90。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">63 ÷ 9 + 8 × 4</span></div>","q":"计算：63 ÷ 9 + 8 × 4 = （　）。","o":["32","39","44","71"],"a":1,"e":"先算乘除：63 ÷ 9 = 7，8 × 4 = 32，再相加 7 + 32 = 39。","s":"课本第2单元·练习二"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">故事书42本</span><span class=\"viz-op\">科技书少6本</span><span class=\"viz-op\">共？</span></div>","q":"书架上有故事书 42 本，科技书比故事书少 6 本。两种书一共有多少本？","o":["78 本","36 本","48 本","90 本"],"a":0,"e":"先算科技书：42 − 6 = 36（本），再算一共：42 + 36 = 78（本）。列成综合算式：42 + (42 − 6) = 78。","s":"课本第2单元·练习二（故事书与科技书）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">西瓜105个</span><span class=\"viz-op\">运走40和27</span></div>","q":"张大伯摘了 105 个西瓜，王叔叔运走 40 个，李阿姨运走 27 个，还剩多少个？","o":["38 个","65 个","78 个","92 个"],"a":0,"e":"105 − 40 − 27 = 38（个）。也可以先算一共运走 40 + 27 = 67 个，再用 105 − 67 = 38 个。","s":"课本第2单元·练习三（张大伯摘西瓜）"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">方便面5元/桶</span><span class=\"viz-price\">牛奶2元/袋</span></div>","q":"方便面每桶 5 元，牛奶每袋 2 元。买 3 桶方便面和 2 袋牛奶一共多少钱？","o":["17 元","19 元","21 元","14 元"],"a":1,"e":"方便面 5 × 3 = 15（元），牛奶 2 × 2 = 4（元），一共 15 + 4 = 19（元）。","s":"课本第2单元·练习三（食品价格）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">前年8户</span><span class=\"viz-op\">去年5倍</span><span class=\"viz-op\">今年+20户</span></div>","q":"兴华村前年有 8 户使用天然气，去年是前年的 5 倍，今年又比去年增加 20 户。今年有多少户？","o":["40 户","60 户","48 户","80 户"],"a":1,"e":"去年：8 × 5 = 40（户），今年：40 + 20 = 60（户）。","s":"课本第2单元·练习三（天然气户数）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">5分钟300米</span><span class=\"viz-op\">再走150米到中点</span></div>","q":"小红从家出发，5 分钟走了 300 米，再走 150 米就到中点。她家到学校一共有多少米？","o":["600 米","750 米","900 米","450 米"],"a":2,"e":"家到中点是 300 + 150 = 450（米），中点到学校也是 450 米，所以全程 450 × 2 = 900（米）。","s":"课本第2单元·练习三（小红上学）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">鸡蛋28个</span><span class=\"viz-op\">下午少8个</span><span class=\"viz-price\">6个一盒</span></div>","q":"李奶奶上午捡了 28 个鸡蛋，下午比上午少捡 8 个。如果 6 个装一盒，这天捡的鸡蛋能装几盒？","o":["6 盒","8 盒","7 盒","9 盒"],"a":1,"e":"下午捡 28 − 8 = 20（个），全天 28 + 20 = 48（个），48 ÷ 6 = 8（盒）。综合算式：(28 + 28 − 8) ÷ 6 = 8。","s":"课本第2单元·练习三（李奶奶捡鸡蛋）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">成人10元</span><span class=\"viz-price\">儿童5元</span><span class=\"viz-price\">团体8元(6人+)</span></div>","q":"4 位家长带 5 名儿童去公园，成人票 10 元、儿童票 5 元、团体票（6 人及以上）8 元。怎样买票最省钱？","o":["全买成人票","各买各的","4大2小买团体+3小买儿童票","全买团体票"],"a":2,"e":"4 大 2 小凑成 6 人买团体票：6 × 8 = 48（元），剩 3 名儿童买儿童票：3 × 5 = 15（元），共 63 元。全买团体票 9 × 8 = 72 元，各买各的 4×10+5×5=65 元，63 元最省。","s":"课本第2单元·练习三（怎样买票最划算）"}]]},{"id":"length","icon":"📏","title":"丈量大师傅","tag":"毫米·分米·千米","unit":"第3单元","color":"#E8F5E9","desc":"量桌布、看送餐路线，选对长度单位","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">90 厘米</span><span class=\"viz-op\">=（　）分米</span></div>","q":"90 厘米 = （　）分米。","o":["9","90","900","3"],"a":0,"e":"10 厘米 = 1 分米，90 厘米里有 9 个 10 厘米，所以是 9 分米。","s":"课本第3单元·练习五"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">2 米</span><span class=\"viz-op\">=（　）厘米</span></div>","q":"2 米 = （　）厘米。","o":["20","200","2000","100"],"a":1,"e":"1 米 = 100 厘米，2 米 = 200 厘米。","s":"课本第3单元·练习五"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">6 分米</span><span class=\"viz-op\">=（　）厘米</span></div>","q":"6 分米 = （　）厘米。","o":["60","600","6","16"],"a":0,"e":"1 分米 = 10 厘米，6 分米 = 60 厘米。","s":"课本第3单元·练习五"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">5分米</span><span class=\"viz-op\">○</span><span class=\"viz-price\">5毫米</span></div>","q":"在 ○ 里填“>”“<”或“=”：5 分米 ○ 5 毫米。","o":[">","<","=","无法比较"],"a":0,"e":"5 分米 = 500 毫米，远大于 5 毫米，所以填“>”。单位不同，先换算再比！","s":"课本第3单元·练习五（比较大小）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">✏️</span><span class=\"viz-op\">一支铅笔长约</span><span class=\"viz-price\">18（　）</span></div>","q":"一支铅笔大约长 18（　），应填哪个单位？","o":["毫米","厘米","分米","米"],"a":1,"e":"18 厘米大约是一支新铅笔的长度。18 毫米太短，18 分米太长。","s":"课本第3单元·填长度单位"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">6000 米</span><span class=\"viz-op\">=（　）千米</span></div>","q":"6000 米 = （　）千米。","o":["6","60","600","6000"],"a":0,"e":"1000 米 = 1 千米，6000 米里有 6 个 1000 米，就是 6 千米。","s":"课本第3单元·练习六"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">300 毫米</span><span class=\"viz-op\">=（　）分米</span></div>","q":"300 毫米 = （　）分米。","o":["3","30","300","1"],"a":0,"e":"10 毫米 = 1 厘米，10 厘米 = 1 分米，所以 100 毫米 = 1 分米，300 毫米 = 3 分米。","s":"课本第3单元·练习六"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">8 千米</span><span class=\"viz-op\">=（　）米</span></div>","q":"8 千米 = （　）米。","o":["80","800","8000","80000"],"a":2,"e":"1 千米 = 1000 米，8 千米 = 8000 米。","s":"课本第3单元·练习六"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">20毫米 + 30毫米</span></div>","q":"20 毫米 + 30 毫米 = （　）厘米。","o":["5","50","10","500"],"a":0,"e":"20 + 30 = 50（毫米），50 毫米 = 5 厘米。算完别忘换算单位！","s":"课本第3单元·练习六"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">1千米 − 700米</span></div>","q":"1 千米 − 700 米 = （　）米。","o":["300","30","3","9300"],"a":0,"e":"先统一单位：1 千米 = 1000 米，1000 − 700 = 300（米）。","s":"课本第3单元·练习六"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🪵🪵</span><span class=\"viz-op\">各8分米，重叠15厘米</span></div>","q":"把两块各长 8 分米的木板拼接成一块长木板，重叠钉在一起的部分是 15 厘米。拼接后长多少厘米？","o":["145 厘米","160 厘米","175 厘米","131 厘米"],"a":0,"e":"8 分米 = 80 厘米，两块共 160 厘米，重叠部分被算了两次要减去：160 − 15 = 145（厘米）。","s":"课本第3单元·思考题（木板拼接）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">2米彩带</span><span class=\"viz-op\">平均分成4段</span></div>","q":"一根 2 米长的彩带，平均分成 4 段，每段长多少厘米？","o":["5 厘米","50 厘米","20 厘米","500 厘米"],"a":1,"e":"2 米 = 200 厘米，200 ÷ 4 = 50（厘米）。先换算单位再平均分。","s":"课本第3单元·长度计算综合"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">3千米路</span><span class=\"viz-op\">每分钟100米</span><span class=\"viz-op\">7:00出发</span></div>","q":"店员家离店 3 千米，每分钟约走 100 米。他 7:00 出发，7:25 能到店吗？","o":["能到","不能到","刚好到","无法判断"],"a":1,"e":"7:00 到 7:25 是 25 分钟，能走 100 × 25 = 2500（米）= 2.5 千米，小于 3 千米，所以还不能到。","s":"课本第3单元·练习六（7:45到校改编）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">跑道一圈200米</span><span class=\"viz-op\">跑5圈</span></div>","q":"送餐机器人绕跑道跑，一圈 200 米，跑 5 圈一共跑了多少千米？","o":["1 千米","10 千米","1000 千米","5 千米"],"a":0,"e":"200 × 5 = 1000（米），1000 米 = 1 千米。","s":"课本第3单元·练习六（跑道问题改编）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🪑</span><span class=\"viz-op\">课桌大约高</span><span class=\"viz-price\">7（　）</span></div>","q":"一张课桌大约高 7（　），应填哪个单位？","o":["毫米","厘米","分米","千米"],"a":2,"e":"7 分米 = 70 厘米，接近课桌的高度。7 厘米只有一小段，太矮了。","s":"课本第3单元·填写长度单位"}]]},{"id":"weight","icon":"⚖️","title":"称重小秤手","tag":"克·千克·吨","unit":"第4单元","color":"#FFF8E1","desc":"曹冲称象学的本领：称食材、算进货","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">1 千克</span><span class=\"viz-op\">=（　）克</span></div>","q":"1 千克 = （　）克。","o":["10","100","1000","10000"],"a":2,"e":"1 千克 = 1000 克，这是质量单位换算的基础。","s":"课本第4单元·认识质量单位"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">1 吨</span><span class=\"viz-op\">=（　）千克</span></div>","q":"1 吨 = （　）千克。","o":["10","100","1000","10000"],"a":2,"e":"1 吨 = 1000 千克，用来计量大宗货物。","s":"课本第4单元·吨的认识"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🥚</span><span class=\"viz-op\">一个鸡蛋约重</span><span class=\"viz-price\">50（　）</span></div>","q":"一个鸡蛋约重 50（　），应填哪个单位？","o":["克","千克","吨","米"],"a":0,"e":"鸡蛋很轻，用\"克\"。50 千克相当于一袋大米，不合理。","s":"课本第4单元·选择质量单位"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🌾</span><span class=\"viz-op\">一袋大米重25（　）</span></div>","q":"一袋大米约重 25（　），应填哪个单位？","o":["克","千克","吨","米"],"a":1,"e":"一袋大米用\"千克\"，25 千克是常见规格。25 克太轻，25 吨太重。","s":"课本第4单元·选择质量单位"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🫘</span><span class=\"viz-price\">5粒黄豆约1克</span></div>","q":"5 粒黄豆大约重 1（　）。","o":["克","千克","吨","毫米"],"a":0,"e":"黄豆很轻，5 粒约 1 克。课本里就用黄豆帮助感受 1 克有多重。","s":"课本第4单元·称一称（5粒黄豆约1克）"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">7 吨</span><span class=\"viz-op\">=（　）千克</span></div>","q":"7 吨 = （　）千克。","o":["70","700","7000","70000"],"a":2,"e":"1 吨 = 1000 千克，7 吨 = 7000 千克。","s":"课本第4单元·单位换算"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">3000 克</span><span class=\"viz-op\">=（　）千克</span></div>","q":"3000 克 = （　）千克。","o":["3","30","300","3000"],"a":0,"e":"1000 克 = 1 千克，3000 克里面有 3 个 1000 克，就是 3 千克。","s":"课本第4单元·单位换算"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🍎</span><span class=\"viz-price\">约200克 × 5个</span></div>","q":"一个苹果约重 200 克，5 个这样的苹果约重多少克？","o":["1000 克","100 克","250 克","2000 克"],"a":0,"e":"200 × 5 = 1000（克），也就是 1 千克。","s":"课本第4单元·称一称（苹果约重）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🌾</span><span class=\"viz-price\">5千克/袋 × 4袋</span></div>","q":"一袋面粉重 5 千克，买 4 袋一共重多少千克？","o":["9 千克","20 千克","25 千克","15 千克"],"a":1,"e":"5 × 4 = 20（千克）。求几个相同加数的和，用乘法最快。","s":"课本第4单元·质量计算"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🚚</span><span class=\"viz-price\">载重3吨</span><span class=\"viz-op\">已装2000千克</span></div>","q":"一辆货车载重 3 吨，已经装了 2000 千克货物，还能装多少千克？","o":["1 千克","1000 千克","100 千克","5000 千克"],"a":1,"e":"3 吨 = 3000 千克，3000 − 2000 = 1000（千克）。先换算再计算！","s":"课本第4单元·解决问题"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🐷</span><span class=\"viz-price\">100千克 × 10头</span></div>","q":"一头猪约重 100 千克，10 头这样的猪一共重多少吨？","o":["1 吨","10 吨","100 吨","1000 吨"],"a":0,"e":"100 × 10 = 1000（千克），1000 千克 = 1 吨。","s":"课本第4单元·吨的认识"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">苹果500千克</span><span class=\"viz-op\">卖出200千克</span></div>","q":"水果店运来 500 千克苹果，卖出 200 千克，还剩多少千克？","o":["300 千克","700 千克","200 千克","400 千克"],"a":0,"e":"500 − 200 = 300（千克）。","s":"课本第4单元·质量计算"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">⚖️</span><span class=\"viz-price\">2吨铁</span><span class=\"viz-op\">vs</span><span class=\"viz-price\">2000千克棉花</span></div>","q":"2 吨铁和 2000 千克棉花相比，（　）。","o":["铁重","棉花重","一样重","无法比较"],"a":2,"e":"2 吨 = 2000 千克，质量相同，所以一样重。别被\"铁比棉花重\"的错觉骗了！","s":"课本第4单元·质量观念"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🍎</span><span class=\"viz-price\">15千克/箱 × 8箱</span></div>","q":"一箱苹果重 15 千克，8 箱一共重多少千克？","o":["23 千克","120 千克","105 千克","150 千克"],"a":1,"e":"15 × 8 = 120（千克）。","s":"课本第4单元·质量乘法"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🦢4千克</span><span class=\"viz-op\">🐔比鹅轻3千克</span></div>","q":"一只鹅重 4 千克，一只鸡比鹅轻 3 千克。鹅和鸡一共重多少千克？","o":["5 千克","7 千克","1 千克","9 千克"],"a":0,"e":"鸡重 4 − 3 = 1（千克），一共 4 + 1 = 5（千克）。","s":"课本第4单元·质量综合"}]]},{"id":"multiply","icon":"✖️","title":"备货计算器","tag":"多位数乘一位数","unit":"第5单元","color":"#FCE4EC","desc":"整盒鸡蛋、整把餐椅，大数乘法一口算","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">13 × 2</span></div>","q":"口算：13 × 2 = （　）。","o":["15","26","23","36"],"a":1,"e":"把 13 分成 10 和 3：10 × 2 = 20，3 × 2 = 6，20 + 6 = 26。","s":"课本第5单元·口算乘法（13×2）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">30 × 7</span></div>","q":"口算：30 × 7 = （　）。","o":["37","210","21","300"],"a":1,"e":"30 是 3 个十，3 × 7 = 21，就是 21 个十 = 210。","s":"课本第5单元·口算乘法（30×7）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">800 × 9</span></div>","q":"口算：800 × 9 = （　）。","o":["720","7200","72","72000"],"a":1,"e":"800 是 8 个百，8 × 9 = 72，就是 72 个百 = 7200。","s":"课本第5单元·口算乘法（800×9）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">21 × 2</span></div>","q":"口算：21 × 2 = （　）。","o":["23","42","41","24"],"a":1,"e":"20 × 2 = 40，1 × 2 = 2，40 + 2 = 42。","s":"课本第5单元·口算乘法（21×2）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">90 × 8</span></div>","q":"口算：90 × 8 = （　）。","o":["72","720","98","702"],"a":1,"e":"9 × 8 = 72，90 × 8 就是 72 个十 = 720。","s":"课本第5单元·口算乘法（90×8）"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">48 × 7</span></div>","q":"笔算：48 × 7 = （　）。","o":["336","326","286","346"],"a":0,"e":"个位 8 × 7 = 56 写 6 进 5；十位 4 × 7 = 28 加 5 得 33。结果 336。","s":"课本第5单元·笔算乘法（48×7）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">137 × 6</span></div>","q":"笔算：137 × 6 = （　）。","o":["722","822","782","872"],"a":1,"e":"7×6=42 写 2 进 4；3×6=18 加 4 得 22 写 2 进 2；1×6=6 加 2 得 8。结果 822。","s":"课本第5单元·笔算乘法（137×6）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🛒90元</span><span class=\"viz-op\">×5辆</span></div>","q":"一辆儿童三轮车 90 元，幼儿园买 5 辆一共用了多少钱？","o":["450 元","95 元","540 元","405 元"],"a":0,"e":"90 × 5 = 450（元）。整十数乘一位数，先算 9 × 5 = 45，再添一个 0。","s":"课本第5单元·练习八（三轮车90元）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🏸12只/筒</span><span class=\"viz-op\">×3筒</span></div>","q":"一筒羽毛球有 12 只，买 3 筒一共有多少只？","o":["15 只","36 只","26 只","39 只"],"a":1,"e":"12 × 3 = 36（只）。课本练习八里也有这道题！","s":"课本第5单元·练习八（羽毛球12只/筒）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">💰</span><span class=\"viz-price\">每月攒20元 × 6个月</span></div>","q":"小军每个月攒 20 元零花钱，6 个月一共攒多少钱？","o":["26 元","120 元","100 元","140 元"],"a":1,"e":"20 × 6 = 120（元）。","s":"课本第5单元·练习八（每月攒20元）"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">179 × 4</span></div>","q":"笔算：179 × 4 = （　）。","o":["616","716","706","726"],"a":1,"e":"9×4=36 写 6 进 3；7×4=28 加 3 得 31 写 1 进 3；1×4=4 加 3 得 7。结果 716。","s":"课本第5单元·笔算乘法（179×4）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">24支/盒 × 8盒 ÷ 6班</span></div>","q":"学校买来 8 盒彩笔，每盒 24 支，平均分给 6 个班，每班分到多少支？","o":["32 支","24 支","16 支","48 支"],"a":0,"e":"一共 24 × 8 = 192（支），平均分成 6 份：192 ÷ 6 = 32（支）。","s":"课本第5单元·乘除混合应用"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">306 × 5</span></div>","q":"笔算：306 × 5 = （　）。","o":["1530","15030","1630","1300"],"a":0,"e":"个位 6 × 5 = 30 写 0 进 3；十位是 0，0 × 5 = 0 加 3 得 3；百位 3 × 5 = 15。结果 1530。中间的 0 也要乘！","s":"课本第5单元·中间有0的乘法"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">整十数 × 一位数 = 240</span></div>","q":"下面哪个算式的积是 240？","o":["30 × 8","30 × 6","40 × 5","20 × 8"],"a":0,"e":"30 × 8 = 240。课本练习八让写出积是 240 的算式，还可以是 40 × 6、60 × 4、80 × 3。","s":"课本第5单元·练习八（积是240的算式）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">每天24页 × 5天</span><span class=\"viz-op\">还剩38页</span></div>","q":"一本书每天读 24 页，读了 5 天，还剩 38 页没读。这本书一共有多少页？","o":["158 页","120 页","62 页","178 页"],"a":0,"e":"已读 24 × 5 = 120（页），加上剩下的 38 页：120 + 38 = 158（页）。","s":"课本第5单元·解决问题"}]]},{"id":"fraction","icon":"🍰","title":"分蛋糕高手","tag":"分数的初步认识","unit":"第6单元","color":"#E8F5E9","desc":"平均分食物，认识几分之一、几分之几","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🥮</span><span class=\"viz-op\">平均分成2份</span></div>","q":"把一个月饼平均分成 2 份，每份是这个月饼的（　）。","o":["1/2","1/3","1/4","2"],"a":0,"e":"把一个整体平均分成 2 份，每份就是它的 1/2。注意是\"平均分\"哦！","s":"课本第6单元·几分之一（月饼分2份）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">◻️</span><span class=\"viz-op\">平均分成4份，涂1份</span></div>","q":"把一张正方形纸平均分成 4 份，涂其中的 1 份，涂色部分是这张纸的（　）。","o":["1/2","1/4","1/3","4"],"a":1,"e":"平均分成 4 份，1 份就是 1/4。","s":"课本第6单元·几分之一（正方形纸折4份）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📏</span><span class=\"viz-op\">1分米平均分成10份</span></div>","q":"把 1 分米平均分成 10 份，每份是（　）分米。","o":["1/2","1/10","1/100","10"],"a":1,"e":"平均分成 10 份，每份是 1/10 分米，也就是 1 厘米。","s":"课本第6单元·把1分米平均分成10份"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🎂</span><span class=\"viz-op\">平均切成8块，每块</span></div>","q":"一个蛋糕平均切成 8 块，每块是这个蛋糕的（　）。","o":["1/8","1/4","1/2","8"],"a":0,"e":"平均分成 8 份，每份是 1/8。分母就是平均分的份数。","s":"课本第6单元·几分之一"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🍑</span><span class=\"viz-price\">8个平均分成4份</span></div>","q":"把 8 个桃子平均分成 4 份，每份是这堆桃子的（　）。","o":["1/2","1/4","1/8","4"],"a":1,"e":"平均分成 4 份，每份是整体的 1/4。（每份具体是 8 ÷ 4 = 2 个，但这里问的是\"几分之几\"。）","s":"课本第6单元·把一些物体平均分"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">💧</span><span class=\"viz-price\">24瓶平均分成3份</span></div>","q":"一箱矿泉水有 24 瓶，平均分成 3 份，每份是这箱矿泉水的（　）。","o":["1/2","1/3","1/4","3"],"a":1,"e":"平均分成 3 份，每份就是 1/3。（每份有 24 ÷ 3 = 8 瓶。）","s":"课本第6单元·一箱24瓶平均分成3份"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📄</span><span class=\"viz-op\">长方形纸对折再对折</span></div>","q":"把一张长方形纸对折两次后展开，每份是这张纸的（　）。","o":["1/2","1/4","1/8","2"],"a":1,"e":"对折一次分成 2 份，再对折分成 4 份，每份是 1/4。","s":"课本第6单元·拿长方形纸对折"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">1/2</span><span class=\"viz-op\">○</span><span class=\"viz-price\">1/4</span></div>","q":"比较大小：1/2 ○ 1/4，○ 里应填（　）。","o":[">","<","=","无法比较"],"a":0,"e":"分子都是 1 时，平均分的份数越少，每份越大。分 2 份比分成 4 份每份大，所以 1/2 > 1/4。","s":"课本第6单元·分数比较"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧽</span><span class=\"viz-price\">一盒橡皮平均分成5份</span></div>","q":"把一盒橡皮平均分成 5 份，每份是这盒橡皮的（　）。","o":["1/4","1/5","1/6","5"],"a":1,"e":"平均分成 5 份，每份是 1/5。","s":"课本第6单元·做一做（平均分成几份）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🎀</span><span class=\"viz-price\">彩带平均分成6份，取3份</span></div>","q":"把一根彩带平均分成 6 份，取其中的 3 份，是这根彩带的（　）。","o":["3/6","1/3","3/6 和 1/3 都对","6/3"],"a":2,"e":"取 3 份就是 3/6；3/6 也等于 1/2。这里两个写法表示同样多，都对！（更简单地说是 1/2）","s":"课本第6单元·几分之几"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🐰20只</span><span class=\"viz-op\">其中1/4是黑兔</span></div>","q":"学校饲养组养了 20 只兔子，其中 1/4 是黑兔，黑兔有多少只？","o":["4 只","5 只","10 只","16 只"],"a":1,"e":"把 20 只平均分成 4 份：20 ÷ 4 = 5（只），1 份是 5 只，所以黑兔有 5 只。","s":"课本第6单元·练习（20只兔子1/4是黑兔）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧵</span><span class=\"viz-op\">先用1/2，再用剩下的1/2</span></div>","q":"一根彩带，第一次用去它的 1/2，第二次用去剩下的 1/2，两次一共用去全长的（　）。","o":["3/4","1/2","1/4","1"],"a":0,"e":"第一次用去 1/2，还剩 1/2；第二次用去剩下的一半，即 1/4。两次共用 1/2 + 1/4 = 3/4。","s":"课本第6单元·分数综合"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🃏12张</span><span class=\"viz-op\">拿出1/3</span></div>","q":"小明有 12 张卡片，他拿出其中的 1/3 给小红，小明拿出了多少张？","o":["3 张","4 张","6 张","9 张"],"a":1,"e":"把 12 平均分成 3 份：12 ÷ 3 = 4（张），1 份是 4 张。","s":"课本第6单元·求一个数的几分之一"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">3/8</span><span class=\"viz-op\">○</span><span class=\"viz-price\">5/8</span></div>","q":"比较大小：3/8 ○ 5/8，○ 里应填（　）。","o":[">","<","=","无法比较"],"a":1,"e":"分母相同都是 8，分子大的分数就大。3 < 5，所以 3/8 < 5/8。","s":"课本第6单元·同分母分数比较"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🍉</span><span class=\"viz-price\">切8块：爸3块+妈2块</span></div>","q":"一个西瓜平均切成 8 块，爸爸吃了 3 块，妈妈吃了 2 块，两人一共吃了这个西瓜的（　）。","o":["5/8","3/8","2/8","1/8"],"a":0,"e":"一共吃了 3 + 2 = 5（块），每块是 1/8，5 块就是 5/8。","s":"课本第6单元·同分母分数加法"}]]},{"id":"lines","icon":"📐","title":"摆线小工匠","tag":"线段·射线·直线·角","unit":"第7单元","color":"#E3F2FD","desc":"拉线送餐、认桌面上的角，认识线和角","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">➖</span><span class=\"viz-op\">直线有（　）个端点</span></div>","q":"一条直线有（　）个端点。","o":["0","1","2","无数"],"a":0,"e":"直线可以向两端无限延伸，没有端点，也量不出长度。","s":"课本第7单元·线段、射线、直线"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🔦</span><span class=\"viz-op\">光束是射线</span></div>","q":"手电筒射出的光束可以看作射线，它有（　）个端点。","o":["0","1","2","3"],"a":1,"e":"射线只有一个端点，向一端无限延伸。手电筒的灯泡就是那个端点。","s":"课本第7单元·射线的认识"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">▭</span><span class=\"viz-op\">数直角</span></div>","q":"一张长方形餐桌面有（　）个直角。","o":["2","3","4","6"],"a":2,"e":"长方形的四个角都是直角，所以用三角尺比一比，能找到 4 个直角。","s":"课本第7单元·直角的认识"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">比直角大的角</span></div>","q":"比直角大的角叫作（　）。","o":["锐角","钝角","直角","平角"],"a":1,"e":"比直角小的是锐角，比直角大的是钝角。","s":"课本第7单元·锐角和钝角"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧵</span><span class=\"viz-op\">拉紧的送餐绳</span></div>","q":"餐厅里拉紧的一根绳子，可以看作（　）。","o":["线段","射线","直线","曲线"],"a":0,"e":"课本上说：一根拉紧的线、绷紧的弦，都可以看作线段——它有两个端点、能量出长度。","s":"课本第7单元·线段的认识"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📐</span><span class=\"viz-op\">一个三角尺上有几个直角？</span></div>","q":"一块三角尺上有（　）个直角。","o":["0","1","2","3"],"a":1,"e":"每块三角尺上都只有 1 个直角，另外两个是锐角。","s":"课本第7单元·每个三角尺上都有一个直角"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📍➡️➡️</span><span class=\"viz-op\">一个点引出两条射线</span></div>","q":"从一个点引出两条射线，就组成一个（　）。","o":["线段","角","直线","三角形"],"a":1,"e":"课本定义：从一个点引出两条射线得到的图形就是角，这两条射线是角的两条边。","s":"课本第7单元·角的认识"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📕</span><span class=\"viz-op\">数学书封面的角</span></div>","q":"数学书封面是长方形，它的 4 个角都是（　）。","o":["锐角","钝角","直角","平角"],"a":2,"e":"长方形四个角都是直角，可以用三角尺上的直角比一比验证。","s":"课本第7单元·课桌面可以看作什么图形"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">角的两条边是</span></div>","q":"角的两条边是（　）。","o":["两条线段","两条射线","两条直线","两条曲线"],"a":1,"e":"角由一个顶点引出的两条射线组成，射线可以无限延伸，所以角的两条边是射线。","s":"课本第7单元·角的组成"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🧣</span><span class=\"viz-op\">红领巾上的角</span></div>","q":"一条红领巾上有 1 个钝角，另外两个角是（　）。","o":["直角","锐角","钝角","平角"],"a":1,"e":"红领巾是三角形，有 1 个钝角和 2 个锐角。课本让学生找红领巾上的锐角、直角、钝角。","s":"课本第7单元·找物体上的锐角、直角、钝角"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">直线l上有A、B、C三点</span></div>","q":"直线 l 上有 A、B、C 三个点，以其中任意两点为端点的线段一共有（　）条。","o":["2","3","6","无数"],"a":1,"e":"两两组合：线段 AB、线段 AC、线段 BC，共 3 条。（同一直线上，端点不同就是不同线段。）","s":"课本第7单元·数线段练习"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">线段向一端无限延伸</span></div>","q":"把一条线段向一端无限延伸，就得到（　）。","o":["直线","射线","另一条线段","角"],"a":1,"e":"课本定义：把线段向一端无限延伸得到射线（一个端点）；向两端无限延伸得到直线（没有端点）。","s":"课本第7单元·线段、射线、直线的关系"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📖</span><span class=\"viz-op\">角的两边张口</span></div>","q":"角的两边张口越大，这个角就越（　）。","o":["小","大","不变","无法判断"],"a":1,"e":"角的大小与两边张口的大小有关，张口越大，角越大；和边的长短无关。","s":"课本第7单元·张口越大，角越大"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📐</span><span class=\"viz-op\">用三角尺的直角比一比</span></div>","q":"用一个三角尺的直角去比一个角，发现这个角比直角小，它是（　）。","o":["锐角","钝角","直角","平角"],"a":0,"e":"用三角尺上的直角作标准来比：比直角小的是锐角，比直角大的是钝角。","s":"课本第7单元·用三角尺判断角"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">▭</span><span class=\"viz-op\">数线段</span></div>","q":"一个长方形由（　）条线段围成。","o":["2","3","4","6"],"a":2,"e":"长方形有上、下、左、右四条边，每条边都是线段，共 4 条。","s":"课本第7单元·数图形中的线段"}]]},{"id":"code","icon":"🔢","title":"编码管理员","tag":"数字编码","unit":"第8单元","color":"#F3E5F5","desc":"看懂桌牌、工号、身份证里的数字秘密","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">邮政编码 100000</span></div>","q":"邮政编码的前两位数字通常表示（　）。","o":["省（自治区、直辖市）","街道","门牌号","楼栋"],"a":0,"e":"邮政编码按地区层级编制，前两位表示省、自治区或直辖市，越往后越具体。","s":"课本第8单元·认识邮政编码"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">010</span><span class=\"viz-op\">北京电话区号</span></div>","q":"电话号码前的“010”是（　）。","o":["区号","邮编","身份证号","学号"],"a":0,"e":"010 是北京的电话区号。区号帮助我们区分不同城市的电话。","s":"课本第8单元·生活中的数字编码（010北京）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📖</span><span class=\"viz-price\">ISBN 978-7-5640-0145-2</span></div>","q":"图书封面上的 ISBN 是这本书的（　）。","o":["身份号码","价格","页数","出版日期"],"a":0,"e":"ISBN 是国际标准书号，相当于每本书的\"身份号码\"，一本书一个号。","s":"课本第8单元·认识数字编码（ISBN）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">三(2)班</span><span class=\"viz-op\">用数字记作</span></div>","q":"把“三年级 2 班”用两位数字编码，可以写作（　）。","o":["02","32","23","2"],"a":1,"e":"用两位数字，十位表示年级、个位表示班级：三年级 2 班记作 32。","s":"课本第8单元·编制学号"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">1208 = 12楼08号</span><span class=\"viz-op\">那么 905 是？</span></div>","q":"宾馆房间号“1208”表示 12 楼 08 号，那么“905”表示（　）。","o":["9 楼 05 号","90 楼 5 号","9 楼 5 号","905 楼"],"a":0,"e":"房间号前面的数字表示楼层，后面两位表示房间序号。905 就是 9 楼 05 号房。","s":"课本第8单元·按标准编码"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🪪</span><span class=\"viz-price\">第7—14位</span></div>","q":"公民身份号码中，第 7 到 14 位表示（　）。","o":["出生日期","姓名","性别","住址"],"a":0,"e":"身份证号第 7—14 位是出生日期码，比如 20100512 表示 2010 年 5 月 12 日出生。","s":"课本第8单元·身份证上的数字表示什么"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">邮政编码</span><span class=\"viz-op\">由几位数字组成？</span></div>","q":"我国的邮政编码由（　）位数字组成。","o":["4","5","6","7"],"a":2,"e":"邮政编码是 6 位数字，如 100000，按省、市、区、投递局分层编制。","s":"课本第8单元·邮政编码100000"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">12345678</span><span class=\"viz-op\">加区号为了？</span></div>","q":"电话号码前面加上区号，是为了（　）。","o":["区分不同地区","让号码更长","好看","没有作用"],"a":0,"e":"不同城市的电话可能重复，加区号就能区分不同地区，保证号码唯一。","s":"课本第8单元·编码的唯一性"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">编学号要包含年份、班级、座位</span></div>","q":"给全班编学号时，要包含入学年份、班级和座位号，主要是为了让每个学号（　）。","o":["不重复","更好看","数字更少","随便编"],"a":0,"e":"编码的核心要求是唯一，别人一看号码就知道是谁，且不会和别人重复。","s":"课本第8单元·编制学号"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">📦</span><span class=\"viz-op\">商品上的条形码</span></div>","q":"商品包装上的条形码是一种（　）。","o":["数字编码","加减法","长度单位","质量单位"],"a":0,"e":"条形码用宽窄不同的条纹表示一串数字，是数字编码在生活中的应用。","s":"课本第8单元·生活中的数字编码"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-op\">4位编码：前2位班级+后2位学号</span></div>","q":"用 4 位数字编码：前两位表示班级，后两位表示学号。5 班 18 号应写作（　）。","o":["0518","518","5018","1850"],"a":0,"e":"班级\"5\"占两位写成 05，学号\"18\"占两位，合起来是 0518，位数要凑齐。","s":"课本第8单元·编制学号（凑齐位数）"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">ISBN 978-7-5640-0145-2</span></div>","q":"图书编号 ISBN 978-7-5640-0145-2 中，“978”表示（　）。","o":["图书类代码","出版年份","书的页数","价格"],"a":0,"e":"978 是图书类的国际前缀号。课本里展示了这个真实的 ISBN 编码。","s":"课本第8单元·ISBN编码"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">给全校编学号</span></div>","q":"如果只给一个班编学号，用 2 位数字够了；如果要给全校编学号，编码需要（　）。","o":["包含更多信息","保持2位不变","用同样数字","减少位数"],"a":0,"e":"范围越大，编码要包含的信息越多（如年级、班级），位数也要增加，才能保证每人一个不重复的号。","s":"课本第8单元·议一议（给全校、全市编学号）"},{"v":"<div class=\"viz-row\"><span class=\"viz-item\">🪪</span><span class=\"viz-op\">身份证最后一位</span></div>","q":"公民身份号码的最后一位是（　）。","o":["校验码","出生年份","顺序码","区号"],"a":0,"e":"身份证最后一位是校验码，用来检查号码是否正确，防止写错。","s":"课本第8单元·身份证号码的结构"},{"v":"<div class=\"viz-row\"><span class=\"viz-op\">用3位数字给班级编号</span></div>","q":"如果用 3 位数字给班级编号（从 001 开始），最多能编多少个不同的班？","o":["99","999","100","300"],"a":1,"e":"3 位数字从 001 到 999，一共可以编 999 个不同的号，足够全校甚至更大范围使用。","s":"课本第8单元·编码容量"}]]},{"id":"olympiad","icon":"🏆","title":"思维挑战营","tag":"浅奥·思维拓展","unit":"拓展","color":"#FCE4EC","desc":"课本之外的思维题：和倍、差倍、鸡兔同笼、植树","groups":[[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">两数和36</span><span class=\"viz-op\">大数是小的2倍</span></div>","q":"两个数的和是 36，大数是小数的 2 倍。这两个数分别是（　）。","o":["24和12","18和18","20和16","30和6"],"a":0,"e":"小数 1 份，大数 2 份，共 3 份 = 36，1 份 = 36 ÷ 3 = 12，大数 = 12 × 2 = 24。","s":"思维拓展·和倍问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">大数比小数多12</span><span class=\"viz-op\">大数是小的3倍</span></div>","q":"大数比小数多 12，且大数是小数的 3 倍。小数是（　）。","o":["4","6","8","12"],"a":1,"e":"大数 3 份、小数 1 份，相差 2 份 = 12，1 份 = 12 ÷ 2 = 6，小数是 6。","s":"思维拓展·差倍问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">从前数第5</span><span class=\"viz-op\">·</span><span class=\"viz-price\">从后数第4</span></div>","q":"排队时，从前往后数小刚是第 5 个，从后往前数他是第 4 个，这一队共有（　）人。","o":["8","9","10","7"],"a":0,"e":"5 + 4 = 9，但小刚被数了两次，要减 1：9 − 1 = 8（人）。","s":"思维拓展·排队问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">10米路</span><span class=\"viz-op\">每隔2米栽1棵，两端都栽</span></div>","q":"一条 10 米长的小路，每隔 2 米栽一棵树，两端都栽，一共栽（　）棵。","o":["4","5","6","10"],"a":2,"e":"10 ÷ 2 = 5（个间隔），两端都栽时棵数比间隔多 1：5 + 1 = 6（棵）。","s":"思维拓展·植树问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">鸡兔共5个头</span><span class=\"viz-op\">14只脚</span></div>","q":"笼子里鸡和兔一共 5 个头、14 只脚，鸡和兔各有几只？","o":["鸡3兔2","鸡2兔3","鸡4兔1","鸡1兔4"],"a":0,"e":"假设全是鸡：5 × 2 = 10 只脚，比 14 少 4 只。每只兔比鸡多 2 只脚，4 ÷ 2 = 2（只兔），鸡 5 − 2 = 3（只）。","s":"思维拓展·鸡兔同笼"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">每人4个多3个</span><span class=\"viz-op\">VS</span><span class=\"viz-price\">每人5个少2个</span></div>","q":"分橘子：每人 4 个多 3 个，每人 5 个少 2 个。有几个人？几个橘子？","o":["4人19个","5人23个","6人27个","5人22个"],"a":1,"e":"每人相差 5 − 4 = 1 个，一共相差 3 + 2 = 5 个，人数 5 ÷ 1 = 5（人）。橘子 5 × 4 + 3 = 23（个）。","s":"思维拓展·盈亏问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">两数和48</span><span class=\"viz-op\">大数是小的3倍</span></div>","q":"两个数的和是 48，大数是小数的 3 倍，大数是（　）。","o":["12","24","36","32"],"a":2,"e":"小数 1 份、大数 3 份，共 4 份 = 48，1 份 = 12，大数 = 12 × 3 = 36。","s":"思维拓展·和倍问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">共12人</span><span class=\"viz-op\">小明前面有5人</span></div>","q":"一共 12 人排队，小明前面有 5 人，他后面有（　）人。","o":["5","6","7","8"],"a":1,"e":"小明排在第 6 个，他后面有 12 − 6 = 6（人）。注意\"前面有5人\"不包括他自己。","s":"思维拓展·排队问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">每隔5米栽1棵</span><span class=\"viz-op\">共栽9棵，两端都栽</span></div>","q":"一条小路每隔 5 米栽一棵树，两端都栽，一共栽了 9 棵。这条路长（　）米。","o":["40","45","50","36"],"a":0,"e":"两端都栽时，间隔数 = 棵数 − 1 = 8 个，路长 8 × 5 = 40（米）。","s":"思维拓展·植树问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">小明8岁</span><span class=\"viz-op\">妈妈年龄是他的4倍</span></div>","q":"小明今年 8 岁，妈妈的年龄是小明的 4 倍，妈妈比小明大（　）岁。","o":["24","32","4","40"],"a":0,"e":"妈妈 8 × 4 = 32（岁），比小明大 32 − 8 = 24（岁）。","s":"思维拓展·倍数问题"}],[{"v":"<div class=\"viz-row\"><span class=\"viz-price\">鸡兔10个头</span><span class=\"viz-op\">28只脚</span></div>","q":"鸡和兔一共 10 个头、28 只脚，兔有（　）只。","o":["4","6","5","8"],"a":0,"e":"假设全是鸡：10 × 2 = 20 只脚，比 28 少 8 只。每只兔多 2 只脚，8 ÷ 2 = 4（只兔）。","s":"思维拓展·鸡兔同笼"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">每人6颗多5颗</span><span class=\"viz-op\">VS</span><span class=\"viz-price\">每人7颗少3颗</span></div>","q":"分糖果：每人 6 颗多 5 颗，每人 7 颗少 3 颗。有几个人？几颗糖？","o":["7人47颗","8人53颗","9人59颗","8人48颗"],"a":1,"e":"每人相差 7 − 6 = 1 颗，一共相差 5 + 3 = 8 颗，人数 8 ÷ 1 = 8（人）。糖 8 × 6 + 5 = 53（颗）。","s":"思维拓展·盈亏问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">红黄蓝顺序排列</span><span class=\"viz-op\">第20个什么颜色？</span></div>","q":"红、黄、蓝三种颜色的气球按顺序不断重复排列：红、黄、蓝、红、黄、蓝……第 20 个气球是（　）色。","o":["红","黄","蓝","无法确定"],"a":1,"e":"每 3 个一组，20 ÷ 3 = 6 组余 2，第 2 个是黄色，所以第 20 个是黄色。","s":"思维拓展·周期问题"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">圆形池塘一周30米</span><span class=\"viz-op\">每隔5米栽1棵</span></div>","q":"一个圆形池塘周长 30 米，每隔 5 米栽一棵树，一共栽（　）棵。","o":["5","6","7","30"],"a":1,"e":"封闭图形栽树：棵数 = 间隔数。30 ÷ 5 = 6（个间隔），所以栽 6 棵，首尾相接不多不少。","s":"思维拓展·封闭图形植树"},{"v":"<div class=\"viz-row\"><span class=\"viz-price\">两数和30</span><span class=\"viz-op\">两数差10</span></div>","q":"两个数的和是 30，差是 10，较大的数是（　）。","o":["15","20","25","10"],"a":1,"e":"大数 = (和 + 差) ÷ 2 = (30 + 10) ÷ 2 = 20，小数 = 30 − 20 = 10。","s":"思维拓展·和差问题"}]]}];
+
+/* ============ 状态与存储 ============ */
+const KEY_COIN='restaurantMath_coin4',KEY_STAR='restaurantMath_star4';
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let coins=load(KEY_COIN,0),stars=load(KEY_STAR,{});
+let curLevel=null,curTier=0,curQ=0,correctCount=0,locked=false;
+const grid=document.getElementById('levelGrid'),overlay=document.getElementById('overlay'),panel=document.getElementById('gamePanel');
+function starKey(lid,tid){return lid+'_'+tid;}
+function totalStars(){let t=0;LEVELS.forEach(l=>TIERS.forEach((_,ti)=>{t+=(stars[starKey(l.id,ti)]||0)}));return t;}
+function refreshHeader(){document.getElementById('coinNum').textContent=coins;document.getElementById('starNum').textContent=totalStars();}
+
+function renderGrid(){
+  grid.innerHTML=LEVELS.map(l=>{
+    let sb='';
+    TIERS.forEach((t,ti)=>{const s=stars[starKey(l.id,ti)]||0;sb+=`<span class="tier-star ${s>0?'got':''}">${t.icon}${s}</span>`;});
+    return `<div class="level-card" style="--card-bg:${l.color}" onclick="openLevel('${l.id}')">
+      <div class="card-top"><div class="card-icon">${l.icon}</div><div><div class="card-title">${l.title}</div><span class="card-tag">${l.tag}</span><span class="card-unit">${l.unit}</span></div></div>
+      <div class="card-desc">${l.desc}</div>
+      <div class="card-bottom"><span class="tier-stars">${sb}</span><span class="card-go">进入 →</span></div>
+    </div>`;
+  }).join('');
+}
+function openLevel(id){curLevel=LEVELS.find(l=>l.id===id);sfx('open');overlay.classList.add('show');showTierSelect();}
+function closeGame(){overlay.classList.remove('show');renderGrid();refreshHeader();}
+function showTierSelect(){
+  panel.innerHTML=`
+    <div class="game-head"><div class="g-icon">${curLevel.icon}</div><h3>${curLevel.title}</h3><span class="game-unit-label">${curLevel.unit} · ${curLevel.tag}</span><button class="close-btn" onclick="closeGame()">×</button></div>
+    <p class="tier-intro">这一关有三道"菜"，难度层层升级。选一组开始吧——每组 5 题，全对拿 ⭐⭐⭐！</p>
+    <div class="tier-list">
+      ${TIERS.map((t,ti)=>{
+        const s=stars[starKey(curLevel.id,ti)]||0;
+        let sh='';for(let i=0;i<3;i++)sh+=`<span class="${i<s?'':'dim'}">★</span>`;
+        return `<div class="tier-card" style="background:${t.bg};border-color:${t.color}33" onclick="openTier(${ti})">
+          <div class="tier-ico">${t.icon}</div>
+          <div class="tier-info"><div class="tier-name">${t.name}<span>${t.sub}</span></div><div class="tier-hint">${t.hint}</div></div>
+          <div class="tier-right"><div class="tier-stars-big">${sh}</div><div class="tier-qnum">5 题</div></div>
+          <div class="tier-arrow">›</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+function openTier(ti){curTier=ti;curQ=0;correctCount=0;locked=false;sfx('open');renderQuestion();}
+function renderQuestion(){
+  const q=curLevel.groups[curTier][curQ],t=TIERS[curTier];
+  locked=false;
+  const pct=(curQ/QN)*100;
+  panel.innerHTML=`
+    <div class="game-head"><div class="g-icon">${curLevel.icon}</div><h3>${curLevel.title}</h3><button class="close-btn" onclick="closeGame()">×</button></div>
+    <div class="tier-banner" style="background:${t.bg};color:${t.color}">${t.icon} ${t.name} · ${t.sub}</div>
+    <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+    <div class="q-count">第 ${curQ+1} / ${QN} 题</div>
+    <div class="viz-box">${q.v}</div>
+    <div class="question">${q.q}</div>
+    <div class="options" id="options">${q.o.map((o,i)=>`<div class="option" onclick="pick(${i})">${o}</div>`).join('')}</div>
+    <div class="feedback" id="feedback"></div>`;
+}
+function pick(idx){
+  if(locked)return;
+  const q=curLevel.groups[curTier][curQ],fb=document.getElementById('feedback'),opts=document.querySelectorAll('.option');
+  sfx('tap');
+  if(idx===q.a){
+    locked=true;correctCount++;coins+=5;save(KEY_COIN,coins);refreshHeader();
+    opts[idx].classList.add('correct');opts.forEach(o=>o.classList.add('locked'));
+    sfx('correct');
+    const praise=['太棒了，答对啦！','完全正确，小老板真厉害！','好样的，就是这么算！','没错，你算得又快又准！','漂亮，答对了！'];
+    fb.className='feedback ok show';
+    fb.innerHTML=`<div class="feedback-title">🎉 ${praise[Math.floor(Math.random()*praise.length)]} <span style="font-size:14px">（+5 金币）</span></div>
+      <div class="feedback-text">${q.e}</div>
+      <div class="feedback-source">📚 ${q.s}</div>
+      <div class="feedback-actions"><button class="btn btn-primary" onclick="nextQuestion()">${curQ===QN-1?'查看战绩 →':'下一题 →'}</button></div>`;
+  }else{
+    opts[idx].classList.add('wrong');
+    sfx('wrong');
+    fb.className='feedback no show';
+    fb.innerHTML=`<div class="feedback-title">🤔 差一点点，再想想～</div><div class="feedback-text">别着急，看看上面的图，把数量关系理一理，再选一次！</div>`;
+    setTimeout(()=>opts[idx].classList.remove('wrong'),600);
+  }
+}
+function nextQuestion(){
+  sfx('tap');
+  curQ++;
+  if(curQ>=QN)showResult();else renderQuestion();
+}
+function showResult(){
+  const s=correctCount===QN?3:(correctCount>=QN-1?2:(correctCount>0?1:0));
+  if(correctCount===QN){coins+=10;save(KEY_COIN,coins);}
+  const k=starKey(curLevel.id,curTier);
+  if(s>(stars[k]||0)){stars[k]=s;save(KEY_STAR,stars);}
+  refreshHeader();
+  let sh='';for(let i=0;i<3;i++)sh+=`<span class="${i<s?'lit':'dim'}" style="animation-delay:${i*0.15}s">★</span>`;
+  const t=TIERS[curTier];
+  const msg=s===3?'完美通关，这一组拿满三星！':(s===2?'很棒！再挑战一次就能拿满三星啦！':'继续加油，多练几次就熟练啦！');
+  panel.innerHTML=`
+    <div class="result">
+      <div class="result-emoji">${s===3?'🏆':(s===0?'💪':'🎉')}</div>
+      <h3>${t.icon} ${t.name} · 闯关完成！</h3>
+      <div class="result-stars">${sh}</div>
+      <div class="result-info">答对 <b>${correctCount}/${QN}</b> 题　·　获得 <b>${s}</b> 星${s===3?'　·　全对奖励 <b>+10</b> 金币':''}<br>${msg}</div>
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="openTier(${curTier})">再玩一次</button>
+        <button class="btn btn-ghost" onclick="showTierSelect()">换一组</button>
+        <button class="btn btn-ghost" onclick="closeGame()">返回餐厅</button>
+      </div>
+    </div>`;
+  if(s===3){sfx('win');burst();}
+}
+function burst(){
+  const colors=['#FF7043','#FFA726','#66BB6A','#42A5F5','#AB47BC','#EC407A'];
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*0.3)+'s';
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3500);
+  }
+}
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeGame()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('show'))closeGame()});
+renderGrid();refreshHeader();
+</script>
+</body>
+</html>
