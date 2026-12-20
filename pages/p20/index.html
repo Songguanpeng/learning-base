@@ -48,7 +48,33 @@ html,body{margin:0;width:100%;height:100%;min-height:0;overflow:hidden}
 .gamefield .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
 .gamefield .slot>.card{height:100%}
 @media(max-width:420px){.count-actions{gap:5px}.count-actions .ctrl{font-size:12px;padding:0 8px}}
-</style><style id="fullscreen-controls">
+</style><style id="ipad-portrait">
+/* Tablet portrait / narrow split-view: keep controls readable instead of shrinking a landscape canvas. */
+@media (orientation:portrait) and (min-width:600px) and (max-width:1100px){
+  #gameViewport{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #gameViewport>.wrap{position:relative;top:auto;left:auto;width:auto!important;height:auto!important;max-width:none;margin:0 auto;padding:6px 14px 16px;display:block;transform:none}
+  .wrap>.boardHost{height:auto}
+  .boardHost>.cabinet{height:auto;margin-top:10px;grid-template-columns:minmax(0,1fr);gap:10px}
+  .cabinet>.leftRail{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto;gap:10px}
+  .leftRail>.showcase{justify-content:center}
+  .leftRail .stage{flex:none;height:74px;min-height:0}
+  .leftRail .instructions{padding:8px 12px 10px}
+  .leftRail .records{padding:9px 12px;gap:6px}
+  .leftRail .records h2{font-size:16px}
+  .leftRail .records .metric{padding:4px 8px}
+  .leftRail .records .metric:first-child b{font-size:34px}
+  .gamefield .hud{min-height:0;padding:8px 12px}
+  .gamefield .chip{min-width:44px;min-height:44px}
+  .gamefield .board{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(80px,auto));gap:8px}
+  .gamefield .slot>.card{min-height:80px}
+  .gamefield .boardfoot{min-height:44px;padding:6px 12px}
+}
+/* Landscape tablets retain the six-column board and use native-size touch controls. */
+@media (orientation:landscape) and (min-width:900px) and (max-width:1400px) and (pointer:coarse){
+  #gameViewport{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #gameViewport>.wrap{position:relative;top:auto;left:auto;width:auto!important;height:100%!important;min-height:580px;max-width:none;margin:0 auto;transform:none}
+  .gamefield .chip{min-width:44px;min-height:44px}
+}</style><style id="fullscreen-controls">
 .fullscreen-ctrl{flex:none;padding:0;min-width:44px;min-height:44px}
 .fullscreen-ctrl .exit-fullscreen,.fullscreen-ctrl[aria-pressed="true"] .enter-fullscreen{display:none}
 .fullscreen-ctrl[aria-pressed="true"] .exit-fullscreen{display:inline}
@@ -396,7 +422,7 @@ syncChrome();
 const curtain=$('countdown'),digit=$('countValue');let countHandle=0,step=0;
 function stopPreparation(){clearTimeout(countHandle);countHandle=0;document.body.classList.remove('preparing');if(curtain.open){try{curtain.close()}catch(e){curtain.removeAttribute('open')}}board.inert=false;curtain.classList.remove('go')}
 function startClock(){clock=setInterval(()=>{$('timer').textContent=time(performance.now()-started)},250)}
-function openBoard(){if(phase!=='count')return;stopPreparation();phase='play';locked=false;startMusic();document.body.classList.add('activegame');for(const card of board.querySelectorAll('.card'))card.setAttribute('aria-label',(card.dataset.kind==='en'?'英文：':'中文：')+card.querySelector('.word').textContent+(card.dataset.kind==='en'?'，点一下听读音':''));$('playstate').textContent='挑战进行中';started=performance.now();startClock();msg(mode==='match'?'找一张英文卡，和它的中文意思配成一对。':'点 🔊 再听一遍，选出正确的'+(mode==='quiz-word'?'英文单词。':'中文意思。'));if(mode!=='match')later(320,()=>{const q=quiz[qIndex];if(q)speak(q.w.en)});board.querySelector('.card')?.focus({preventScroll:true});if(getComputedStyle(document.querySelector(".cabinet")).gridTemplateColumns.split(" ").length===1)board.scrollIntoView({behavior:'instant',block:'start'})}
+function openBoard(){if(phase!=='count')return;stopPreparation();phase='play';locked=false;startMusic();document.body.classList.add('activegame');for(const card of board.querySelectorAll('.card'))card.setAttribute('aria-label',(card.dataset.kind==='en'?'英文：':'中文：')+card.querySelector('.word').textContent+(card.dataset.kind==='en'?'，点一下听读音':''));$('playstate').textContent='挑战进行中';started=performance.now();startClock();msg(mode==='match'?'找一张英文卡，和它的中文意思配成一对。':'点 🔊 再听一遍，选出正确的'+(mode==='quiz-word'?'英文单词。':'中文意思。'));if(mode!=='match')later(320,()=>{const q=quiz[qIndex];if(q)speak(q.w.en)});board.querySelector('.card')?.focus({preventScroll:true});if(getComputedStyle(document.querySelector(".cabinet")).gridTemplateColumns.split(" ").length===1)board.scrollIntoView({behavior:'auto',block:'start'})}
 function showBeat(){digit.textContent=step?String(step):'Go';digit.lang=step?'zh-CN':'en';$('countLive').lang=digit.lang;$('countLive').textContent=digit.textContent;curtain.classList.toggle('go',step===0);curtain.style.setProperty('--remain',String((3-step)*100/3));digit.classList.remove('beat');void digit.offsetWidth;digit.classList.add('beat');sound(step?'tick'+step:'start');countHandle=setTimeout(nextBeat,step?1000:360)}
 function nextBeat(){if(phase!=='count')return;if(step===0){openBoard();return}step--;showBeat()}
 function prepareRound(){if(phase!=='ready')return;primeMusic();phase='count';locked=true;step=3;board.inert=true;document.body.classList.add('preparing');try{if(typeof curtain.showModal!=='function'){openBoard();return}curtain.showModal();curtain.focus({preventScroll:true});showBeat()}catch(e){openBoard()}}
