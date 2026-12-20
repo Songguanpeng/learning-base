@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英语小家教 U4 / U5</title><style>*{box-sizing:border-box}body{margin:0;background:#eef6f4;color:#173b39;font:18px system-ui,sans-serif}main{max-width:560px;margin:auto;padding:18px}header{font-size:14px;color:#526b68}h1{font-size:25px}button,input,select{font:inherit;border-radius:14px;padding:14px;border:1px solid #a8c8c1}button{background:#fff;color:#173b39;cursor:pointer;min-height:52px}button.primary{background:#176b60;color:white;border:0;width:100%}button:disabled{opacity:.45}nav,.row{display:flex;gap:10px;flex-wrap:wrap}nav button{flex:1}button[aria-pressed=true]{background:#176b60;color:white}.card{background:white;border-radius:24px;padding:24px;margin:18px 0;box-shadow:0 5px 20px #173b3910;text-align:center;min-height:300px}.word{font-size:clamp(32px,9vw,58px);font-weight:750;overflow-wrap:anywhere;margin:20px 0}.hint{font-size:16px;color:#526b68}input{width:100%;text-align:center;font-size:28px;margin:12px 0}#status{min-height:24px;color:#8a4515;font-size:15px}#anim{min-height:110px}.letter{display:inline-block;background:#d9eee7;border-radius:10px;padding:6px;margin:2px;animation:jump .45s both}@keyframes jump{from{transform:translateY(35px);opacity:0}to{transform:translateY(0);opacity:1}}details{font-size:14px;margin:15px 0}#feedback{white-space:pre-wrap}button:focus-visible,input:focus-visible{outline:3px solid #e6a23c} @media(prefers-reduced-motion:reduce){.letter{animation:none}}</style><main><header>ENG-U45-WORDS-001 · 候选词表 45 项（原页待核）</header><h1>我的英语小家教</h1><nav><button id="u4" onclick="unit(4)">U4 Friends</button><button id="u5" onclick="unit(5)">U5 My home</button></nav><p id="progress"></p><div class="row"><button onclick="start(false)">下一组（2词）</button><button onclick="review()">错词重练</button><button onclick="retest()">隔天复测</button></div><section class="card" id="card"></section><div id="status" role="status"></div><details><summary>家长说明 / 记录</summary><p>先在真实场景听懂，再邀请说；不强迫跟读、不评分。每组2词，可暂停。听写时请关闭本说明，家长可在播音失败时口述。记录仅保存在本浏览器，未上传；清理浏览器会丢失。U5 an 暂用网页候选，原页待核。全部词条均可在源文件 DATA 中替换。</p><p id="stats"></p><button onclick="resetRecord()">清除本机记录</button></details></main><script>
+const DATA={4:`friend|朋友
+look|看，显得
+eye|眼睛
+mouth|嘴
+ear|耳朵
+nose|鼻子
+hair|头发
+big|大的
+small|小的
+short|短的
+long|长的
+like|喜欢
+fruit|水果
+banana|香蕉
+orange|橙，柑橘
+grape|葡萄
+apple|苹果
+juice|果汁
+ice cream|冰激凌
+cake|蛋糕
+arm|手臂
+leg|腿
+head|头，头部
+foot|脚，足
+hurt|感到疼痛`,5:`home|家，住所
+table|桌子
+bed|床
+chair|椅子
+clean|打扫；清洁
+desk|书桌
+welcome|欢迎
+where|在哪里；往哪里
+he|他
+kitchen|厨房
+bedroom|卧室
+bathroom|浴室
+living room|客厅
+toy|玩具
+an|一（一个）〔原页待核〕
+doll|玩偶，娃娃
+robot|机器人
+car|汽车
+ball|球
+train|火车`};for(const k in DATA)DATA[k]=DATA[k].split('\n').map(s=>s.split('|'));
+const $=id=>document.getElementById(id);let records={},cursor={4:0,5:0},u=4,group=[],i=0,stage='listen',mode='learn',token=0,timer=0,said=false;try{records=JSON.parse(localStorage.getItem('eng-u45-record')||'{}');cursor=JSON.parse(localStorage.getItem('eng-u45-cursor')||'{"4":0,"5":0}')}catch(e){}function save(){try{localStorage.setItem('eng-u45-record',JSON.stringify(records));localStorage.setItem('eng-u45-cursor',JSON.stringify(cursor))}catch(e){$('status').textContent='本机存储不可用，关闭后记录可能丢失。'}}function key(w){return u+':'+w}function current(){return group[i]}function stop(){token++;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}}function say(){stop();const t=token;said=false;$('status').textContent='';if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){fail();return}try{const a=new SpeechSynthesisUtterance(current()[0]);a.lang='en-GB';a.rate=.78;const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang==='en-GB'&&v.localService)||voices.find(v=>v.lang.startsWith('en')&&v.localService);if(v)a.voice=v;else if(voices.length){fail();return}a.onstart=()=>{if(t===token){said=true;clearTimeout(timer)}};a.onend=()=>{if(t===token)clearTimeout(timer)};a.onerror=()=>{if(t===token)fail()};timer=setTimeout(()=>{if(t===token&&!said)fail()},3500);speechSynthesis.speak(a)}catch(e){fail()}}function fail(){clearTimeout(timer);$('status').textContent='播音不可用或未启动。请检查音量，或请家长口述；不要猜答案。'}
+function unit(n){stop();u=n;start(false,true)}function start(repeat=false,keep=false){prompted=false;stop();mode='learn';if(!keep)cursor[u]=(cursor[u]+2)%DATA[u].length;group=DATA[u].slice(cursor[u],cursor[u]+2);i=0;stage='listen';save();render()}function review(){prompted=false;stop();mode='review';group=DATA[u].filter(([w])=>records[key(w)]?.wrong).slice(0,2);i=0;stage='listen';render()}function retest(){prompted=false;stop();mode='retest';group=DATA[u].filter(([w])=>records[key(w)]?.due<=Date.now()).slice(0,2);i=0;stage='test';render()}function next(s){stop();stage=s;render()}function advance(){prompted=false;stop();i++;stage=mode==='retest'?'test':'listen';render()}function defer(){const w=current()[0];records[key(w)]={...records[key(w)],pending:true};save();advance()}function button(label,action,primary=false){return `<button ${primary?'class="primary"':''} onclick="${action}">${label}</button>`}function render(){const c=$('card');$('status').textContent='';$('u4').setAttribute('aria-pressed',u===4);$('u5').setAttribute('aria-pressed',u===5);$('progress').textContent=`U${u} · ${DATA[u].length} 项候选 · ${mode==='retest'?'复测':mode==='review'?'错词':'学习'} ${Math.min(i+1,group.length)}/${group.length}`;const rr=Object.entries(records).filter(([k])=>k.startsWith(u+':'));$('stats').textContent=`本单元：独立写对 ${rr.filter(([k,r])=>r.correct&&!r.wrong).length}，待重练 ${rr.filter(([k,r])=>r.wrong).length}，提示后写对 ${rr.filter(([k,r])=>r.prompted).length}。`;if(!current()){c.innerHTML='<h2>这一组结束啦</h2><p>休息一下，或选择下一组。</p>';return}const [w,m]=current();const listen=button('🔊 听一听','say()',true);if(stage==='listen'){c.innerHTML=`<h2>听一听</h2><p class="hint">家长：用实物、动作或小选择示范词义。</p><div class="word" style="font-size:32px">${m}</div>${listen}<p>${button('我听懂了','next(\'speak\')')} ${button('下次再学','defer()')}</p>`}else if(stage==='speak'){c.innerHTML=`<h2>愿意的话，说一说</h2>${listen}<p>不用打分。</p>${button('看看单词','next(\'shape\')',true)}<p>${button('今天先到这里','defer()')}</p>`}else if(stage==='shape'){c.innerHTML=`<h2>看看字母</h2><div class="word">${w}</div>${listen}<p>${['arm','bathroom'].includes(w)?button('看小动画','animateWord()'):''}</p><div id="anim"></div>${button('遮住，自己写','next(\'test\')',true)}<p>${button('下次再写','defer()')}</p>`}else if(stage==='test'){c.innerHTML=`<h2>听音，自己写</h2>${listen}<form onsubmit="event.preventDefault();grade()"><input id="answer" aria-label="输入听到的英文" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="在这里写"><button class="primary" type="submit">检查</button></form><p>${button('不会，先跳过','skipTest()')}</p>`}else if(stage==='result'){c.innerHTML=`<h2 id="feedback"></h2><div class="word">${w}</div>${listen}<p>${button('下一词','advance()',true)}</p>${records[key(w)]?.wrong?button('看过后再写一次','retry()'):''}`}}
+var prompted=false;function grade(){const a=$('answer').value.trim().toLowerCase().replace(/\s+/g,' ');if(!a){$('status').textContent='可以先写，或点不会。';return}finish(a===current()[0])}function skipTest(){finish(false)}function finish(ok){const w=current()[0],old=records[key(w)]||{};records[key(w)]={...old,wrong:!ok||prompted,correct:ok&&!prompted,prompted:ok&&prompted,pending:false,due:Date.now()+86400000};const msg=ok?(prompted?'提示后写对啦，明天再试。':'独立写对啦！'):'再看看，下一次会更熟。';prompted=false;save();next('result');$('feedback').textContent=msg}function retry(){prompted=true;next('test')}function animateWord(){const w=current()[0],a=$('anim');a.innerHTML='';const t=++token;[...w].forEach((l,j)=>{setTimeout(()=>{if(t!==token||!a.isConnected)return;const span=document.createElement('span');span.className='letter';span.textContent=l;a.append(span)},j*260)});setTimeout(()=>{if(t!==token||!a.isConnected)return;const d=document.createElement('div');d.style.fontSize='48px';d.textContent=w==='arm'?'💪':'🛁';a.append(d)},w.length*260+300)}function resetRecord(){if(confirm('清除本机学习记录？')){records={};cursor={4:0,5:0};save();unit(u)}}unit(4);
+</script></html>

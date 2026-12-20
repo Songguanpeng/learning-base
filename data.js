@@ -29,6 +29,7 @@ const CURATED = [
   {t:"Unit 3 Learning",s:"英语",e:"📚",d:"12-08",n:"单词闯关大冒险 · 第3单元",p:"pages/p27/index.html"},
   {t:"Unit 4 Friends and food",s:"英语",e:"🍎",d:"12-08",n:"单词闯关大冒险 · 第4单元",p:"pages/p28/index.html"},
   {t:"Unit 5 My home",s:"英语",e:"🏠",d:"12-08",n:"单词闯关大冒险 · 第5单元",p:"pages/p29/index.html"},
+  {t:"英语小家教 · 四五单元听写",s:"英语",e:"🎧",d:"12-20",n:"先听再写，错词重练 · 候选词表",p:"pages/p45/index.html"},
   {t:"单词竞技场 · 三年级上册",s:"英语",e:"⚔️",d:"12-10",n:"红蓝双方抢答对战",p:"pages/p30/index.html"},
   {t:"词汇对战 · 自定义词表",s:"英语",e:"🧩",d:"12-10",n:"可以导入自己的单词表",p:"pages/p31/index.html"},
   {t:"词塔攻坚 Word Siege",s:"英语",e:"🏰",d:"12-09",n:"词汇攻城，按关推进",p:"pages/p32/index.html"},
