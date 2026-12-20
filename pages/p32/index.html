@@ -1046,9 +1046,14 @@ function audio() {
   if (!AC) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
-    AC = new Ctx();
+    try { AC = new Ctx(); } catch (e) { return null; }
   }
-  if (AC.state === 'suspended') AC.resume();
+  try {
+    if (AC.state === 'suspended') {
+      const resumed = AC.resume();
+      if (resumed && typeof resumed.catch === 'function') resumed.catch(() => {});
+    }
+  } catch (e) { return null; }
   return AC;
 }
 function tone(f1, dur, type = 'sine', vol = 0.12, delay = 0, f2 = null) {
