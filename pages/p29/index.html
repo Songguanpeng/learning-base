@@ -665,7 +665,11 @@ function renderHome(){
 function startLevel(i){ state.level=i; state.step=0; showScreen('screenGame'); renderStep(); }
 function renderStep(){
   stopRecSafely();
-  var dots=$('stepDots').children;
+  var progress=$('stepDots');
+  if(progress.children.length!==STEP_COUNT){
+    progress.innerHTML=Array(STEP_COUNT+1).join('<i></i>');
+  }
+  var dots=progress.children;
   for(var i=0;i<STEP_COUNT;i++){ dots[i].className = i<state.step?'done':(i===state.step?'on':''); }
   if(state.step===0) stepWordToPic();
   else if(state.step===1) stepListen();
@@ -804,7 +808,7 @@ function stepPicToWord(){
 /* 第4步：跟读三遍（说） */
 function stepRead(){
   var target=WORDS[state.level];
-  state.readCount=0;
+  var readCount=0, replayTimer;
   var h='<h2>🗣️ 大声跟读三遍</h2>'
        +'<p class="sub">先听发音，再大声读出来，读一遍点一下</p>'
        +'<div class="read-stage">'
@@ -825,7 +829,7 @@ function stepRead(){
        +'<div class="rec-hint" id="recHint">点录音后大声读单词，再点一次停止，就能听到自己的声音</div>'
        +'</div>'
        +'<div class="read-dots" id="readDots"><span>●</span><span>●</span><span>●</span></div>'
-       +'<button class="ok-btn" id="readDone">我读完第 1 遍啦 ✅</button>'
+       +'<button type="button" class="ok-btn" id="readDone" style="touch-action:manipulation">我读完第 1 遍啦 ✅</button>'
        +'<div class="read-hint">读完一遍点一下，连读三遍记得最牢！</div>'
        +'</div>';
   $('gameBody').innerHTML=h;
@@ -837,24 +841,35 @@ function stepRead(){
     var u=new SpeechSynthesisUtterance(target.w); u.lang='en-US'; u.rate=.45; u.pitch=1.05;
     speechSynthesis.speak(u);
   };
-  $('readDone').onclick=function(e){
-    stopRecSafely();
-    state.readCount++;
-    var dots=$('readDots').children;
-    for(var i=0;i<3;i++) dots[i].className=i<state.readCount?'done':'';
-    tone(523+state.readCount*80,.14,0);
-    if(state.readCount>=3){
-      awardStar(e.currentTarget);
+  var doneBtn=$('readDone'), dots=$('readDots').children;
+  function isCurrentRead(){
+    return $('readDone')===doneBtn && $('screenGame').classList.contains('active') && state.step===3;
+  }
+  function replayWord(){
+    if(isCurrentRead() && !doneBtn.disabled) speak(target.w);
+  }
+  doneBtn.onclick=function(){
+    if(doneBtn.disabled || !isCurrentRead()) return;
+    clearTimeout(replayTimer);
+    readCount++;
+    for(var i=0;i<dots.length;i++) dots[i].classList.toggle('done',i<readCount);
+    if(readCount===3){
+      doneBtn.disabled=true;
+      doneBtn.textContent='三遍完成，进入拼词 ✅';
+      setTimeout(function(){ if(isCurrentRead()) nextStep(); },1000);
       showMsg('🎉 读了三遍，太棒啦！');
-      setTimeout(function(){ nextStep(); },1000);
+      try{ awardStar(doneBtn); }catch(e){}
     }else{
-      $('readDone').innerHTML='我读完第 '+(state.readCount+1)+' 遍啦 ✅';
-      showMsg('很好！再读第 '+(state.readCount+1)+' 遍～');
-      setTimeout(function(){ speak(target.w); },300);
+      doneBtn.textContent='我读完第 '+(readCount+1)+' 遍啦 ✅';
+      showMsg('很好！再读第 '+(readCount+1)+' 遍～');
+      replayTimer=setTimeout(replayWord,300);
     }
+    // 录音和提示音是可选反馈，不得阻断跟读计数或切关。
+    try{ stopRecSafely(); }catch(e){}
+    tone(523+readCount*80,.14,0);
   };
   setupRecorder(target);
-  setTimeout(function(){ speak(target.w); },350);
+  replayTimer=setTimeout(replayWord,350);
 }
 
 /* ===== 录音回放（MediaRecorder）===== */
