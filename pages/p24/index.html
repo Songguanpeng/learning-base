@@ -591,7 +591,11 @@ function renderHome(){
 function startLevel(i){ state.level=i; state.step=0; showScreen('screenGame'); renderStep(); }
 function renderStep(){
   stopRecSafely();
-  var dots=$('stepDots').children;
+  var progress=$('stepDots');
+  if(progress.children.length!==STEP_COUNT){
+    progress.innerHTML=Array(STEP_COUNT+1).join('<i></i>');
+  }
+  var dots=progress.children;
   for(var i=0;i<STEP_COUNT;i++){ dots[i].className = i<state.step?'done':(i===state.step?'on':''); }
   if(state.step===0) stepWordToPic();
   else if(state.step===1) stepListen();

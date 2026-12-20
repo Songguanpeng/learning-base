@@ -155,7 +155,7 @@ const materialAudio = (() => {
     function allowAfterInput(event) {
       if (!event.isTrusted || disposed) return;
       // A real pointer click also proves the frame is visible if IO is stale.
-      if (!document.hidden && event.type === 'click' && event.detail > 0) outsideViewport = false;
+      if (!document.hidden && event.type === 'click') outsideViewport = false;
       if (isVisible()) {
         waitingForInput = false;
         checkRendering();
@@ -275,15 +275,15 @@ $('musicBtn').onclick=toggleMusic;syncMusic();
 function effects(btn,score){if(quiet.matches)return;const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.48;const colors=['#ffcd65','#fff1cf','#7bd4c4','#f681a5'];for(let i=0;i<9;i++){const p=icon(i%3?'shine':'star','spark'),angle=(i*40-100+Math.random()*15)*Math.PI/180,rad=25+Math.random()*28;p.style.left=cx+'px';p.style.top=cy+'px';p.style.color=colors[i%4];p.style.setProperty('--x',Math.cos(angle)*rad+'px');p.style.setProperty('--y',Math.sin(angle)*rad-13+'px');p.style.setProperty('--r',(i%2?45:-65)+'deg');fx.append(p);later(600,()=>p.remove())}if(score){const label=document.createElement('span');label.className='popup';label.textContent='+10';label.style.left=cx+'px';label.style.top=cy+'px';fx.append(label);later(700,()=>label.remove())}}
 function makeBoard(){const creatures=['rabbit','otter','dino','sheep'];const skins=shuffle(Array.from({length:words.length*2},(_,i)=>creatures[i%creatures.length]));const cards=shuffle(words.flatMap(w=>[{id:w.id,kind:'en',s:w.en},{id:w.id,kind:'zh',s:w.zh}]));board.replaceChildren(...cards.map((c,i)=>{const slot=document.createElement('div'),b=document.createElement('button'),label=document.createElement('span'),word=document.createElement('span');slot.className='slot';b.type='button';b.className='card '+skins[i]+(c.kind==='zh'&&c.s.length>=7?' long':'');b.dataset.id=c.id;b.dataset.kind=c.kind;b.setAttribute('aria-label',c.kind==='en'?'英文单词 '+c.s+'，点击朗读并选择':'第 '+(i+1)+' 张卡片，点击开始配对');b.setAttribute('aria-pressed','false');label.className='lang';label.setAttribute('aria-hidden','true');label.textContent=c.kind==='en'?'EN':'中';word.className='word';word.lang=c.kind==='en'?'en':'zh-CN';word.textContent=c.s;const group=document.createElement('span');group.className='wordwrap';group.append(label,word);b.append(icon('a-'+skins[i],'artface'),group);if(c.kind==='en'){const spk=document.createElement('span');spk.className='spk';spk.setAttribute('aria-hidden','true');spk.textContent='🔊';b.append(spk)}slot.append(b);return slot}))}
 const curtain=$('countdown'),digit=$('countValue');let countHandle=0,step=0;
-function stopPreparation(){clearTimeout(countHandle);countHandle=0;document.body.classList.remove('preparing');if(curtain.open)curtain.close();board.inert=false;curtain.classList.remove('go')}
+function stopPreparation(){clearTimeout(countHandle);countHandle=0;document.body.classList.remove('preparing');if(curtain.open){try{curtain.close()}catch(e){curtain.removeAttribute('open')}}board.inert=false;curtain.classList.remove('go')}
 function startClock(){clock=setInterval(()=>{$('timer').textContent=time(performance.now()-started)},250)}
 function openBoard(){if(phase!=='count')return;stopPreparation();phase='play';locked=false;startMusic();document.body.classList.add('activegame');for(const card of board.querySelectorAll('.card'))card.setAttribute('aria-label',(card.dataset.kind==='en'?'英文：':'中文：')+card.querySelector('.word').textContent);$('playstate').textContent='挑战进行中';started=performance.now();startClock();msg('找一张英文卡，和它的中文意思配成一对。');board.querySelector('.card')?.focus({preventScroll:true});if(getComputedStyle(document.querySelector(".cabinet")).gridTemplateColumns.split(" ").length===1)board.scrollIntoView({behavior:'instant',block:'start'})}
 function showBeat(){digit.textContent=step?String(step):'Go';digit.lang=step?'zh-CN':'en';$('countLive').lang=digit.lang;$('countLive').textContent=digit.textContent;curtain.classList.toggle('go',step===0);curtain.style.setProperty('--remain',String((3-step)*100/3));digit.classList.remove('beat');void digit.offsetWidth;digit.classList.add('beat');sound(step?'tick'+step:'start');countHandle=setTimeout(nextBeat,step?1000:360)}
-function nextBeat(){if(phase!=='count'||!materialAudio.canPlay())return;if(step===0){openBoard();return}step--;showBeat()}
-function prepareRound(){if(phase!=='ready'||!materialAudio.canPlay())return;primeMusic();phase='count';locked=true;step=3;board.inert=true;document.body.classList.add('preparing');curtain.showModal();curtain.focus({preventScroll:true});showBeat()}
+function nextBeat(){if(phase!=='count')return;if(step===0){openBoard();return}step--;showBeat()}
+function prepareRound(){if(phase!=='ready')return;primeMusic();phase='count';locked=true;step=3;board.inert=true;document.body.classList.add('preparing');try{if(typeof curtain.showModal!=='function'){openBoard();return}curtain.showModal();curtain.focus({preventScroll:true});showBeat()}catch(e){openBoard()}}
 function cancelReady(){if(phase!=='count')return;voiceEpoch++;stopPreparation();phase='ready';locked=false;msg('已取消准备。点「开始配对」可重新开始。')}
 curtain.setAttribute('tabindex','-1');curtain.addEventListener('cancel',e=>{e.preventDefault();cancelReady();$('startBtn').focus({preventScroll:true})});
-function reset(auto){haltMusic(true);stopPreparation();epoch++;voiceEpoch++;jobs.forEach(clearTimeout);jobs=[];clearInterval(clock);fx.replaceChildren();if(win.open)win.close();phase='ready';locked=false;pairs=0;chosen=null;streak=0;started=0;ended=0;document.body.classList.remove('activegame','pausedgame');$('startLabel').textContent='开始配对';$('timer').textContent='00:00';drawStats();makeBoard();msg('点「开始配对」或任意词块，进入准备倒计时。');if(auto)prepareRound()}
+function reset(auto){haltMusic(true);stopPreparation();epoch++;voiceEpoch++;jobs.forEach(clearTimeout);jobs=[];clearInterval(clock);fx.replaceChildren();if(win.open){try{win.close()}catch(e){win.removeAttribute('open')}}phase='ready';locked=false;pairs=0;chosen=null;streak=0;started=0;ended=0;document.body.classList.remove('activegame','pausedgame');$('startLabel').textContent='开始配对';$('timer').textContent='00:00';drawStats();makeBoard();msg('点「开始配对」或任意词块，进入准备倒计时。');if(auto)prepareRound()}
 
 materialAudio.watch(() => {
   voiceEpoch++;
@@ -301,7 +301,6 @@ materialAudio.watch(() => {
 });
 function startOrResume(){
   if (phase !== 'paused') return prepareRound();
-  if (!materialAudio.canPlay()) return;
   started += performance.now()-pausedAt;
   phase = 'play';
   board.inert = false;
@@ -314,7 +313,7 @@ function startOrResume(){
   card?.focus({preventScroll:true});
 }
 function select(b,yes){b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))}
-function finish(){phase='done';haltMusic(true);locked=false;$('playstate').textContent='挑战已完成';$('rscore').textContent=pairs*10;$('rtime').textContent=time(ended);msg('全部完成！'+words.length+' 对词汇都找到了好朋友。','good');win.showModal();$('replay').focus();sound('win')}
+function finish(){phase='done';haltMusic(true);locked=false;$('playstate').textContent='挑战已完成';$('rscore').textContent=pairs*10;$('rtime').textContent=time(ended);msg('全部完成！'+words.length+' 对词汇都找到了好朋友。','good');try{if(typeof win.showModal==='function')win.showModal();else win.setAttribute('open','')}catch(e){win.setAttribute('open','')}$('replay').focus();sound('win')}
 board.addEventListener('click',ev=>{const b=ev.target.closest('button.card');if(!b)return;if(b.dataset.kind==='en')speak(b.querySelector('.word').textContent);if(locked||b.disabled||phase==='done')return;if(phase==='ready'){prepareRound();return}if(phase!=='play')return;if(b===chosen){select(b,false);chosen=null;sound('undo');msg('已取消。选另一张词块试试。');return}if(!chosen||chosen.dataset.kind===b.dataset.kind){const swap=Boolean(chosen);if(chosen)select(chosen,false);chosen=b;select(b,true);sound(swap?'switch':'select');msg('已选「'+b.querySelector('.word').textContent+'」，再找对应的'+(b.dataset.kind==='en'?'中文。':'英文。'));return}
 const first=chosen;chosen=null;locked=true;select(first,false);const two=[first,b],keyboard=ev.detail===0;if(first.dataset.id===b.dataset.id){pairs++;streak++;if(pairs===words.length){ended=performance.now()-started;clearInterval(clock);$('timer').textContent=time(ended)}drawStats();const w=words.find(x=>x.id===b.dataset.id);two.forEach(c=>{c.classList.add('hit');c.disabled=true});effects(first,false);effects(b,true);sound('right');speak(w.en);const stat=$('score').parentNode;stat.classList.remove('scorepop');void stat.offsetWidth;stat.classList.add('scorepop');msg((streak>1?streak+' 连击！':'配对成功！')+' '+w.en+' = '+w.zh+'　+10 分','good');later(205,()=>two.forEach(c=>c.classList.add('bye')));later(490,()=>{two.forEach(c=>{c.classList.add('gone');c.setAttribute('aria-hidden','true')});locked=false;if(pairs===words.length)finish();else if(keyboard)board.querySelector('.card:not(:disabled)')?.focus()})}else{streak=0;two.forEach(c=>c.classList.add('wrong'));sound('wrong');msg('这两个意思不同，不扣分，再找找。','bad');later(490,()=>{two.forEach(c=>c.classList.remove('wrong'));locked=false})}});
 
@@ -341,7 +340,7 @@ fullBtn.addEventListener('click',async()=>{
 });
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncFullscreen);
 syncFullscreen();
-$('startBtn').onclick=startOrResume;$('restartBtn').onclick=()=>reset(true);$('replay').onclick=()=>reset(true);$('closeWin').onclick=()=>{win.close();sound('undo')};win.addEventListener('close',()=>{if(phase==='done')$('restartBtn').focus({preventScroll:true})});if(quiet.addEventListener)quiet.addEventListener('change',e=>{if(e.matches){soundOn=false;muteNow();syncSound();musicOn=false;haltMusic();syncMusic()}});syncSound();warmVoices();reset(false);
+$('startBtn').onclick=startOrResume;$('restartBtn').onclick=()=>reset(true);$('replay').onclick=()=>reset(true);$('closeWin').onclick=()=>{try{win.close()}catch(e){win.removeAttribute('open')}sound('undo')};win.addEventListener('close',()=>{if(phase==='done')$('restartBtn').focus({preventScroll:true})});if(quiet.addEventListener)quiet.addEventListener('change',e=>{if(e.matches){soundOn=false;muteNow();syncSound();musicOn=false;haltMusic();syncMusic()}});syncSound();reset(false);
 })();</script><script>
 /* Resize only the presentation layer. Never rebuild cards, timers or audio here. */
 (()=>{
